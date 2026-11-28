@@ -38,6 +38,10 @@ async function call<T>(cfg: SheetsConfig, action: string, payload: Record<string
   return data as T;
 }
 
+/** Un rând din foaia „Meniu” (meniul comun al partenerilor). */
+export interface MenuRow { saptamana: string; data: string; masa: string; reteta_id: string; reteta: string; portii: number | string; cine: string; actualizat?: string }
+export interface MenuMeal { date: string; slot: string; recipeId: string; title?: string; portions: number }
+
 export const sheetsApi = {
   ping: (c: SheetsConfig) => call<{ sheet: string }>(c, "ping", {}, "GET"),
   prices: (c: SheetsConfig) => call<{ rows: Record<string, unknown>[] }>(c, "prices", {}, "GET"),
@@ -48,6 +52,8 @@ export const sheetsApi = {
   addItem: (c: SheetsConfig, name: string) => call(c, "addItem", { name, who: c.who }),
   clearChecked: (c: SheetsConfig) => call<{ removed: number }>(c, "clearChecked"),
   spend: (c: SheetsConfig, date: string, amount: number, store: string) => call(c, "spend", { date, amount, store, who: c.who }),
+  menuGet: (c: SheetsConfig, week: string) => call<{ rows: MenuRow[] }>(c, "menuGet", { week }),
+  menuSave: (c: SheetsConfig, week: string, meals: MenuMeal[]) => call<{ saved: number }>(c, "menuSave", { week, meals, who: c.who }),
 };
 
 export const isChecked = (v: unknown) => v === true || String(v).toLowerCase() === "true";

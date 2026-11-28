@@ -54,6 +54,28 @@ export function mergeExtras(items: ShoppingItem[], extras: { recipeId: string; i
   return [...map.values()].sort((a, b) => AISLE_ORDER.indexOf(a.aisle) - AISLE_ORDER.indexOf(b.aisle));
 }
 
+/** Adună două liste (ex. meniul meu + al partenerului) într-una singură. */
+export function mergeItems(a: ShoppingItem[], b: ShoppingItem[]): ShoppingItem[] {
+  const map = new Map(a.map((i) => [i.ingredientId, { ...i, recipes: [...i.recipes] }]));
+  for (const it of b) {
+    const cur = map.get(it.ingredientId);
+    if (cur) { cur.amount += it.amount; for (const r of it.recipes) if (!cur.recipes.includes(r)) cur.recipes.push(r); }
+    else map.set(it.ingredientId, { ...it, recipes: [...it.recipes] });
+  }
+  return [...map.values()].sort((x, y) => AISLE_ORDER.indexOf(x.aisle) - AISLE_ORDER.indexOf(y.aisle));
+}
+
+/** Mesele partenerului -> un plan de mese (pentru agregare). */
+export function partnerPlan(meals: { date: string; slot: string; recipeId: string; portions: number }[]): MealPlan {
+  const days = new Map<string, MealPlan["days"][number]>();
+  meals.forEach((m, i) => {
+    const d = days.get(m.date) ?? { date: m.date, meals: [] };
+    d.meals.push({ uid: `p${i}`, slot: m.slot as MealPlan["days"][number]["meals"][number]["slot"], recipeId: m.recipeId, portions: m.portions || 1 });
+    days.set(m.date, d);
+  });
+  return { createdAt: "", mealPrep: false, days: [...days.values()] };
+}
+
 export interface Pick { product: Product; packs: number; cost: number }
 
 /** Cea mai ieftină combinație de pachete dintr-un magazin pentru o cantitate. */

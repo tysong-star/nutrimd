@@ -6,21 +6,22 @@
  */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCatalog } from "@/lib/catalog";
 import { useApp } from "@/lib/store";
 import { useT, type TKey } from "@/lib/i18n";
 import { calcTargets, slotsFor, slotToMealType } from "@/lib/nutrition";
 import { addDays, isoDate, pickMeal, PORTION_STEPS } from "@/lib/planner";
-import { aggregatePlan, compareStores } from "@/lib/shopping";
+import { aggregatePlan, compareStores, mergeItems, partnerPlan } from "@/lib/shopping";
 import { recipeAllowed } from "@/lib/recipeInfo";
 import { mdl } from "@/lib/format";
 import { uid } from "@/lib/random";
 import { recipeHref } from "@/lib/paths";
 import type { MealPlan, MealSlot, PlannedMeal } from "@/lib/types";
 import { RecipeImage } from "@/components/RecipeCard";
-import { ActionList, Button, Chip, IconButton, Input, ListGroup, Modal, PageHeader, cx } from "@/components/ui";
-import { sheetsApi, sheetsReady } from "@/lib/sheets";
+import { ActionList, Button, Chip, IconButton, Input, ListGroup, Modal, PageHeader, Segmented, Toggle, cx } from "@/components/ui";
+import { sheetsApi, sheetsReady, type MenuRow } from "@/lib/sheets";
+import { personColor } from "@/components/Friends";
 import { IconBack, IconChevron, IconPlus } from "@/components/icons";
 
 /** Lunea săptămânii care conține data. */
@@ -112,12 +113,60 @@ export default function WeekPage() {
   // ---------- lista rezultată ----------
   const weekPlan: MealPlan = { ...base, days: base.days.filter((d) => dates.includes(d.date)) };
   const mealCount = weekPlan.days.reduce((n, d) => n + d.meals.length, 0);
-  const items = useMemo(() => aggregatePlan(weekPlan, catalog, factor).filter((i) => !(excludePantry && i.pantry)),
+  // ---------- meniul comun cu partenerul (foaia „Meniu” din Google Sheets) ----------
+  const sheetsCfg = useApp((s) => s.sheets);
+  const connected = sheetsReady(sheetsCfg);
+  const me = connected && sheetsCfg.who && sheetsCfg.who !== "?" ? sheetsCfg.who : "";
+  const [rows, setRows] = useState<MenuRow[] | null>(null);
+  const [syncState, setSyncState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [view, setView] = useState<"me" | "partner" | "both">("me");
+  const [withPartner, setWithPartner] = useState(true);
+
+  const loadShared = useCallback(async () => {
+    if (!connected) return;
+    try { setRows((await sheetsApi.menuGet(sheetsCfg, start)).rows); } catch { setRows((r) => r ?? []); }
+  }, [connected, sheetsCfg, start]);
+  useEffect(() => {
+    setRows(null); loadShared();
+    const onFocus = () => document.visibilityState === "visible" && loadShared();
+    document.addEventListener("visibilitychange", onFocus);
+    const id = setInterval(onFocus, 30000);
+    return () => { document.removeEventListener("visibilitychange", onFocus); clearInterval(id); };
+  }, [loadShared]);
+
+  // Meniul meu se salvează automat în tabel (la 1,5 s după ultima schimbare).
+  const myMealsKey = JSON.stringify(weekPlan.days.map((d) => [d.date, d.meals.map((m) => [m.slot, m.recipeId, m.portions])]));
+  const firstSync = useRef(true);
+  useEffect(() => {
+    if (!connected || !me) return;
+    if (firstSync.current) { firstSync.current = false; if (mealCount === 0) return; }
+    setSyncState("saving");
+    const id = setTimeout(async () => {
+      try {
+        await sheetsApi.menuSave(sheetsCfg, start, weekPlan.days.flatMap((d) => d.meals.map((m) => ({
+          date: d.date, slot: m.slot, recipeId: m.recipeId, portions: m.portions, title: catalog.recipeMap[m.recipeId]?.title.ro,
+        }))));
+        setSyncState("saved"); loadShared();
+      } catch { setSyncState("error"); }
+    }, 1500);
+    return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [plan, catalog, factor, start, excludePantry]);
+  }, [myMealsKey, start, connected, me]);
+
+  const partnerMeals = useMemo(() => (rows ?? []).filter((r) => String(r.cine) !== me && r.reteta_id).map((r) => ({
+    date: String(r.data).slice(0, 10), slot: String(r.masa), recipeId: String(r.reteta_id), portions: Number(r.portii) || 1, who: String(r.cine), title: String(r.reteta || ""),
+  })), [rows, me]);
+  const partnerNames = [...new Set(partnerMeals.map((m) => m.who))];
+  const includePartner = withPartner && partnerMeals.length > 0;
+
+  const myItems = useMemo(() => aggregatePlan(weekPlan, catalog, factor),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [plan, catalog, factor, start]);
+  const items = useMemo(() => (includePartner ? mergeItems(myItems, aggregatePlan(partnerPlan(partnerMeals), catalog, 1)) : myItems)
+    .filter((i) => !(excludePantry && i.pantry)), [myItems, includePartner, partnerMeals, catalog, excludePantry]);
   const estimate = useMemo(() => (items.length ? compareStores(items, catalog, profile.city).cheapest?.total ?? 0 : 0), [items, catalog, profile.city]);
 
-  const sheets = useApp((s) => s.sheets);
+  const sheets = sheetsCfg;
   const [shareNote, setShareNote] = useState<string | null>(null);
   const pushShared = async () => {
     if (!sheetsReady(sheets)) return;
@@ -132,7 +181,7 @@ export default function WeekPage() {
   };
 
   const generate = () => {
-    set({ shopWeek: { start, persons, people, factor }, shoppingChecked: {} });
+    set({ shopWeek: { start, persons: persons + (includePartner ? partnerNames.length : 0), people, factor, partnerMeals: includePartner ? partnerMeals : undefined }, shoppingChecked: {} });
     router.push("/shopping/?menu=1");
   };
 
@@ -173,6 +222,60 @@ export default function WeekPage() {
         <IconButton label="›" onClick={() => setStart(addDays(start, 7))}><IconChevron width={18} height={18} /></IconButton>
       </div>
 
+      {/* Partener: meniul comun */}
+      {!connected ? (
+        <Link href="/profile/" className="mb-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-card active:bg-black/[0.04] dark:bg-[#1c1c1e] dark:shadow-none">
+          <span className="text-[24px]" aria-hidden>💞</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[17px] font-semibold">{t("pt.addTitle")}</span>
+            <span className="block text-[13px] text-ink-2 dark:text-[#98989d]">{t("pt.addHint")}</span>
+          </span>
+          <span className="text-ink-3">›</span>
+        </Link>
+      ) : (
+        <div className="mb-4">
+          <Segmented value={view} onChange={setView} options={[
+            { value: "me", label: t("pt.me") },
+            { value: "partner", label: partnerNames.length ? partnerNames.join(", ") : t("pt.partner") },
+            { value: "both", label: t("pt.both") },
+          ]} />
+          <p className="mt-1.5 px-1 text-[12px] text-ink-2 dark:text-[#98989d]">
+            {syncState === "saving" ? `⏳ ${t("pt.saving")}` : syncState === "error" ? `⚠️ ${t("pt.error")}` : `☁️ ${t("pt.synced")}`}
+            {rows !== null && partnerMeals.length === 0 ? ` · ${t("pt.noPartnerYet")}` : ""}
+          </p>
+        </div>
+      )}
+
+      {view !== "me" && connected && (
+        <>
+          {dates.map((date) => {
+            const mine = view === "both" ? dayMeals(date).map((m) => ({ slot: m.slot as string, recipeId: m.recipeId, portions: m.portions, who: me || t("wk.me"), title: "" })) : [];
+            const theirs = partnerMeals.filter((m) => m.date === date);
+            const all = [...mine, ...theirs].sort((a, b) => slots.findIndex((x) => x.slot === a.slot) - slots.findIndex((x) => x.slot === b.slot));
+            return (
+              <ListGroup key={date} title={`${fmt(date, { weekday: "long" })} · ${fmt(date, { day: "numeric", month: "short" })}`}>
+                {all.length === 0 ? <p className="px-4 py-3 text-[15px] text-ink-2">—</p> : all.map((m, i) => {
+                  const r = catalog.recipeMap[m.recipeId];
+                  return (
+                    <div key={i} className="flex min-h-[52px] items-center gap-3 px-4 py-2">
+                      <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl">{r ? <RecipeImage recipe={r} /> : <span className="flex h-full w-full items-center justify-center bg-[#f5f5f7] text-xl dark:bg-[#2c2c2e]">🍽</span>}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-ink-2 dark:text-[#98989d]">
+                          {t(`slot.${m.slot}` as TKey)}{m.portions !== 1 ? ` · ${m.portions}×` : ""}
+                          <span className="rounded-full px-1.5 text-[11px] normal-case text-white" style={{ background: personColor(m.who) }}>{m.who}</span>
+                        </span>
+                        <span className="block truncate text-[17px]">{r ? l(r.title) : m.title}</span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </ListGroup>
+            );
+          })}
+        </>
+      )}
+
+      {view === "me" && <>
       {/* Persoane și norma de calorii */}
       <ListGroup title={`👥 ${t("wk.forWhom")}`} footer={t("wk.factorHint", { f: factor.toLocaleString(lang === "ro" ? "ro-MD" : "ru-MD") })}>
         {people.map((p, i) => (
@@ -244,11 +347,16 @@ export default function WeekPage() {
         </div>
       )}
 
+      </>}
+
       {/* Bara de jos: rezumat + generare listă */}
       <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 border-t border-black/[0.06] bg-white/90 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-black/80">
         <div className="mx-auto max-w-2xl">
+          {partnerMeals.length > 0 && (
+            <div className="-mt-1 mb-1"><Toggle checked={withPartner} onChange={setWithPartner} label={`🛒 ${t("pt.listForBoth", { who: partnerNames.join(", ") })}`} /></div>
+          )}
           <p className="mb-2 text-center text-[13px] tabular-nums text-ink-2 dark:text-[#98989d]">
-            {t("wk.meals", { n: mealCount })} · {t("wk.products", { n: items.length })}{estimate > 0 ? ` · ~${mdl(estimate, lang, 0)}` : ""}
+            {t("wk.meals", { n: mealCount + (includePartner ? partnerMeals.length : 0) })} · {t("wk.products", { n: items.length })}{estimate > 0 ? ` · ~${mdl(estimate, lang, 0)}` : ""}
           </p>
           <div className="flex gap-2">
             <Button size="lg" className="flex-1" disabled={items.length === 0} onClick={generate}>{t("wk.generate")}</Button>

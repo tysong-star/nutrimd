@@ -34,6 +34,7 @@ var SHEETS = {
   Preturi: ['store_id', 'ean', 'ingredient_id', 'name', 'brand', 'pack_size', 'pack_label', 'price', 'promo_price', 'promo_until', 'in_stock', 'by_weight', 'updated_at'],
   Lista: ['id', 'produs', 'cantitate', 'unitate', 'raion', 'bifat', 'cine', 'actualizat'],
   Cheltuieli: ['data', 'suma', 'magazin', 'cine'],
+  Meniu: ['saptamana', 'data', 'masa', 'reteta_id', 'reteta', 'portii', 'cine', 'actualizat'],
 };
 
 /** Rulează o singură dată: creează foile și codul secret. */
@@ -97,6 +98,8 @@ function handle_(req) {
       case 'clearChecked': return json_(clearChecked_());
       case 'spend': appendRow_('Cheltuieli', [req.date, Number(req.amount) || 0, req.store || '', req.who || '']); return json_({ ok: true });
       case 'spending': return json_({ ok: true, rows: readRows_('Cheltuieli') });
+      case 'menuGet': return json_({ ok: true, rows: menuGet_(String(req.week || '')) });
+      case 'menuSave': return json_(menuSave_(String(req.week || ''), req.who || '', req.meals || []));
       case 'crocoStatus': return json_({ ok: true, rows: ss_().getSheetByName('Croco') ? readRows_('Croco').length : 0 });
       default: return json_({ ok: false, error: 'acțiune necunoscută' });
     }
@@ -174,6 +177,45 @@ function clearChecked_() {
     if (isTrue_(rows[i].bifat)) { sh.deleteRow(i + 2); removed++; }
   }
   return { ok: true, removed: removed };
+}
+
+// ---------------------------------------------------------------- Meniul comun (parteneri)
+
+/** Foaia „Meniu”: se creează automat la prima folosire. */
+function menuSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Meniu');
+  if (!sh) {
+    sh = ss.insertSheet('Meniu');
+    sh.appendRow(SHEETS.Meniu);
+    sh.getRange(1, 1, 1, SHEETS.Meniu.length).setFontWeight('bold').setBackground('#d1fadf');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+/** Toate mesele alese de toți partenerii pentru săptămâna care începe luni `week` (yyyy-mm-dd). */
+function menuGet_(week) {
+  menuSheet_();
+  return readRows_('Meniu').filter(function (r) { return String(r.saptamana).slice(0, 10) === week; });
+}
+
+/** Înlocuiește meniul unei persoane pentru o săptămână (celelalte persoane rămân neatinse). */
+function menuSave_(week, who, meals) {
+  if (!week || !who) return { ok: false, error: 'lipsesc săptămâna sau numele' };
+  var sh = menuSheet_();
+  var values = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, SHEETS.Meniu.length).getValues() : [];
+  for (var i = values.length - 1; i >= 0; i--) {
+    if (String(values[i][0]).slice(0, 10) === week && String(values[i][6]) === who) sh.deleteRow(i + 2);
+  }
+  var now = new Date().toISOString();
+  var rows = meals.map(function (m) { return [week, m.date, m.slot, m.recipeId, m.title || '', Number(m.portions) || 1, who, now]; });
+  if (rows.length) {
+    var start = sh.getLastRow() + 1;
+    sh.getRange(start, 1, rows.length, 2).setNumberFormat('@');
+    sh.getRange(start, 1, rows.length, SHEETS.Meniu.length).setValues(rows);
+  }
+  return { ok: true, saved: rows.length };
 }
 
 // ---------------------------------------------------------------- Utilitare

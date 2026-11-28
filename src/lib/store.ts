@@ -40,7 +40,11 @@ export interface AppState {
   shoppingExtras: { uid: string; recipeId: string; servings: number; items: { id: string; amount: number }[] }[];
   excludePantry: boolean;
   /** Săptămâna aleasă pentru cumpărături (luni) + pentru câte persoane se cumpără. */
-  shopWeek: { start: string; persons: number; people?: { name: string; kcal: number }[]; factor?: number } | null;
+  shopWeek: {
+    start: string; persons: number; people?: { name: string; kcal: number }[]; factor?: number;
+    /** Mesele partenerului (din meniul comun), incluse în lista pentru amândoi. */
+    partnerMeals?: { date: string; slot: string; recipeId: string; portions: number; who: string }[];
+  } | null;
   userReviews: Review[];
   reminders: { enabled: boolean; times: Partial<Record<MealSlot, string>>; water: boolean; shoppingDay: number | null };
   isAdmin: boolean;
