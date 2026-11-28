@@ -135,6 +135,11 @@ const rows: Row[] = [
   ["pickles", "Castraveți murați", "Солёные огурцы", "🥒", "canned", "vegetable", "g", 12, 0.5, 2, 0.1, 1.2, 1.1, 2.5, 45],
   ["couscous", "Cușcuș", "Кускус", "🌾", "grains", "grain", "g", 376, 12.8, 77, 0.6, 5, 0.4, 0, 55, ["gluten"], { subs: ["quinoa"] }],
   ["basil", "Busuioc proaspăt", "Базилик свежий", "🌿", "vegetables", "spice", "g", 23, 3.2, 2.7, 0.6, 1.6, 0.3, 0, 250],
+  ["pearl_barley", "Arpacaș (orz perlat)", "Перловка", "🌾", "grains", "grain", "g", 352, 9.9, 78, 1.2, 15.6, 0.8, 0, 22, ["gluten"], { subs: ["buckwheat"] }],
+  ["millet", "Mei", "Пшено", "🌾", "grains", "grain", "g", 378, 11, 73, 4.2, 8.5, 0, 0, 25, [], { subs: ["rice"] }],
+  ["soba", "Tăiței soba (hrișcă)", "Гречневая лапша соба", "🍜", "grains", "grain", "g", 336, 14, 71, 0.7, 6, 1, 0.8, 90, ["gluten"], { subs: ["rice_noodles"] }],
+  ["pineapple", "Ananas", "Ананас", "🍍", "fruits", "fruit", "g", 50, 0.5, 13, 0.1, 1.4, 10, 0, 60],
+  ["pear", "Pere", "Груши", "🍐", "fruits", "fruit", "g", 57, 0.4, 15, 0.1, 3.1, 10, 0, 30, [], { subs: ["apple"] }],
   // Digestie ușoară (low-FODMAP, carminative, fibre blânde)
   ["kiwi", "Kiwi", "Киви", "🥝", "fruits", "fruit", "pcs", 61, 1.1, 15, 0.5, 3, 9, 0, 45, [], { gpu: 75 }],
   ["fennel", "Fenicul (bulb)", "Фенхель (луковица)", "🌿", "vegetables", "vegetable", "g", 31, 1.2, 7.3, 0.2, 3.1, 3.9, 0.1, 90, [], { subs: ["celery"] }],

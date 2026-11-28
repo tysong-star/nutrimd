@@ -200,6 +200,7 @@ const D = {
   "wk.forMenu": ["Meniul {d} · {p}", "Меню {d} · {p}"],
   "wk.edit": ["Editează meniul", "Изменить меню"],
   "shop.menuWeek": ["Meniul săptămânii", "Меню недели"],
+  "tag.meniu": ["Din meniuri", "Из меню"],
   "tag.lunchlab": ["LunchLab", "LunchLab"],
   "tag.gutfriendly": ["Fără balonare", "Без вздутия"],
   "tag.light": ["Ușor și sățios", "Лёгкое и сытное"],

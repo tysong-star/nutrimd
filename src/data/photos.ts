@@ -4,6 +4,8 @@
  */
 export const INGREDIENT_PHOTO: Record<string, string> = {
   kiwi: "Kiwi",
+  pineapple: "Pineapple",
+  pear: "Pears",
   couscous: "Couscous",
   basil: "Basil",
   cream_cheese: "Cream Cheese",
