@@ -27,7 +27,17 @@ export function SheetsSettings() {
   };
 
   const connect = () => run(async () => {
-    const cfg = { ...sheets, url: form.url.trim(), token: form.token.trim(), who: form.who.trim() || "?" };
+    let url = form.url.trim(), token = form.token.trim();
+    // Se poate lipi direct linkul de invitație (…#connect=…): conține și URL-ul, și codul secret.
+    const inv = url.match(/connect=([A-Za-z0-9_-]+)/);
+    if (inv) {
+      try {
+        const d = JSON.parse(atob(inv[1].replace(/-/g, "+").replace(/_/g, "/")));
+        url = String(d.u || ""); token = String(d.t || "");
+        setForm((f) => ({ ...f, url, token }));
+      } catch { /* link invalid — validarea de mai jos afișează eroarea */ }
+    }
+    const cfg = { ...sheets, url, token, who: form.who.trim() || "?" };
     if (!sheetsReady(cfg)) throw new Error(t("sh.invalid"));
     const r = await sheetsApi.ping(cfg);
     set({ sheets: cfg });
