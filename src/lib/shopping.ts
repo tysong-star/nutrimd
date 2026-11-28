@@ -2,7 +2,7 @@
  * Lista de cumpărături: agregare din plan, potrivire cu produse reale per magazin,
  * comparator de prețuri și „coș mixt” (2 magazine).
  */
-import type { Aisle, Lang, MealPlan, Product } from "./types";
+import type { Aisle, Ingredient, Lang, MealPlan, Product } from "./types";
 import { effectivePrice, type Catalog } from "./catalog";
 
 export interface ShoppingItem {
@@ -36,6 +36,41 @@ export function aggregatePlan(plan: MealPlan, catalog: Catalog, household: numbe
   return [...map.values()]
     .map((i) => ({ ...i, amount: catalog.ingMap[i.ingredientId].unit === "pcs" ? Math.ceil(i.amount * 4) / 4 : Math.ceil(i.amount / 5) * 5 }))
     .sort((a, b) => AISLE_ORDER.indexOf(a.aisle) - AISLE_ORDER.indexOf(b.aisle));
+}
+
+/**
+ * Cantitatea reală de cumpărat. Cantitățile din toată săptămâna se adună întâi (3 rețete × 100 g pui = 300 g),
+ * apoi se rotunjesc în sus la cât se vinde de obicei:
+ *  - carne, pește, fructe de mare: minim 500 g, apoi din 250 în 250 g (500 g, 750 g, 1 kg…)
+ *  - legume și fructe: minim 500 g, din 250 în 250 g; usturoi, ghimbir: minim 100 g
+ *  - verdeață (mărar, pătrunjel, mentă, busuioc, ceapă verde): o legătură (50 g), din 50 în 50 g
+ *  - frunze (spanac, salată): minim 200 g, din 100 în 100 g
+ *  - bucăți (ouă, lămâi, avocado, kiwi): număr întreg
+ *  - restul (lactate, cereale, conserve): se cumpără în ambalajul magazinului (vezi bestPick)
+ */
+const HERBS = new Set(["dill", "parsley", "mint", "basil", "green_onion"]);
+const LEAFY = new Set(["spinach", "lettuce"]);
+const SMALL_VEG = new Set(["garlic", "ginger"]);
+const up = (a: number, step: number, min: number) => Math.max(min, Math.ceil(a / step - 1e-9) * step);
+
+export function buyAmount(ing: Ingredient, amount: number): number {
+  if (amount <= 0) return 0;
+  if (ing.unit === "pcs") return Math.ceil(amount - 1e-9);
+  if (ing.pantry) return amount;
+  if (["meat", "poultry", "fish", "seafood"].includes(ing.category)) return up(amount, 250, 500);
+  if (HERBS.has(ing.id)) return up(amount, 50, 50);
+  if (LEAFY.has(ing.id)) return up(amount, 100, 200);
+  if (SMALL_VEG.has(ing.id)) return up(amount, 50, 100);
+  if ((ing.aisle === "vegetables" || ing.aisle === "fruits") && (ing.category === "vegetable" || ing.category === "fruit")) return up(amount, 250, 500);
+  return amount;
+}
+
+/** Aplică cantitățile reale de cumpărat pe o listă (după ce s-au adunat toate mesele și persoanele). */
+export function toBuy(items: ShoppingItem[], catalog: Catalog): ShoppingItem[] {
+  return items.map((i) => {
+    const ing = catalog.ingMap[i.ingredientId];
+    return ing ? { ...i, amount: buyAmount(ing, i.amount) } : i;
+  });
 }
 
 /** Adaugă în listă ingredientele rețetelor puse manual („Adaugă în listă” de pe pagina rețetei). */
@@ -106,7 +141,9 @@ export function basketForStores(items: ShoppingItem[], catalog: Catalog, storeId
   let total = 0;
   let savings = 0;
   const missing: string[] = [];
-  for (const it of items) {
+  for (const it0 of items) {
+    const ing = catalog.ingMap[it0.ingredientId];
+    const it = ing ? { ...it0, amount: buyAmount(ing, it0.amount) } : it0;
     let best: Pick | null = null;
     for (const sid of storeIds) {
       const prods = (catalog.productsByIngredient[it.ingredientId] ?? []).filter((p) => p.storeId === sid);

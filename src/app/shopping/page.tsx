@@ -7,7 +7,7 @@ import { useT } from "@/lib/i18n";
 import { mdl } from "@/lib/format";
 import { dailyBudget } from "@/lib/nutrition";
 import { addDays, isoDate } from "@/lib/planner";
-import { aggregatePlan, basketForStores, compareStores, encodeList, formatAmount, mergeExtras, mergeItems, partnerPlan, type StoreBasket } from "@/lib/shopping";
+import { aggregatePlan, basketForStores, compareStores, encodeList, formatAmount, mergeExtras, mergeItems, partnerPlan, toBuy, type StoreBasket } from "@/lib/shopping";
 import { uid } from "@/lib/random";
 import { absoluteUrl } from "@/lib/paths";
 import { sheetsApi, sheetsReady } from "@/lib/sheets";
@@ -49,11 +49,11 @@ export default function ShoppingPage() {
       const mine = plan ? aggregatePlan(plan, catalog, shopWeek.factor ?? shopWeek.persons, shopWeek.start, addDays(shopWeek.start, 6)) : [];
       // Meniul partenerului (dacă a fost inclus „Lista și pentru …”), cu porțiile alese de el.
       const base = shopWeek.partnerMeals?.length ? mergeItems(mine, aggregatePlan(partnerPlan(shopWeek.partnerMeals), catalog, 1)) : mine;
-      return mergeExtras(base, extras, catalog).filter((i) => !(excludePantry && i.pantry));
+      return toBuy(mergeExtras(base, extras, catalog), catalog).filter((i) => !(excludePantry && i.pantry));
     }
     const to = period === "today" ? today : period === "week" ? addDays(today, 6) : undefined;
     const base = plan ? aggregatePlan(plan, catalog, profile.householdSize, period === "all" ? undefined : today, to) : [];
-    return mergeExtras(base, extras, catalog).filter((i) => !(excludePantry && i.pantry));
+    return toBuy(mergeExtras(base, extras, catalog), catalog).filter((i) => !(excludePantry && i.pantry));
   }, [plan, catalog, profile.householdSize, period, excludePantry, today, extras, shopWeek]);
   const extraIds = useMemo(() => [...new Set(extras.flatMap((e) => e.items.map((i) => i.id)))], [extras]);
 

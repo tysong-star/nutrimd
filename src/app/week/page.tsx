@@ -12,7 +12,7 @@ import { useApp } from "@/lib/store";
 import { useT, type TKey } from "@/lib/i18n";
 import { calcTargets, slotsFor, slotToMealType } from "@/lib/nutrition";
 import { addDays, isoDate, pickMeal, PORTION_STEPS } from "@/lib/planner";
-import { aggregatePlan, compareStores, mergeItems, partnerPlan } from "@/lib/shopping";
+import { aggregatePlan, compareStores, mergeItems, partnerPlan, toBuy } from "@/lib/shopping";
 import { recipeAllowed } from "@/lib/recipeInfo";
 import { mdl } from "@/lib/format";
 import { uid } from "@/lib/random";
@@ -162,7 +162,7 @@ export default function WeekPage() {
   const myItems = useMemo(() => aggregatePlan(weekPlan, catalog, factor),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [plan, catalog, factor, start]);
-  const items = useMemo(() => (includePartner ? mergeItems(myItems, aggregatePlan(partnerPlan(partnerMeals), catalog, 1)) : myItems)
+  const items = useMemo(() => toBuy(includePartner ? mergeItems(myItems, aggregatePlan(partnerPlan(partnerMeals), catalog, 1)) : myItems, catalog)
     .filter((i) => !(excludePantry && i.pantry)), [myItems, includePartner, partnerMeals, catalog, excludePantry]);
   const estimate = useMemo(() => (items.length ? compareStores(items, catalog, profile.city).cheapest?.total ?? 0 : 0), [items, catalog, profile.city]);
 
