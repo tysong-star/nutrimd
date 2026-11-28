@@ -18,6 +18,7 @@ import { VideoPlayer } from "@/components/VideoPlayer";
 import { Button, EmptyState, IconButton, ListGroup, ListRow, Segmented, cx } from "@/components/ui";
 import { IconBack, IconCheck, IconHeart } from "@/components/icons";
 import { GUT, isGutTrigger } from "@/data/gut";
+import { DISH_PHOTO } from "@/data/dishPhotos";
 
 function Stars({ value, onChange }: { value: number; onChange?: (v: number) => void }) {
   return (
@@ -112,7 +113,8 @@ function RecipeDetail() {
         </div>
       </div>
 
-      <h1 className="mt-5 text-[28px] font-bold leading-tight tracking-tight">{l(recipe.title)}</h1>
+      {!recipe.image && DISH_PHOTO[id] && <p className="mt-1.5 px-1 text-[11px] text-ink-3">{t("rec.photoNote")}</p>}
+      <h1 className="mt-4 text-[28px] font-bold leading-tight tracking-tight">{l(recipe.title)}</h1>
       <p className="mt-1 text-[15px] text-ink-2 dark:text-[#98989d]">
         {info.totalMin} {t("common.min")} · {info.nutrition.kcal} kcal · {mdl(info.costPerServing, lang)}{t("rec.perServingShort")}
         {count > 0 && <> · <button onClick={() => setShowReviews(true)} className="text-amber-600">★ {avg.toFixed(1)}</button></>}

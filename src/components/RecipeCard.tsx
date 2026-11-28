@@ -7,6 +7,7 @@ import { useApp } from "@/lib/store";
 import { recipeHref } from "@/lib/paths";
 import { INGREDIENT_MAP } from "@/data/ingredients";
 import { photoUrl } from "@/data/photos";
+import { DISH_PHOTO } from "@/data/dishPhotos";
 import { cx } from "./ui";
 import { IconHeart } from "./icons";
 
@@ -47,12 +48,20 @@ export function heroIngredients(recipe: Pick<Recipe, "ingredients">, n = 3): str
  * Imaginea rețetei: poza încărcată din Admin, dacă există; altfel o compoziție curată
  * din fotografiile reale ale ingredientelor principale, pe fundal neutru.
  */
-export function RecipeImage({ recipe, className, big, alt }: { recipe: Pick<Recipe, "image" | "emoji" | "gradient" | "title" | "ingredients">; className?: string; big?: boolean; alt?: string }) {
+export function RecipeImage({ recipe, className, big, alt }: { recipe: Pick<Recipe, "image" | "emoji" | "gradient" | "title" | "ingredients"> & { id?: string }; className?: string; big?: boolean; alt?: string }) {
   const lang = useApp((s) => s.lang);
+  const [dishFailed, setDishFailed] = useState(false);
   const label = alt ?? recipe.title[lang];
   if (recipe.image) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={recipe.image} alt={label} loading="lazy" decoding="async" className={cx("h-full w-full object-cover", className)} />;
+  }
+  // Poza felului de mâncare gata (ilustrativă); dacă nu se încarcă → compoziția din ingrediente.
+  const dish = recipe.id ? DISH_PHOTO[recipe.id] : undefined;
+  if (dish && !dishFailed) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={big ? dish.url : `${dish.url}/medium`} alt={label} loading="lazy" decoding="async" referrerPolicy="no-referrer"
+      onError={() => setDishFailed(true)} className={cx("h-full w-full bg-[#f5f5f7] object-cover dark:bg-[#2c2c2e]", className)} />;
   }
   const ids = heroIngredients(recipe, big ? 3 : 3);
   const size = (k: number) => (big ? [55, 34, 30][k] : [62, 38, 34][k]);

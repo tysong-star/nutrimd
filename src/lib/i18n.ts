@@ -489,6 +489,7 @@ const D = {
   "rec.tabSteps": ["Pași", "Шаги"],
   "rec.tabNutrition": ["Nutriție", "КБЖУ"],
   "home.items": ["{n} produse", "{n} товаров"],
+  "rec.photoNote": ["Foto ilustrativă a unui preparat asemănător (TheMealDB)", "Иллюстративное фото похожего блюда (TheMealDB)"],
   "rec.source": ["Rețeta originală", "Оригинальный рецепт"],
   "rec.toBuy": ["De cumpărat", "Нужно купить"],
   "rec.toBuyHint": ["Pentru {n} porții · cel mai ieftin magazin", "На {n} порц. · самый дешёвый магазин"],
