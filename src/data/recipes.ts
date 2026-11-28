@@ -953,6 +953,132 @@ export const RECIPES: Recipe[] = [
       s("Coace clătite mici într-o tigaie unsă ușor, 2 minute pe fiecare parte.", "Жарьте небольшие блинчики на слегка смазанной сковороде по 2 минуты с каждой стороны.", 10),
       s("Servește cu iaurt și o linguriță de miere.", "Подавайте с йогуртом и ложкой мёда."),
     ], { source: { name: "BZI.ro — clătite proteice", url: "https://www.bzi.ro/clatite-proteice-cu-ovaz-un-mic-dejun-gustos-si-sanatos-4910176" } }),
+  // ---------------- Gustoase și sănătoase: preferatele familiei, în variantă ușoară ----------------
+  r("pui-teriyaki-legume", ["Pui teriyaki cu legume și orez", "Курица терияки с овощами и рисом"],
+    ["Glazură lucioasă de soia, miere și ghimbir — ca la restaurant, în 25 de minute.", "Блестящая глазурь из соевого соуса, мёда и имбиря — как в ресторане, за 25 минут."],
+    "🍱", G.warm, "asian", ["lunch", "dinner"], 3, 10, 20, 1, ["stove"],
+    [["chicken_breast", 450], ["rice", 150], ["broccoli", 200], ["carrot", 150], ["soy_sauce", 40], ["honey", 20], ["ginger", 10], ["garlic", 5], ["sesame", 8], ["green_onion", 15], ["sunflower_oil", 8]],
+    [
+      s("Fierbe orezul.", "Сварите рис.", 15),
+      s("Rumenește puiul cubulețe în ulei.", "Обжарьте курицу кубиками на масле.", 7),
+      s("Adaugă morcovul și broccoli, apoi sosul de soia, mierea, ghimbirul și usturoiul; amestecă până se leagă glazura.", "Добавьте морковь и брокколи, затем соевый соус, мёд, имбирь и чеснок; помешивайте до глазури.", 5),
+      s("Presară susan și ceapă verde; servește cu orezul.", "Посыпьте кунжутом и зелёным луком; подавайте с рисом."),
+    ], { source: { name: "Lifehacker — бесподобная курица терияки", url: "https://lifehacker.ru/recipe/bespodobnaya-kurica-teriyaki/" } }),
+
+  r("pui-teriyaki-portocala", ["Pui în sos teriyaki cu portocală", "Курица в соусе терияки с апельсиновым соком"],
+    ["Dulce-acrișor, cu portocală proaspătă în loc de zahăr.", "Кисло-сладкая, со свежим апельсином вместо сахара."],
+    "🍊", G.coral, "asian", ["lunch", "dinner"], 3, 10, 20, 1, ["stove"],
+    [["chicken_thigh", 500], ["orange", 200], ["soy_sauce", 35], ["honey", 10], ["ginger", 10], ["garlic", 5], ["buckwheat", 150], ["sesame", 6], ["sunflower_oil", 8]],
+    [
+      s("Fierbe hrișca.", "Сварите гречку.", 15),
+      s("Rumenește pulpele de pui tăiate bucăți.", "Обжарьте бёдра кусочками.", 8),
+      s("Adaugă zeama și coaja de portocală, soia, mierea, ghimbirul și usturoiul; fierbe până se îngroașă.", "Добавьте сок и цедру апельсина, соевый соус, мёд, имбирь и чеснок; уварите до густоты.", 6),
+      s("Presară susan și servește cu hrișca.", "Посыпьте кунжутом и подавайте с гречкой."),
+    ], { source: { name: "Lifehacker — курица терияки с апельсиновым соком", url: "https://lifehacker.ru/recipe/kurica-v-souse-teriyaki-s-apelsinovym-sokom/" } }),
+
+  r("nuggets-pui-migdale", ["Nuggets de pui la cuptor, în crustă de migdale", "Куриные наггетсы в духовке в миндальной панировке"],
+    ["Crocante, fără prăjeală și fără făină — copiii și adulții le adoră.", "Хрустящие, без жарки и без муки — любят и дети, и взрослые."],
+    "🍗", G.warm, "international", ["lunch", "dinner", "snack"], 3, 15, 14, 1, ["oven", "blender"],
+    [["chicken_breast", 500], ["eggs", 1], ["almonds", 80], ["paprika", 3], ["garlic", 3], ["mustard", 5], ["greek_yogurt", 120], ["dill", 10], ["salt", 4]],
+    [
+      s("Macină migdalele și amestecă-le cu boia, usturoi și sare.", "Измельчите миндаль и смешайте с паприкой, чесноком и солью."),
+      s("Taie puiul bucăți, trece-le prin oul bătut cu muștar, apoi prin migdale.", "Нарежьте курицу, обмакните в яйцо с горчицей, затем в миндаль."),
+      s("Coace la 200°C, întorcându-le la jumătate.", "Запекайте при 200°C, перевернув на середине.", 14),
+      s("Servește cu sos de iaurt și mărar.", "Подавайте с соусом из йогурта и укропа."),
+    ], { source: { name: "Lifehacker — наггетсы, запечённые в духовке", url: "https://lifehacker.ru/recipe/poleznye-kurinye-naggetsy/" } }),
+
+  r("nuggets-curcan-chefir", ["Nuggets de curcan marinate în chefir", "Наггетсы из индейки в кефирном маринаде"],
+    ["Chefirul face carnea foarte fragedă; crustă crocantă din semințe și susan.", "Кефир делает мясо очень нежным; панировка из семечек."],
+    "🍗", G.earth, "international", ["lunch", "dinner"], 3, 40, 22, 1, ["oven"],
+    [["turkey", 500], ["kefir", 200], ["sunflower_seeds", 60], ["sesame", 20], ["paprika", 3], ["salt", 4], ["cucumber", 200]],
+    [
+      s("Taie curcanul bucăți și ține-l 30 de minute în chefir cu sare și boia.", "Нарежьте индейку и замаринуйте на 30 минут в кефире с солью и паприкой.", 30),
+      s("Tăvălește bucățile prin semințe de floarea-soarelui măcinate și susan.", "Обваляйте в молотых семечках и кунжуте."),
+      s("Coace la 200°C. Servește cu castraveți.", "Запекайте при 200°C. Подавайте с огурцами.", 22),
+    ], { source: { name: "Lifehacker — наггетсы в кефирном маринаде", url: "https://lifehacker.ru/recipe/kurinye-naggetsy-v-kefirnom-marinade/" } }),
+
+  r("frigarui-pui-iaurt", ["Frigărui de pui în marinadă de iaurt, la cuptor", "Шашлык из курицы в йогуртовом маринаде в духовке"],
+    ["Gust de grătar, iarna, în bucătărie. Carnea rămâne suculentă.", "Вкус шашлыка зимой на кухне. Мясо остаётся сочным."],
+    "🍢", G.coral, "middle_eastern", ["lunch", "dinner"], 4, 70, 25, 1, ["oven"],
+    [["chicken_thigh", 700], ["greek_yogurt", 200], ["lemon", 1], ["paprika", 5], ["cumin", 3], ["garlic", 8], ["bell_pepper", 250], ["tomato", 250], ["cucumber", 250], ["salt", 6]],
+    [
+      s("Amestecă iaurtul cu lămâie, boia, chimion, usturoi și sare; marinează puiul cel puțin o oră.", "Смешайте йогурт с лимоном, паприкой, зирой, чесноком и солью; маринуйте курицу минимум час.", 60),
+      s("Pune bucățile pe frigărui, alternând cu ardei.", "Нанижите на шпажки, чередуя с перцем."),
+      s("Coace la 220°C pe grătarul cuptorului, cu o tavă dedesubt.", "Запекайте при 220°C на решётке над противнем.", 25),
+      s("Servește cu salată de roșii și castraveți.", "Подавайте с салатом из помидоров и огурцов."),
+    ], { source: { name: "Lifehacker — шашлык из курицы в йогуртовом маринаде", url: "https://lifehacker.ru/recipe/shashlyk-iz-kuricy-v-jogurtovom-marinade/" } }),
+
+  r("pui-tandoori-cuptor", ["Pui tandoori la cuptor", "Курица тандури в духовке"],
+    ["Condimente indiene, iaurt și lămâie: aromat, picant moderat, foarte ușor.", "Индийские специи, йогурт и лимон: ароматно, умеренно остро, очень легко."],
+    "🍗", G.warm, "asian", ["lunch", "dinner"], 3, 40, 25, 1, ["oven"],
+    [["chicken_breast", 500], ["greek_yogurt", 150], ["curry", 6], ["paprika", 4], ["ginger", 10], ["garlic", 5], ["lemon", 1], ["cucumber", 200], ["mint", 5], ["salt", 4]],
+    [
+      s("Amestecă iaurtul cu curry, boia, ghimbir, usturoi, lămâie și sare; marinează puiul 30 de minute.", "Смешайте йогурт с карри, паприкой, имбирём, чесноком, лимоном и солью; маринуйте курицу 30 минут.", 30),
+      s("Coace la 220°C până se rumenește pe margini.", "Запекайте при 220°C до румяных краёв.", 25),
+      s("Servește cu castravete și mentă.", "Подавайте с огурцом и мятой."),
+    ], { source: { name: "Lifehacker — курица тандури в духовке", url: "https://lifehacker.ru/recipe/kurica-tanduri-v-duxovke/" } }),
+
+  r("chiftele-curcan-sos-rosii", ["Chiftele de curcan la cuptor în sos de roșii", "Фрикадельки из индейки, запечённые в томатном соусе"],
+    ["Ca la bunica, dar ușoare: carne de curcan, sos de roșii și puțin cașcaval.", "Как у бабушки, но легче: индейка, томатный соус и немного сыра."],
+    "🍝", G.coral, "italian", ["lunch", "dinner"], 4, 15, 30, 1, ["oven"],
+    [["turkey", 600], ["eggs", 1], ["onion", 60], ["parsley", 15], ["canned_tomato", 400], ["garlic", 5], ["hard_cheese", 50], ["zucchini", 300], ["salt", 5]],
+    [
+      s("Toacă curcanul și amestecă-l cu oul, ceapa, pătrunjelul și sarea; formează chiftele.", "Измельчите индейку, смешайте с яйцом, луком, петрушкой и солью; сформируйте фрикадельки."),
+      s("Pune-le în tavă cu dovlecelul cuburi și toarnă roșiile cu usturoi.", "Выложите в форму с кабачком и залейте томатами с чесноком."),
+      s("Coace la 200°C; în ultimele 5 minute presară cașcaval.", "Запекайте при 200°C; за 5 минут до конца посыпьте сыром.", 30),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — фрикадельки из индейки в духовке", url: "https://lifehacker.ru/recipe/frikadelki-iz-indejki-zapechyonnye-v-duxovke/" } }),
+
+  r("chiftele-curcan-20min", ["Chiftele de curcan în sos de smântână și roșii (20 min)", "Тефтели из индейки в сметанно-томатном соусе за 20 минут"],
+    ["Cina rapidă care iese mereu bine.", "Быстрый ужин, который всегда получается."],
+    "🍲", G.warm, "ukrainian", ["dinner", "lunch"], 2, 8, 15, 1, ["stove"],
+    [["turkey", 400], ["eggs", 1], ["carrot", 80], ["onion", 50], ["tomato_paste", 30], ["sour_cream", 60], ["dill", 10], ["potato", 400], ["salt", 4]],
+    [
+      s("Fierbe cartofii.", "Отварите картофель.", 15),
+      s("Amestecă curcanul tocat cu oul, morcovul ras, ceapa și sarea; formează chiftele.", "Смешайте фарш индейки с яйцом, тёртой морковью, луком и солью; сформируйте тефтели."),
+      s("Pune-le în tigaie, toarnă 200 ml apă cu pastă de tomate și smântână; fierbe acoperit.", "Выложите в сковороду, залейте 200 мл воды с томатной пастой и сметаной; тушите под крышкой.", 12),
+      s("Presară mărar și servește cu cartofii.", "Посыпьте укропом и подавайте с картофелем."),
+    ], { source: { name: "Lifehacker — тефтели из индейки за 20 минут", url: "https://lifehacker.ru/recipe/tefteli-iz-indeyki/" } }),
+
+  r("plov-pui-cuptor", ["Plov cu pui la cuptor", "Плов с курицей в духовке"],
+    ["Aromat, cu morcov, chimion și usturoi — fără să stai lângă oală.", "Ароматный, с морковью, зирой и чесноком — без присмотра."],
+    "🍛", G.earth, "middle_eastern", ["lunch", "dinner"], 4, 15, 50, 1, ["oven", "stove"],
+    [["chicken_thigh", 550], ["brown_rice", 240], ["carrot", 300], ["onion", 100], ["garlic", 15], ["cumin", 4], ["paprika", 3], ["sunflower_oil", 10], ["salt", 7]],
+    [
+      s("Rumenește puiul, ceapa și morcovul fâșii într-o oală care merge la cuptor.", "Обжарьте курицу, лук и морковь соломкой в кастрюле для духовки.", 10),
+      s("Adaugă orezul spălat, chimionul, boiaua, sarea și 600 ml apă fierbinte; pune usturoiul întreg în mijloc.", "Добавьте промытый рис, зиру, паприку, соль и 600 мл кипятка; положите целый чеснок в центр."),
+      s("Acoperă și coace la 180°C.", "Накройте и запекайте при 180°C.", 45),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — плов с курицей в духовке", url: "https://lifehacker.ru/recipe/plov-s-kuricej-v-duxovke/" } }),
+
+  r("somon-lamaie-usturoi", ["Somon la cuptor cu lămâie, usturoi și ierburi", "Лосось, запечённый с лимоном и чесноком"],
+    ["În folie, 25 de minute: somon suculent, cu aromă de citrice.", "В фольге за 25 минут: сочный лосось с ароматом цитруса."],
+    "🐟", G.coral, "mediterranean", ["lunch", "dinner"], 2, 5, 25, 1, ["oven"],
+    [["salmon", 300], ["lemon", 2], ["garlic", 5], ["dill", 10], ["olive_oil", 8], ["potato", 400], ["green_beans", 200], ["salt", 3]],
+    [
+      s("Taie cartofii felii și coace-i 15 minute la 200°C.", "Нарежьте картофель и запекайте 15 минут при 200°C.", 15),
+      s("Pune somonul pe folie cu felii de lămâie, usturoi, mărar și ulei; închide folia.", "Выложите лосося на фольгу с лимоном, чесноком, укропом и маслом; заверните."),
+      s("Coace somonul și fasolea verde lângă cartofi.", "Запекайте лосося и стручковую фасоль рядом с картофелем.", 15),
+      s("Deschide folia în ultimele 3 minute ca să se rumenească.", "Раскройте фольгу за 3 минуты до конца, чтобы подрумянить.", 3),
+    ], { source: { name: "Lifehacker — лосось с лимоном и розмарином", url: "https://lifehacker.ru/recipe/losos-zapechyonnyj-s-limonom-i-rozmarinom/" } }),
+
+  r("cod-lamaie-patrunjel", ["Cod cu lămâie, usturoi și pătrunjel la cuptor", "Треска с лимоном, чесноком и петрушкой в духовке"],
+    ["Pește alb fraged sub o crustă verde aromată.", "Нежная белая рыба под ароматной зелёной корочкой."],
+    "🐟", G.blue, "mediterranean", ["lunch", "dinner"], 2, 10, 20, 1, ["oven"],
+    [["cod", 400], ["lemon", 1], ["garlic", 5], ["parsley", 20], ["olive_oil", 10], ["cauliflower", 300], ["salt", 3]],
+    [
+      s("Toacă pătrunjelul cu usturoiul, coaja de lămâie și uleiul.", "Измельчите петрушку с чесноком, цедрой лимона и маслом."),
+      s("Întinde amestecul peste pește; pune conopida buchețele în tavă.", "Покройте рыбу смесью; выложите соцветия цветной капусты в форму."),
+      s("Coace la 200°C și stropește cu zeamă de lămâie.", "Запекайте при 200°C и сбрызните лимонным соком.", 20),
+    ], { source: { name: "Lifehacker — треска с лимоном, чесноком и петрушкой", url: "https://lifehacker.ru/recipe/treska-s-limonom-chesnokom-i-petrushkoj-v-duxovke/" } }),
+
+  r("stripsuri-pui-cuptor", ["Strips de pui crocante la cuptor, cu salată coleslaw ușoară", "Куриные стрипсы в духовке с лёгким коулслоу"],
+    ["Fâșii crocante din pui, cu salată de morcov și varză cu iaurt.", "Хрустящие полоски курицы с салатом из моркови и капусты на йогурте."],
+    "🍗", G.warm, "international", ["lunch", "dinner"], 3, 15, 18, 1, ["oven"],
+    [["chicken_breast", 500], ["eggs", 1], ["sunflower_seeds", 50], ["sesame", 20], ["paprika", 4], ["cabbage", 250], ["carrot", 150], ["greek_yogurt", 100], ["lemon", 1], ["salt", 4]],
+    [
+      s("Taie puiul fâșii, trece-le prin ou și apoi prin semințele măcinate cu boia și sare.", "Нарежьте курицу полосками, обмакните в яйцо, затем в молотые семечки с паприкой и солью."),
+      s("Coace la 210°C pe hârtie de copt.", "Запекайте при 210°C на пергаменте.", 18),
+      s("Rade varza și morcovul și amestecă-le cu iaurtul și lămâia.", "Нашинкуйте капусту и морковь, смешайте с йогуртом и лимоном."),
+    ], { source: { name: "Lifehacker — куриные стрипсы в духовке", url: "https://lifehacker.ru/recipe/kurinye-stripsy-v-duxovke/" } }),
 ];
 
 /** Exemplu de video cu capitole sincronizate (URL configurat de admin). */

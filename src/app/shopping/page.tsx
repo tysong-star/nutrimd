@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCatalog } from "@/lib/catalog";
 import { useApp } from "@/lib/store";
 import { useT } from "@/lib/i18n";
@@ -36,6 +36,8 @@ export default function ShoppingPage() {
   const [period, setPeriod] = useState<Period>(menuActive ? "menu" : "week");
   const [choice, setChoice] = useState<Choice>("cheapest");
   const [tab, setTab] = useState<"mine" | "shared">("mine");
+  // Link direct spre coșul comun (/shopping/?tab=shared), ex. din Profil → Prieteni.
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("tab") === "shared") setTab("shared"); }, []);
   const [menu, setMenu] = useState(false);
   const [storesOpen, setStoresOpen] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -44,7 +46,7 @@ export default function ShoppingPage() {
   const items = useMemo(() => {
     if (period === "menu" && shopWeek) {
       // Meniul săptămânii: exact zilele alese, pentru numărul de persoane ales.
-      const base = plan ? aggregatePlan(plan, catalog, shopWeek.persons, shopWeek.start, addDays(shopWeek.start, 6)) : [];
+      const base = plan ? aggregatePlan(plan, catalog, shopWeek.factor ?? shopWeek.persons, shopWeek.start, addDays(shopWeek.start, 6)) : [];
       return mergeExtras(base, extras, catalog).filter((i) => !(excludePantry && i.pantry));
     }
     const to = period === "today" ? today : period === "week" ? addDays(today, 6) : undefined;
@@ -94,7 +96,7 @@ export default function ShoppingPage() {
     </Link>
   ) : null;
   // Bugetul e pentru gospodăria din profil; pentru meniul săptămânii îl scalăm la numărul de persoane ales.
-  const periodBudget = dailyBudget(profile) * daysInPeriod * (period === "menu" && shopWeek ? shopWeek.persons / Math.max(1, profile.householdSize) : 1);
+  const periodBudget = dailyBudget(profile) * daysInPeriod * (period === "menu" && shopWeek ? (shopWeek.factor ?? shopWeek.persons) / Math.max(1, profile.householdSize) : 1);
   const doneCount = items.filter((i) => checked[i.ingredientId]).length;
   const localStores = catalog.stores.filter((s) => s.cities.includes(profile.city));
   const storeNames = (ids: string[]) => ids.map((id) => catalog.storeMap[id]?.name).join(" + ");

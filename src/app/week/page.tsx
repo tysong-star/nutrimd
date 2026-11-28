@@ -20,6 +20,7 @@ import { recipeHref } from "@/lib/paths";
 import type { MealPlan, MealSlot, PlannedMeal } from "@/lib/types";
 import { RecipeImage } from "@/components/RecipeCard";
 import { ActionList, Button, Chip, IconButton, Input, ListGroup, Modal, PageHeader, cx } from "@/components/ui";
+import { sheetsApi, sheetsReady } from "@/lib/sheets";
 import { IconBack, IconChevron, IconPlus } from "@/components/icons";
 
 /** Lunea săptămânii care conține data. */
@@ -49,7 +50,14 @@ export default function WeekPage() {
   const today = isoDate(new Date());
 
   const [start, setStart] = useState(() => shopWeek && shopWeek.start >= mondayOf(today) ? shopWeek.start : defaultWeek(today));
-  const [persons, setPersons] = useState(shopWeek?.persons ?? profile.householdSize ?? 1);
+  const targetsKcal = calcTargets(profile).kcal;
+  // Pentru cine se cumpără: fiecare persoană cu norma ei de calorii. Rețetele din meniu sunt porționate
+  // pentru norma ta; pentru ceilalți porția se scalează după calorii (ex. 1600 kcal la 2000 = 0,8 porții).
+  const [people, setPeople] = useState<{ name: string; kcal: number }[]>(() => shopWeek?.people?.length ? shopWeek.people
+    : Array.from({ length: Math.max(1, shopWeek?.persons ?? profile.householdSize ?? 1) }, (_, i) => ({ name: i === 0 ? ((useApp.getState().sheets?.who !== "?" && useApp.getState().sheets?.who) || profile.name || t("wk.me")) : `${t("wk.person")} ${i + 1}`, kcal: i === 0 ? targetsKcal : 1800 })));
+  const persons = people.length;
+  const factor = +people.reduce((n, p) => n + p.kcal / Math.max(1, targetsKcal), 0).toFixed(2);
+  const updPerson = (i: number, patch: Partial<{ name: string; kcal: number }>) => setPeople(people.map((p, j) => (j === i ? { ...p, ...patch } : p)));
   const [picker, setPicker] = useState<{ date: string; slot: MealSlot; replace?: string } | null>(null);
   const [menu, setMenu] = useState<{ date: string; meal: PlannedMeal } | null>(null);
   const [q, setQ] = useState("");
@@ -104,13 +112,27 @@ export default function WeekPage() {
   // ---------- lista rezultată ----------
   const weekPlan: MealPlan = { ...base, days: base.days.filter((d) => dates.includes(d.date)) };
   const mealCount = weekPlan.days.reduce((n, d) => n + d.meals.length, 0);
-  const items = useMemo(() => aggregatePlan(weekPlan, catalog, persons).filter((i) => !(excludePantry && i.pantry)),
+  const items = useMemo(() => aggregatePlan(weekPlan, catalog, factor).filter((i) => !(excludePantry && i.pantry)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [plan, catalog, persons, start, excludePantry]);
+    [plan, catalog, factor, start, excludePantry]);
   const estimate = useMemo(() => (items.length ? compareStores(items, catalog, profile.city).cheapest?.total ?? 0 : 0), [items, catalog, profile.city]);
 
+  const sheets = useApp((s) => s.sheets);
+  const [shareNote, setShareNote] = useState<string | null>(null);
+  const pushShared = async () => {
+    if (!sheetsReady(sheets)) return;
+    setShareNote(t("common.loading"));
+    try {
+      await sheetsApi.mergeList(sheets, items.map((i) => {
+        const ing = catalog.ingMap[i.ingredientId];
+        return { id: i.ingredientId, produs: l(ing.name), cantitate: +i.amount.toFixed(2), unitate: ing.unit, raion: i.aisle };
+      }));
+      setShareNote(`✓ ${t("sh.pushed", { n: items.length })}`);
+    } catch (e) { setShareNote(`⚠️ ${(e as Error).message}`); }
+  };
+
   const generate = () => {
-    set({ shopWeek: { start, persons }, shoppingChecked: {} });
+    set({ shopWeek: { start, persons, people, factor }, shoppingChecked: {} });
     router.push("/shopping/?menu=1");
   };
 
@@ -151,15 +173,25 @@ export default function WeekPage() {
         <IconButton label="›" onClick={() => setStart(addDays(start, 7))}><IconChevron width={18} height={18} /></IconButton>
       </div>
 
-      {/* Persoane */}
-      <div className="mb-5 flex items-center justify-between rounded-2xl bg-white px-4 py-2 shadow-card dark:bg-[#1c1c1e] dark:shadow-none">
-        <span className="text-[17px]">👥 {t("wk.persons")}</span>
-        <div className="flex items-center gap-3">
-          <IconButton label="-" onClick={() => setPersons(Math.max(1, persons - 1))}>−</IconButton>
-          <span className="w-16 text-center text-[17px] font-semibold tabular-nums">{t("wk.personsN", { n: persons })}</span>
-          <IconButton label="+" onClick={() => setPersons(Math.min(12, persons + 1))}>+</IconButton>
-        </div>
-      </div>
+      {/* Persoane și norma de calorii */}
+      <ListGroup title={`👥 ${t("wk.forWhom")}`} footer={t("wk.factorHint", { f: factor.toLocaleString(lang === "ro" ? "ro-MD" : "ru-MD") })}>
+        {people.map((p, i) => (
+          <div key={i} className="flex items-center gap-2 px-4 py-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: ["#0a84ff", "#ff375f", "#30d158", "#ff9f0a", "#bf5af2", "#64d2ff"][i % 6] }} />
+            <input value={p.name} onChange={(e) => updPerson(i, { name: e.target.value })} aria-label={t("fr.yourName")}
+              className="min-w-0 flex-1 bg-transparent text-[17px] outline-none" />
+            <IconButton label="-100" onClick={() => updPerson(i, { kcal: Math.max(1000, p.kcal - 100) })}>−</IconButton>
+            <span className="w-[86px] text-center text-[15px] font-semibold tabular-nums">{p.kcal} kcal</span>
+            <IconButton label="+100" onClick={() => updPerson(i, { kcal: Math.min(4500, p.kcal + 100) })}>+</IconButton>
+            {people.length > 1 && <button type="button" onClick={() => setPeople(people.filter((_, j) => j !== i))} aria-label={t("common.delete")} className="ml-1 text-[17px] text-ink-3">✕</button>}
+          </div>
+        ))}
+        {people.length < 12 && (
+          <button type="button" onClick={() => setPeople([...people, { name: `${t("wk.person")} ${people.length + 1}`, kcal: 1800 }])} className="flex min-h-[48px] w-full items-center gap-2 px-4 text-left text-[17px] text-brand-600 active:bg-black/[0.04]">
+            <IconPlus width={18} height={18} /> {t("wk.addPerson")}
+          </button>
+        )}
+      </ListGroup>
 
       <div className="mb-5 flex flex-col gap-2">
         <Button variant="secondary" onClick={autofill}>{t("wk.autofill")}</Button>
@@ -218,7 +250,11 @@ export default function WeekPage() {
           <p className="mb-2 text-center text-[13px] tabular-nums text-ink-2 dark:text-[#98989d]">
             {t("wk.meals", { n: mealCount })} · {t("wk.products", { n: items.length })}{estimate > 0 ? ` · ~${mdl(estimate, lang, 0)}` : ""}
           </p>
-          <Button size="lg" className="w-full" disabled={items.length === 0} onClick={generate}>{t("wk.generate")}</Button>
+          <div className="flex gap-2">
+            <Button size="lg" className="flex-1" disabled={items.length === 0} onClick={generate}>{t("wk.generate")}</Button>
+            {sheetsReady(sheets) && <Button size="lg" variant="secondary" disabled={items.length === 0} onClick={pushShared} aria-label={t("wk.pushShared")}>🧺</Button>}
+          </div>
+          {shareNote && <p className="mt-1 text-center text-[13px] text-brand-700 dark:text-brand-400" role="status">{shareNote}</p>}
         </div>
       </div>
 

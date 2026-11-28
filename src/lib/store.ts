@@ -40,7 +40,7 @@ export interface AppState {
   shoppingExtras: { uid: string; recipeId: string; servings: number; items: { id: string; amount: number }[] }[];
   excludePantry: boolean;
   /** Săptămâna aleasă pentru cumpărături (luni) + pentru câte persoane se cumpără. */
-  shopWeek: { start: string; persons: number } | null;
+  shopWeek: { start: string; persons: number; people?: { name: string; kcal: number }[]; factor?: number } | null;
   userReviews: Review[];
   reminders: { enabled: boolean; times: Partial<Record<MealSlot, string>>; water: boolean; shoppingDay: number | null };
   isAdmin: boolean;
@@ -100,7 +100,7 @@ const initial = {
   shoppingChecked: {},
   shoppingExtras: [],
   excludePantry: true,
-  shopWeek: null as { start: string; persons: number } | null,
+  shopWeek: null as AppState["shopWeek"],
   userReviews: [],
   reminders: { enabled: false, times: { breakfast: "08:00", lunch: "13:00", dinner: "19:00" }, water: true, shoppingDay: 6 },
   isAdmin: false,

@@ -1,4 +1,5 @@
 "use client";
+import { NamePrompt } from "./Friends";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode, type SVGProps } from "react";
@@ -151,6 +152,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
       <ThemeAndScale />
+      {!immersive && <NamePrompt />}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-2">Skip</a>
       {!immersive && (
         <header className="no-print sticky top-0 z-30 hidden border-b border-black/[0.06] bg-surface/80 backdrop-blur-xl dark:border-white/10 dark:bg-black/70 md:block">

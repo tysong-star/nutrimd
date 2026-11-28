@@ -10,8 +10,9 @@ import { LangSwitch } from "@/components/AppShell";
 import { DietSection, GoalSection, KitchenSection, MealsBudgetSection, PersonalSection, TargetsSection } from "@/components/ProfileSections";
 import { isSupabaseConfigured, signOut } from "@/lib/supabase";
 import { SheetsSettings } from "@/components/SheetsSettings";
+import { FriendsSection } from "@/components/Friends";
 
-type SectionId = "personal" | "goal" | "targets" | "meals" | "diet" | "kitchen" | "sheets" | "appearance" | "account" | "data";
+type SectionId = "personal" | "goal" | "targets" | "meals" | "diet" | "kitchen" | "sheets" | "friends" | "appearance" | "account" | "data";
 
 function RowIcon({ bg, children }: { bg: string; children: ReactNode }) {
   return <span className="flex h-8 w-8 items-center justify-center rounded-lg text-[16px] text-white" style={{ background: bg }} aria-hidden>{children}</span>;
@@ -45,7 +46,7 @@ export default function ProfilePage() {
   const p = state.profile;
   const titles: Record<SectionId, string> = {
     personal: t("ob.personal"), goal: t("ob.goal"), targets: t("prof.targets"), meals: t("ob.meals"), diet: t("ob.diet"),
-    kitchen: t("ob.kitchen"), sheets: "Google Sheets", appearance: t("prof.appearance"), account: t("prof.account"), data: t("prof.data"),
+    kitchen: t("ob.kitchen"), sheets: "Google Sheets", friends: t("fr.title"), appearance: t("prof.appearance"), account: t("prof.account"), data: t("prof.data"),
   };
   const row = (id: SectionId, bg: string, icon: string, subtitle?: string) => (
     <ListRow key={id} onClick={() => setOpen(id)} chevron left={<RowIcon bg={bg}>{icon}</RowIcon>} title={titles[id]} right={subtitle} />
@@ -68,6 +69,7 @@ export default function ProfilePage() {
         {row("kitchen", "#ff6961", "♨")}
       </ListGroup>
       <ListGroup>
+        {row("friends", "#ff375f", "♥", state.sheets?.who && state.sheets.who !== "?" ? state.sheets.who : undefined)}
         {row("sheets", "#0f9d58", "▦", state.sheets?.url ? "✓" : undefined)}
         {row("appearance", "#5e5ce6", "Aa", lang.toUpperCase())}
         {row("account", "#8e8e93", "⚙︎")}
@@ -85,6 +87,7 @@ export default function ProfilePage() {
           {open === "diet" && <DietSection />}
           {open === "kitchen" && <KitchenSection />}
           {open === "sheets" && <SheetsSettings />}
+          {open === "friends" && <FriendsSection onOpenSheets={() => setOpen("sheets")} />}
           {open === "appearance" && (
             <div className="space-y-5">
               <div className="flex items-center justify-between"><span className="text-[17px]">{t("prof.language")}</span><LangSwitch /></div>

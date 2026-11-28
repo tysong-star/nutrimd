@@ -11,6 +11,7 @@ import { AISLE_ORDER, formatAmount, type ShoppingItem } from "@/lib/shopping";
 import type { Catalog } from "@/lib/catalog";
 import { Button, EmptyState, Input, RoundCheck, cx } from "./ui";
 import { ProductPhoto } from "./RecipeCard";
+import { personColor, splitWho } from "./Friends";
 
 export function SharedList({ myItems, catalog }: { myItems: ShoppingItem[]; catalog: Catalog }) {
   const { t, l, lang } = useT();
@@ -20,6 +21,7 @@ export function SharedList({ myItems, catalog }: { myItems: ShoppingItem[]; cata
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [newItem, setNewItem] = useState("");
+  const [person, setPerson] = useState<string | null>(null);
   const pausedUntil = useRef(0);
 
   const load = useCallback(async () => {
@@ -62,7 +64,9 @@ export function SharedList({ myItems, catalog }: { myItems: ShoppingItem[]; cata
     return unit ? formatAmount(n, unit, lang) : `${n} ${it.unitate}`;
   };
 
-  const groups = (rows ?? []).reduce<Record<string, SharedItem[]>>((acc, r) => ((acc[r.raion || "other"] ??= []).push(r), acc), {});
+  const people = [...new Set((rows ?? []).flatMap((r) => splitWho(r.cine)))];
+  const visible = (rows ?? []).filter((r) => !person || splitWho(r.cine).includes(person));
+  const groups = visible.reduce<Record<string, SharedItem[]>>((acc, r) => ((acc[r.raion || "other"] ??= []).push(r), acc), {});
   const order = Object.keys(groups).sort((a, b) => AISLE_ORDER.indexOf(a as never) - AISLE_ORDER.indexOf(b as never));
   const done = (rows ?? []).filter((r) => isChecked(r.bifat)).length;
 
@@ -84,6 +88,16 @@ export function SharedList({ myItems, catalog }: { myItems: ShoppingItem[]; cata
         <EmptyState emoji="🧺" title={t("sh.emptyShared")} text={t("sh.emptySharedHint")} />
       ) : (
         <>
+          {people.length > 1 && (
+            <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
+              <button type="button" onClick={() => setPerson(null)} className={cx("min-h-[36px] shrink-0 rounded-full px-3.5 text-[15px]", !person ? "bg-ink text-white dark:bg-white dark:text-black" : "bg-white dark:bg-[#2c2c2e]")}>{t("fr.all")}</button>
+              {people.map((p) => (
+                <button key={p} type="button" onClick={() => setPerson(person === p ? null : p)} className={cx("flex min-h-[36px] shrink-0 items-center gap-2 rounded-full px-3.5 text-[15px]", person === p ? "bg-ink text-white dark:bg-white dark:text-black" : "bg-white dark:bg-[#2c2c2e]")}>
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: personColor(p) }} />{p}{p === cfg.who ? ` (${t("fr.you")})` : ""}
+                </button>
+              ))}
+            </div>
+          )}
           <p className="mb-3 px-1 text-[13px] text-ink-2">{t("shop.checked", { a: done, b: rows.length })}</p>
           <div>
             {order.map((aisle) => (
@@ -100,7 +114,12 @@ export function SharedList({ myItems, catalog }: { myItems: ShoppingItem[]; cata
                           {known ? <ProductPhoto id={known.id} size={44} /> : <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5f5f7] text-xl dark:bg-[#2c2c2e]">📝</span>}
                           <div className="min-w-0">
                             <p className={cx("truncate text-[17px]", c && "line-through")}>{known ? l(known.name) : String(it.produs)}</p>
-                            <p className="truncate text-[13px] text-ink-2 dark:text-[#98989d]">{[amountOf(it), it.cine].filter(Boolean).join(" · ")}</p>
+                            <p className="flex items-center gap-1.5 truncate text-[13px] text-ink-2 dark:text-[#98989d]">
+                              <span>{amountOf(it)}</span>
+                              {splitWho(it.cine).map((w) => (
+                                <span key={w} className="inline-flex items-center gap-1 rounded-full px-1.5 text-[12px] font-medium text-white" style={{ background: personColor(w) }}>{w}</span>
+                              ))}
+                            </p>
                           </div>
                         </button>
                       </li>
