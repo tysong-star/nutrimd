@@ -116,6 +116,8 @@ export interface Recipe {
   steps: RecipeStep[];
   extraTags?: string[];
   mealPrepFriendly?: boolean;
+  /** Rețeta originală / sursa de inspirație (site de rețete sau nutriție). */
+  source?: { name: string; url: string };
   custom?: boolean;
 }
 

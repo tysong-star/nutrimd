@@ -459,6 +459,7 @@ const D = {
   "rec.tabSteps": ["Pași", "Шаги"],
   "rec.tabNutrition": ["Nutriție", "КБЖУ"],
   "home.items": ["{n} produse", "{n} товаров"],
+  "rec.source": ["Rețeta originală", "Оригинальный рецепт"],
   "rec.toBuy": ["De cumpărat", "Нужно купить"],
   "rec.toBuyHint": ["Pentru {n} porții · cel mai ieftin magazin", "На {n} порц. · самый дешёвый магазин"],
   "rec.addToList": ["Adaugă în lista de cumpărături", "Добавить в список покупок"],

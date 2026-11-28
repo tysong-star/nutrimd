@@ -649,6 +649,310 @@ export const RECIPES: Recipe[] = [
       s("Ia de pe foc, adaugă menta și lasă 5 minute la infuzat.", "Снимите с огня, добавьте мяту и настаивайте 5 минут.", 5),
       s("Strecoară și adaugă zeamă de lămâie.", "Процедите и добавьте лимонный сок."),
     ]),
+  // ---------------- PP: bogate în proteine, blat din brânză/ou/iaurt/legume, doar pui sau ton ----------------
+  // Fiecare rețetă are link spre sursa originală (site de rețete/nutriție). Textul pașilor e adaptat.
+  r("shaorma-blat-morcov", ["Shaorma fără făină: blat de morcov, brânză și ou, cu pui", "Шаурма без муки: лаваш из моркови, сыра и яиц с курицей"],
+    ["Blatul se coace 20 de minute din morcov ras, ouă și cașcaval; se rulează cu pui și sos de iaurt.", "Корж из тёртой моркови, яиц и сыра печётся 20 минут; сворачивается с курицей и йогуртовым соусом."],
+    "🌯", G.warm, "middle_eastern", ["lunch", "dinner"], 2, 15, 35, 2, ["oven", "stove"],
+    [["carrot", 300], ["eggs", 3], ["hard_cheese", 60], ["chicken_breast", 300], ["cucumber", 150], ["tomato", 150], ["greek_yogurt", 100], ["garlic", 5], ["dill", 10], ["paprika", 3], ["olive_oil", 5], ["salt", 3]],
+    [
+      s("Rade morcovul și cașcavalul, amestecă-le cu ouăle și puțină sare.", "Натрите морковь и сыр, смешайте с яйцами и солью."),
+      s("Întinde compoziția subțire pe hârtie de copt și coace la 190°C.", "Распределите тонким слоем на пергаменте и выпекайте при 190°C.", 20),
+      s("Taie puiul fâșii, condimentează cu boia și rumenește-l în tigaie.", "Нарежьте курицу полосками, приправьте паприкой и обжарьте.", 10),
+      s("Amestecă iaurtul cu usturoi și mărar; unge blatul, pune puiul și legumele, rulează strâns.", "Смешайте йогурт с чесноком и укропом; смажьте корж, выложите курицу и овощи, плотно сверните."),
+    ], { source: { name: "VkusVill — Шаурма из моркови", url: "https://vkusvill.ru/media/recipes/shaurma-iz-morkovi.html" } }),
+
+  r("shaorma-blat-dovlecel", ["Shaorma cu blat de dovlecel și brânză, cu pui", "Шаурма на кабачковом лаваше с курицей"],
+    ["Blat subțire din dovlecel ras, ou și cașcaval; umplutură de pui și legume.", "Тонкий корж из кабачка, яйца и сыра; начинка из курицы и овощей."],
+    "🌯", G.green, "middle_eastern", ["lunch", "dinner"], 2, 15, 30, 2, ["oven", "stove"],
+    [["zucchini", 400], ["eggs", 2], ["hard_cheese", 60], ["chicken_breast", 300], ["lettuce", 60], ["tomato", 150], ["greek_yogurt", 100], ["garlic", 5], ["salt", 3], ["black_pepper", 1]],
+    [
+      s("Rade dovlecelul, sărează-l și stoarce bine apa după 10 minute.", "Натрите кабачок, посолите и через 10 минут хорошо отожмите."),
+      s("Amestecă-l cu ouăle și cașcavalul ras, întinde pe hârtie de copt și coace la 200°C.", "Смешайте с яйцами и тёртым сыром, распределите на пергаменте, выпекайте при 200°C.", 20),
+      s("Gătește puiul fâșii în tigaie.", "Обжарьте курицу полосками.", 10),
+      s("Unge blatul cu iaurt cu usturoi, adaugă puiul, salata și roșiile și rulează.", "Смажьте корж йогуртом с чесноком, выложите курицу, салат и помидоры, сверните."),
+    ], { source: { name: "Lifehacker — завтрак из кабачка с яйцом и сыром", url: "https://lifehacker.ru/recipe/zavtrak-iz-kabachka/" } }),
+
+  r("rulou-omleta-pui", ["Rulou de omletă la cuptor cu pui și castravete", "Омлетный рулет в духовке с курицей и огурцом"],
+    ["Omletă cu cașcaval coaptă în tavă, rulată cu pui, cremă de brânză și castravete.", "Омлет с сыром на противне, свёрнутый с курицей, творожным сыром и огурцом."],
+    "🥚", G.warm, "international", ["breakfast", "lunch", "dinner"], 2, 10, 20, 2, ["oven"],
+    [["eggs", 5], ["hard_cheese", 40], ["chicken_breast", 200], ["cream_cheese", 60], ["cucumber", 150], ["dill", 10], ["salt", 3]],
+    [
+      s("Fierbe sau coace pieptul de pui și taie-l fâșii.", "Отварите или запеките куриное филе и нарежьте полосками.", 15),
+      s("Bate ouăle cu sare și cașcaval ras, toarnă pe tava cu hârtie și coace la 180°C.", "Взбейте яйца с солью и тёртым сыром, вылейте на противень с пергаментом, выпекайте при 180°C.", 12),
+      s("Unge omleta caldă cu cremă de brânză, pune puiul, castravetele și mărarul.", "Смажьте тёплый омлет творожным сыром, выложите курицу, огурец и укроп."),
+      s("Rulează strâns, lasă 10 minute la rece și taie felii.", "Плотно сверните, охладите 10 минут и нарежьте."),
+    ], { source: { name: "Lifehacker — яичный ролл с сыром", url: "https://lifehacker.ru/recipe/neobychnyj-yaichnyj-roll-s-syrom/" } }),
+
+  r("lavas-branza-ou-ton", ["Lavaș din brânză și ou, cu ton", "Лаваш из творога и яиц с тунцом"],
+    ["Blat proteic din brânză de vaci și ouă, umplut cu ton, ou și castravete.", "Белковый корж из творога и яиц с тунцом, яйцом и огурцом."],
+    "🫓", G.blue, "international", ["breakfast", "lunch", "dinner"], 2, 10, 20, 2, ["oven", "blender"],
+    [["cottage_cheese", 200], ["eggs", 3], ["tuna_can", 160], ["cucumber", 150], ["greek_yogurt", 60], ["green_onion", 15], ["salt", 2]],
+    [
+      s("Mixează brânza de vaci cu 2 ouă și puțină sare până devine cremoasă.", "Взбейте творог с 2 яйцами и солью до кремообразности."),
+      s("Întinde subțire pe hârtie de copt și coace la 180°C până se rumenește.", "Распределите тонко на пергаменте и выпекайте при 180°C до румяности.", 20),
+      s("Fierbe al treilea ou; amestecă tonul cu iaurtul, oul tocat și ceapa verde.", "Сварите третье яйцо; смешайте тунец с йогуртом, рубленым яйцом и луком."),
+      s("Pune umplutura și castravetele pe blat și rulează.", "Выложите начинку и огурец на корж и сверните."),
+    ], { source: { name: "Т—Ж — ПП-риет из тунца", url: "https://t-j.ru/tuna-riet/" } }),
+
+  r("wrap-salata-pui", ["Wrap în frunze de salată cu pui și sos de iaurt", "Ролл в листьях салата с курицей и йогуртовым соусом"],
+    ["Fără lipie: frunze crocante de salată, pui la tigaie și sos de iaurt cu usturoi.", "Без лаваша: хрустящие листья салата, курица и йогуртовый соус с чесноком."],
+    "🥬", G.green, "international", ["lunch", "dinner"], 2, 10, 12, 1, ["stove"],
+    [["chicken_breast", 350], ["lettuce", 150], ["cucumber", 150], ["tomato", 150], ["greek_yogurt", 120], ["garlic", 5], ["paprika", 3], ["olive_oil", 8], ["lemon", 1], ["salt", 3]],
+    [
+      s("Taie puiul fâșii, condimentează cu boia și sare și rumenește-l în ulei.", "Нарежьте курицу, приправьте паприкой и солью, обжарьте на масле.", 10),
+      s("Amestecă iaurtul cu usturoi și lămâie.", "Смешайте йогурт с чесноком и лимоном."),
+      s("Pune puiul, legumele și sosul în frunze mari de salată și rulează.", "Выложите курицу, овощи и соус на крупные листья салата и сверните."),
+    ], { source: { name: "Lifehacker — ПП-шаурма с курицей", url: "https://lifehacker.ru/recipe/pp-shaurma-s-kuricej/" } }),
+
+  r("pizza-blat-pui", ["Pizza cu blat din piept de pui tocat", "Пицца на основе из куриного фарша"],
+    ["Blatul e carne de pui — 0 făină, multe proteine.", "Основа — куриный фарш: без муки, много белка."],
+    "🍕", G.coral, "italian", ["lunch", "dinner"], 3, 15, 30, 2, ["oven", "blender"],
+    [["chicken_breast", 500], ["eggs", 1], ["mozzarella", 120], ["tomato", 200], ["tomato_paste", 40], ["bell_pepper", 100], ["salt", 4], ["black_pepper", 1]],
+    [
+      s("Toacă pieptul de pui în blender cu oul, sarea și piperul.", "Измельчите филе в блендере с яйцом, солью и перцем."),
+      s("Întinde-l într-un cerc de 1 cm pe hârtie de copt și coace la 190°C.", "Распределите кругом толщиной 1 см на пергаменте, запекайте при 190°C.", 15),
+      s("Unge cu pastă de tomate, pune roșii, ardei și mozzarella.", "Смажьте томатной пастой, выложите помидоры, перец и моцареллу."),
+      s("Mai coace până se topește brânza.", "Запекайте, пока сыр не расплавится.", 12),
+    ], { source: { name: "Sportmaster — 5 рецептов ПП-пиццы без муки", url: "https://www.sportmaster.ru/media/articles/bez-muki-5-receptov-pp-piccy" } }),
+
+  r("pizza-iaurt-ton", ["Pizza pe tavă cu blat de iaurt și ou, cu ton", "Пицца на противне на йогуртовом тесте с тунцом"],
+    ["Aluat din iaurt grecesc, ou și puțină făină, fără drojdie; topping de ton și roșii.", "Тесто из греческого йогурта, яйца и немного муки без дрожжей; начинка — тунец и помидоры."],
+    "🍕", G.coral, "italian", ["lunch", "dinner"], 3, 15, 25, 2, ["oven"],
+    [["greek_yogurt", 250], ["eggs", 1], ["flour", 150], ["baking_powder", 5], ["tuna_can", 160], ["tomato", 200], ["mozzarella", 100], ["tomato_paste", 40], ["pickles", 60], ["salt", 3]],
+    [
+      s("Amestecă iaurtul, oul, făina, praful de copt și sarea într-un aluat moale.", "Смешайте йогурт, яйцо, муку, разрыхлитель и соль в мягкое тесто."),
+      s("Întinde-l subțire în tava cu hârtie și coace 8 minute la 220°C.", "Раскатайте тонко на противне и выпекайте 8 минут при 220°C.", 8),
+      s("Unge cu pastă de tomate; pune tonul, roșiile, castraveții murați și mozzarella.", "Смажьте томатной пастой; выложите тунец, помидоры, огурцы и моцареллу."),
+      s("Coace până se topește brânza.", "Выпекайте, пока сыр не расплавится.", 12),
+    ], { source: { name: "The Big Man's World — Protein Pizza", url: "https://thebigmansworld.com/protein-pizza/" } }),
+
+  r("hachapuri-pp", ["Hachapuri PP cu brânză și ou", "ПП-хачапури с сыром и яйцом"],
+    ["Aluat din brânză de vaci și albuș, cu telemea și gălbenuș la final.", "Тесто из творога и белка, с брынзой и желтком в конце."],
+    "🥚", G.warm, "middle_eastern", ["breakfast", "lunch"], 2, 10, 25, 2, ["oven"],
+    [["cottage_cheese", 250], ["eggs", 4], ["flour", 40], ["baking_powder", 4], ["sheep_cheese", 60], ["mozzarella", 60], ["salt", 1]],
+    [
+      s("Amestecă brânza de vaci cu 2 albușuri, făina, praful de copt și sarea.", "Смешайте творог с 2 белками, мукой, разрыхлителем и солью."),
+      s("Formează 2 bărcuțe pe hârtie de copt și umple-le cu telemea și mozzarella rase.", "Сформируйте 2 лодочки на пергаменте и наполните тёртыми брынзой и моцареллой."),
+      s("Coace la 200°C.", "Выпекайте при 200°C.", 20),
+      s("Pune câte un gălbenuș (sau ou întreg) în fiecare și mai coace 3–4 minute.", "Положите в каждую желток (или яйцо) и выпекайте ещё 3–4 минуты.", 4),
+    ], { source: { name: "Т—Ж — ПП-хачапури с творогом", url: "https://t-j.ru/zavtrak-na-stole-pp-khachapury-s-tvorogom-ili-drugoe/" } }),
+
+  r("lipii-branza-tigaie", ["Lipii leneșe cu brânză, la tigaie", "Ленивое хачапури с творогом и брынзой на сковороде"],
+    ["Mic dejun de 15 minute: brânză de vaci, ou și telemea, la tigaie.", "Завтрак за 15 минут: творог, яйцо и брынза на сковороде."],
+    "🫓", G.warm, "moldovan", ["breakfast"], 2, 5, 12, 1, ["stove"],
+    [["cottage_cheese", 200], ["eggs", 2], ["flour", 40], ["sheep_cheese", 60], ["dill", 10], ["sunflower_oil", 5]],
+    [
+      s("Amestecă brânza de vaci, ouăle, făina, telemeaua rasă și mărarul.", "Смешайте творог, яйца, муку, тёртую брынзу и укроп."),
+      s("Întinde compoziția într-o tigaie unsă, acoperă cu capac și gătește la foc mic.", "Распределите в смазанной сковороде, накройте крышкой и готовьте на слабом огне.", 6),
+      s("Întoarce și mai gătește pe partea cealaltă.", "Переверните и доведите до готовности.", 5),
+    ], { source: { name: "Lifehacker — ленивое хачапури на сковороде", url: "https://lifehacker.ru/recipe/lenivoe-xachapuri-s-tvorogom-na-skovorode/" } }),
+
+  r("achma-lavas-pp", ["Plăcintă leneșă din lavaș cu brânză și ou (ачма PP)", "Ленивая ПП-ачма из лаваша"],
+    ["Foi de lavaș înmuiate în ouă și lapte, cu brânză de vaci, coapte la cuptor.", "Листы лаваша в яично-молочной заливке с творогом, запечённые в духовке."],
+    "🥧", G.warm, "middle_eastern", ["breakfast", "snack"], 4, 15, 30, 1, ["oven"],
+    [["lavash", 200], ["cottage_cheese", 300], ["eggs", 3], ["milk", 200], ["sheep_cheese", 80], ["dill", 15]],
+    [
+      s("Bate ouăle cu laptele; amestecă brânza de vaci cu telemeaua și mărarul.", "Взбейте яйца с молоком; смешайте творог с брынзой и укропом."),
+      s("Așază foi de lavaș înmuiate în ouă și straturi de brânză în tavă.", "Выкладывайте в форму листы лаваша, смоченные в яйцах, чередуя с творогом."),
+      s("Toarnă restul de ouă și coace la 190°C.", "Залейте остатками яиц и запекайте при 190°C.", 30),
+    ], { source: { name: "Lifehacker — ленивая ПП-ачма из лаваша", url: "https://lifehacker.ru/recipe/pp-achma-iz-lavasha/" } }),
+
+  r("caserola-dovlecei-pui", ["Caserolă proteică de dovlecei cu pui și brânză", "Белковая запеканка из кабачков с курицей и сыром"],
+    ["Pui, dovlecei, ouă și iaurt — o cină ușoară la cuptor.", "Курица, кабачки, яйца и йогурт — лёгкий ужин в духовке."],
+    "🥘", G.green, "international", ["lunch", "dinner"], 4, 15, 35, 1, ["oven"],
+    [["chicken_breast", 400], ["zucchini", 500], ["eggs", 3], ["greek_yogurt", 150], ["hard_cheese", 60], ["tomato", 150], ["garlic", 5], ["dill", 10], ["salt", 5]],
+    [
+      s("Taie puiul și dovleceii cuburi mici; sărează dovleceii și stoarce-i.", "Нарежьте курицу и кабачки кубиками; кабачки посолите и отожмите."),
+      s("Bate ouăle cu iaurtul, usturoiul și mărarul.", "Взбейте яйца с йогуртом, чесноком и укропом."),
+      s("Pune puiul și dovleceii în tavă, toarnă amestecul, adaugă roșii și cașcaval.", "Выложите курицу и кабачки в форму, залейте смесью, добавьте помидоры и сыр."),
+      s("Coace la 180°C.", "Запекайте при 180°C.", 35),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — белковая запеканка из кабачков с курицей", url: "https://lifehacker.ru/recipe/belkovaya-zapekanka-iz-kabachkov-s-kuricei/" } }),
+
+  r("caserola-ton-dovlecei", ["Caserolă de ton cu dovlecei", "Белковая запеканка с тунцом и кабачками"],
+    ["Ton, dovlecei și ouă la cuptor — gata în 40 de minute.", "Тунец, кабачки и яйца в духовке — за 40 минут."],
+    "🥘", G.blue, "international", ["lunch", "dinner"], 3, 10, 30, 1, ["oven"],
+    [["tuna_can", 320], ["zucchini", 500], ["eggs", 3], ["greek_yogurt", 100], ["hard_cheese", 50], ["dill", 10], ["salt", 3]],
+    [
+      s("Rade dovleceii, sărează-i și stoarce-i bine.", "Натрите кабачки, посолите и хорошо отожмите."),
+      s("Amestecă-i cu tonul scurs, ouăle, iaurtul și mărarul.", "Смешайте с тунцом, яйцами, йогуртом и укропом."),
+      s("Pune în tavă, presară cașcaval și coace la 180°C.", "Выложите в форму, посыпьте сыром, запекайте при 180°C.", 30),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — запеканка с тунцом и кабачками", url: "https://lifehacker.ru/recipe/zapekanki-s-tuncom-i-kabachkami/" } }),
+
+  r("lasagna-dovlecei-pui", ["Lasagna din dovlecei cu pui și brânză de vaci", "Диетическая лазанья из кабачков с творогом и курицей"],
+    ["Foi de dovlecel în loc de paste, cu sos de roșii și brânză de vaci.", "Пластины кабачка вместо листов теста, томатный соус и творог."],
+    "🍝", G.coral, "italian", ["lunch", "dinner"], 4, 20, 30, 2, ["oven", "stove"],
+    [["zucchini", 600], ["chicken_breast", 400], ["canned_tomato", 400], ["cottage_cheese", 250], ["eggs", 1], ["mozzarella", 100], ["garlic", 5], ["olive_oil", 10], ["salt", 5]],
+    [
+      s("Taie dovleceii felii subțiri pe lungime.", "Нарежьте кабачки тонкими пластинами вдоль."),
+      s("Toacă puiul și călește-l cu usturoiul, apoi adaugă roșiile și fierbe.", "Измельчите курицу, обжарьте с чесноком, добавьте томаты и потушите.", 10),
+      s("Amestecă brânza de vaci cu oul. Pune straturi: dovlecel, pui, brânză.", "Смешайте творог с яйцом. Выкладывайте слоями: кабачок, курица, творог."),
+      s("Termină cu mozzarella și coace la 190°C.", "Сверху моцарелла; запекайте при 190°C.", 30),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — диетическая лазанья из кабачков", url: "https://lifehacker.ru/recipe/dieticheskaya-lazanya-iz-kabachkov-s-tvorogom/" } }),
+
+  r("musaca-vinete-pui", ["Musaca ușoară de vinete cu pui tocat", "Мусака с куриным фаршем и баклажанами"],
+    ["Vinete coapte, pui tocat cu roșii și sos de iaurt cu ou în loc de bechamel.", "Печёные баклажаны, куриный фарш с томатами и соус из йогурта с яйцом вместо бешамеля."],
+    "🍆", G.beet, "mediterranean", ["lunch", "dinner"], 4, 20, 40, 2, ["oven", "stove"],
+    [["eggplant", 600], ["chicken_breast", 450], ["canned_tomato", 400], ["onion", 80], ["greek_yogurt", 200], ["eggs", 1], ["hard_cheese", 50], ["olive_oil", 10], ["cumin", 2], ["salt", 5]],
+    [
+      s("Taie vinetele felii și coace-le 15 minute la 200°C.", "Нарежьте баклажаны и запеките 15 минут при 200°C.", 15),
+      s("Călește ceapa și puiul tocat, adaugă roșiile și chimionul.", "Обжарьте лук и куриный фарш, добавьте томаты и зиру.", 12),
+      s("Straturi în tavă: vinete, carne, vinete. Toarnă iaurtul bătut cu oul și presară cașcaval.", "Слоями: баклажаны, фарш, баклажаны. Залейте йогуртом с яйцом, посыпьте сыром."),
+      s("Coace la 180°C.", "Запекайте при 180°C.", 25),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — мусака с куриным фаршем", url: "https://lifehacker.ru/recipe/musaka-s-kurinym-farshem-i-baklazhanami/" } }),
+
+  r("pui-smantana-ciuperci", ["Pui în sos de smântână cu ciuperci, cu piure", "Фрикасе из курицы со сметанным соусом и пюре"],
+    ["Comfort food: pui și ciuperci în sos cremos, servit cu piure.", "Курица и шампиньоны в нежном соусе с пюре."],
+    "🍲", G.earth, "international", ["lunch", "dinner"], 3, 15, 30, 2, ["stove"],
+    [["chicken_breast", 450], ["mushrooms", 300], ["onion", 80], ["sour_cream", 150], ["potato", 600], ["milk", 100], ["dill", 10], ["sunflower_oil", 10], ["salt", 5]],
+    [
+      s("Fierbe cartofii și fă piure cu laptele cald.", "Отварите картофель и сделайте пюре с тёплым молоком.", 20),
+      s("Rumenește puiul cubulețe, apoi scoate-l.", "Обжарьте курицу кубиками и выньте.", 6),
+      s("Călește ceapa și ciupercile, adaugă puiul și smântâna; fierbe 5 minute.", "Обжарьте лук и грибы, верните курицу, добавьте сметану; тушите 5 минут.", 8),
+      s("Presară mărar și servește cu piureul.", "Посыпьте укропом и подавайте с пюре."),
+    ], { source: { name: "Lifehacker — фрикасе из курицы со сметанным соусом", url: "https://lifehacker.ru/recipe/frikase-iz-kuricy-so-smetannym-sousom/" } }),
+
+  r("tarta-cartofi-pui-ciuperci", ["Tartă comfort cu bază de piure, pui și ciuperci", "Тарт на картофельной основе с курицей и грибами"],
+    ["Baza e din piure de cartofi copt; deasupra pui, ciuperci, sos de iaurt și cașcaval.", "Основа из картофельного пюре; сверху курица, грибы, йогуртовый соус и сыр."],
+    "🥧", G.earth, "international", ["lunch", "dinner"], 4, 20, 40, 2, ["oven", "stove"],
+    [["potato", 700], ["eggs", 2], ["chicken_breast", 350], ["mushrooms", 250], ["greek_yogurt", 150], ["hard_cheese", 60], ["onion", 60], ["sunflower_oil", 10], ["salt", 6]],
+    [
+      s("Fierbe cartofii, pasează-i cu un ou și întinde-i în tavă ca bază; coace 15 min la 200°C.", "Отварите картофель, разомните с яйцом, выложите в форму основой; запекайте 15 мин при 200°C.", 15),
+      s("Călește ceapa, ciupercile și puiul cubulețe.", "Обжарьте лук, грибы и курицу кубиками.", 12),
+      s("Pune umplutura pe bază, toarnă iaurtul bătut cu al doilea ou, presară cașcaval.", "Выложите начинку, залейте йогуртом со вторым яйцом, посыпьте сыром."),
+      s("Coace la 190°C până se rumenește.", "Запекайте при 190°C до румяности.", 20),
+    ], { mealPrepFriendly: true, source: { name: "VkusVill — картофельный киш с тунцом", url: "https://vkusvill.ru/media/recipes/kartofelnyy-kish-s-tuntsom.html" } }),
+
+  r("quiche-ton-fara-blat", ["Quiche fără blat, cu ton și brânză", "Киш без теста с тунцом и сыром"],
+    ["Ouă, ton, roșii și cașcaval coapte într-o formă — fără aluat.", "Яйца, тунец, помидоры и сыр в форме — без теста."],
+    "🥧", G.blue, "mediterranean", ["breakfast", "lunch", "dinner"], 3, 10, 30, 1, ["oven"],
+    [["eggs", 5], ["tuna_can", 160], ["milk", 100], ["tomato", 150], ["spinach", 60], ["hard_cheese", 60], ["olives", 30], ["salt", 2]],
+    [
+      s("Bate ouăle cu laptele și sarea.", "Взбейте яйца с молоком и солью."),
+      s("Pune în formă tonul, spanacul, roșiile și măslinele.", "Выложите в форму тунец, шпинат, помидоры и оливки."),
+      s("Toarnă ouăle, presară cașcaval și coace la 180°C.", "Залейте яйцами, посыпьте сыром, запекайте при 180°C.", 30),
+    ], { source: { name: "Calvo — frittata cu ton și brânză", url: "https://calvo.es/en/receta/vegetable-frittata-with-tuna-and-cheese/" } }),
+
+  r("frittata-ton-spanac", ["Frittata cu ton și spanac", "Фриттата с тунцом и шпинатом"],
+    ["Cină de 20 de minute, cu 35 g proteine pe porție.", "Ужин за 20 минут, около 35 г белка на порцию."],
+    "🍳", G.green, "italian", ["breakfast", "dinner"], 2, 5, 15, 1, ["stove", "oven"],
+    [["eggs", 5], ["tuna_can", 160], ["spinach", 100], ["tomato", 100], ["feta", 40], ["olive_oil", 5], ["black_pepper", 1]],
+    [
+      s("Călește spanacul 1 minut într-o tigaie care merge la cuptor.", "Обжарьте шпинат 1 минуту на сковороде, подходящей для духовки.", 1),
+      s("Toarnă ouăle bătute, adaugă tonul, roșiile și feta.", "Влейте взбитые яйца, добавьте тунец, помидоры и фету."),
+      s("Gătește 3 minute pe foc, apoi 10 minute la cuptor la 190°C.", "Готовьте 3 минуты на огне, затем 10 минут в духовке при 190°C.", 13),
+    ], { source: { name: "Sainsbury's — Tuna and spinach frittatas", url: "https://www.sainsburys.co.uk/shop/gb/groceries/find-recipes/tuna-and-spinach-frittatas" } }),
+
+  r("pui-caprese", ["Pui la cuptor caprese, cu roșii și mozzarella", "Запечённая курица а-ля капрезе"],
+    ["Piept de pui cu roșii, busuioc și mozzarella — simplu și proteic.", "Куриная грудка с помидорами и моцареллой — просто и белково."],
+    "🍅", G.coral, "italian", ["lunch", "dinner"], 3, 10, 30, 1, ["oven"],
+    [["chicken_breast", 500], ["tomato", 300], ["mozzarella", 125], ["olive_oil", 10], ["vinegar", 10], ["garlic", 5], ["salt", 4], ["black_pepper", 1]],
+    [
+      s("Bate ușor pieptul de pui, ca să aibă grosime egală; sărează.", "Слегка отбейте филе до равной толщины, посолите."),
+      s("Stropește cu ulei, oțet și usturoi și coace la 200°C.", "Полейте маслом, уксусом и чесноком, запекайте при 200°C.", 20),
+      s("Pune felii de roșii și mozzarella deasupra și mai coace.", "Выложите сверху помидоры и моцареллу, запекайте ещё.", 8),
+    ], { source: { name: "Lifehacker — запеченная курица а-ля капрезе", url: "https://lifehacker.ru/recipe/zapechennaya-kurica-a-lya-kapreze/" } }),
+
+  r("pui-caciula-branza-ou", ["Piept de pui sub căciulă de brânză și ou", "Куриное филе под сырно-яичной шапкой"],
+    ["Fileuri suculente acoperite cu ou și cașcaval, la cuptor.", "Сочное филе под шапкой из яйца и сыра."],
+    "🍗", G.warm, "international", ["lunch", "dinner"], 3, 10, 30, 1, ["oven"],
+    [["chicken_breast", 500], ["eggs", 2], ["hard_cheese", 70], ["greek_yogurt", 60], ["garlic", 5], ["paprika", 3], ["salt", 4]],
+    [
+      s("Taie pieptul în fileuri subțiri, condimentează cu boia și sare.", "Нарежьте филе тонкими пластами, приправьте паприкой и солью."),
+      s("Amestecă ouăle, iaurtul, cașcavalul ras și usturoiul.", "Смешайте яйца, йогурт, тёртый сыр и чеснок."),
+      s("Acoperă fileurile cu amestecul și coace la 190°C.", "Покройте филе смесью и запекайте при 190°C.", 30),
+    ], { source: { name: "Lifehacker — куриное филе под сырно-яичной шапкой", url: "https://lifehacker.ru/recipe/kurinoe-file-zapechyonnoe-pod-syrno-yaichnoj-shapkoj/" } }),
+
+  r("pui-umplut-dovlecel", ["Piept de pui umplut cu dovlecel și roșii", "Куриные грудки, фаршированные кабачками и помидорами"],
+    ["Felii de dovlecel și roșie în buzunare tăiate în piept, la cuptor.", "Кружочки кабачка и помидора в надрезах грудки, в духовке."],
+    "🍗", G.green, "mediterranean", ["lunch", "dinner"], 2, 10, 30, 1, ["oven"],
+    [["chicken_breast", 400], ["zucchini", 200], ["tomato", 150], ["mozzarella", 60], ["olive_oil", 10], ["paprika", 3], ["salt", 3]],
+    [
+      s("Fă tăieturi adânci în piepți (ca o carte), fără să-i tai de tot.", "Сделайте глубокие надрезы в грудках, не прорезая до конца."),
+      s("Pune în ele felii de dovlecel, roșie și mozzarella; unge cu ulei și boia.", "Вложите кружочки кабачка, помидора и моцареллы; смажьте маслом с паприкой."),
+      s("Coace la 200°C.", "Запекайте при 200°C.", 28),
+    ], { source: { name: "Lifehacker — грудки, фаршированные кабачками", url: "https://lifehacker.ru/recipe/kurinye-grudki-farshirovannye-kabachkami-i-pomidorami/" } }),
+
+  r("chiftele-pui-branza", ["Chiftele de pui la cuptor, cu brânză în mijloc", "Куриные котлеты с сыром внутри в духовке"],
+    ["Carne de pui tocată, cu un cub de cașcaval în fiecare chiftea.", "Куриный фарш с кубиком сыра в каждой котлете."],
+    "🧆", G.warm, "international", ["lunch", "dinner"], 4, 20, 22, 2, ["oven", "blender"],
+    [["chicken_breast", 600], ["eggs", 1], ["zucchini", 150], ["hard_cheese", 80], ["parsley", 15], ["garlic", 5], ["salt", 5], ["black_pepper", 1]],
+    [
+      s("Toacă puiul cu oul, dovlecelul stors, usturoiul și pătrunjelul.", "Измельчите курицу с яйцом, отжатым кабачком, чесноком и петрушкой."),
+      s("Formează chiftele, pune un cub de cașcaval în mijlocul fiecăreia și închide-le.", "Сформируйте котлеты, вложите внутрь кубик сыра и защипните."),
+      s("Coace pe hârtie la 190°C.", "Запекайте на пергаменте при 190°C.", 22),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — куриные котлеты с сыром в духовке", url: "https://lifehacker.ru/recipe/kurinye-kotlety-s-syrom-v-duxovke/" } }),
+
+  r("parjoale-pui-legume", ["Pârjoale de pui cu legume", "Куриные котлеты с овощами"],
+    ["Carne de pui cu morcov și dovlecel — suculente, la cuptor.", "Курица с морковью и кабачком — сочные, в духовке."],
+    "🧆", G.green, "moldovan", ["lunch", "dinner"], 4, 20, 22, 1, ["oven"],
+    [["chicken_breast", 600], ["carrot", 150], ["zucchini", 150], ["eggs", 1], ["onion", 60], ["dill", 10], ["salt", 5]],
+    [
+      s("Toacă puiul; rade morcovul și dovlecelul și stoarce-i.", "Измельчите курицу; натрите морковь и кабачок, отожмите."),
+      s("Amestecă totul cu oul, ceapa, mărarul și sarea.", "Смешайте всё с яйцом, луком, укропом и солью."),
+      s("Formează pârjoale și coace-le la 190°C.", "Сформируйте котлеты и запекайте при 190°C.", 22),
+    ], { mealPrepFriendly: true, source: { name: "Т—Ж — куриные котлеты с овощами", url: "https://t-j.ru/receptik-kurinye-kotlety-s-ovoshchami/" } }),
+
+  r("salata-ton-ou-iaurt", ["Salată de ton cu ou, castravete și sos de iaurt cu mărar", "Салат с тунцом, яйцами и огурцами с йогуртом"],
+    ["Fără maioneză: iaurt grecesc cu muștar și mărar.", "Без майонеза: греческий йогурт с горчицей и укропом."],
+    "🥗", G.blue, "international", ["lunch", "dinner", "snack"], 2, 15, 10, 1, ["stove"],
+    [["tuna_can", 160], ["eggs", 3], ["cucumber", 250], ["lettuce", 60], ["greek_yogurt", 120], ["mustard", 5], ["dill", 10], ["lemon", 1], ["salt", 2]],
+    [
+      s("Fierbe ouăle tari și răcește-le.", "Сварите яйца вкрутую и остудите.", 10),
+      s("Taie ouăle și castraveții cubulețe; rupe tonul cu furculița.", "Нарежьте яйца и огурцы кубиками; разомните тунец вилкой."),
+      s("Amestecă iaurtul cu muștar, lămâie și mărar și toarnă peste salată.", "Смешайте йогурт с горчицей, лимоном и укропом, заправьте салат."),
+    ], { source: { name: "Lifehacker — салат с тунцом, яйцами и огурцами", url: "https://lifehacker.ru/recipe/salat-s-tuncom-yajcami-i-ogurcami/" } }),
+
+  r("salata-pui-ciuperci-castraveti-murati", ["Salată de pui cu ciuperci, ou și castraveți murați", "Салат с курицей, грибами, яйцом и солёными огурцами"],
+    ["Varianta ușoară: iaurt grecesc și muștar în loc de maioneză, fără porumb.", "Лёгкий вариант: греческий йогурт и горчица вместо майонеза, без кукурузы."],
+    "🥗", G.earth, "moldovan", ["lunch", "dinner"], 3, 15, 25, 1, ["stove"],
+    [["chicken_breast", 400], ["mushrooms", 250], ["eggs", 2], ["pickles", 150], ["greek_yogurt", 150], ["mustard", 5], ["green_onion", 15], ["sunflower_oil", 8], ["salt", 3]],
+    [
+      s("Fierbe pieptul de pui și ouăle; răcește-le.", "Отварите курицу и яйца; остудите.", 20),
+      s("Călește ciupercile feliate în ulei.", "Обжарьте нарезанные грибы на масле.", 6),
+      s("Taie puiul, ouăle și castraveții murați; amestecă cu iaurtul, muștarul și ceapa verde.", "Нарежьте курицу, яйца и огурцы; смешайте с йогуртом, горчицей и луком."),
+    ], { source: { name: "BZI.ro — salată de pui cu ciuperci", url: "https://www.bzi.ro/salata-de-pui-cu-ciuperci-reteta-satioasa-gustoasa-si-usor-de-preparat-5540713" } }),
+
+  r("barcute-castravete-ton", ["Bărcuțe de castravete cu ton și cremă de brânză", "Огуречные лодочки с тунцом и творожным сыром"],
+    ["Gustare rece și proteică, gata în 10 minute.", "Холодная белковая закуска за 10 минут."],
+    "🥒", G.green, "international", ["snack"], 2, 10, 0, 1, [],
+    [["cucumber", 300], ["tuna_can", 160], ["cream_cheese", 60], ["greek_yogurt", 40], ["dill", 10], ["lemon", 1], ["black_pepper", 1]],
+    [
+      s("Taie castraveții pe lungime și scobește semințele cu o linguriță.", "Разрежьте огурцы вдоль и выньте семена ложкой."),
+      s("Amestecă tonul cu crema de brânză, iaurtul, lămâia și mărarul.", "Смешайте тунец с творожным сыром, йогуртом, лимоном и укропом."),
+      s("Umple bărcuțele și servește-le reci.", "Наполните лодочки и подавайте охлаждёнными."),
+    ], { source: { name: "Т—Ж — ПП-риет из тунца", url: "https://t-j.ru/tuna-riet/" } }),
+
+  r("cheesecake-branza-vaci-pp", ["Cheesecake PP la cuptor, din brânză de vaci", "ПП-чизкейк: творожная запеканка без муки"],
+    ["Desert fără făină: brânză de vaci, ouă și iaurt, puțină miere.", "Десерт без муки: творог, яйца, йогурт и немного мёда."],
+    "🍰", G.beet, "international", ["snack", "breakfast"], 6, 15, 50, 2, ["oven", "blender"],
+    [["cottage_cheese", 600], ["eggs", 3], ["greek_yogurt", 200], ["honey", 50], ["lemon", 1], ["berries", 150]],
+    [
+      s("Mixează brânza de vaci cu ouăle, iaurtul, mierea și coaja de lămâie până e cremoasă.", "Взбейте творог с яйцами, йогуртом, мёдом и цедрой до кремообразности."),
+      s("Toarnă într-o formă tapetată cu hârtie de copt și coace la 160°C.", "Вылейте в форму с пергаментом и выпекайте при 160°C.", 50),
+      s("Lasă-l să se răcească în cuptor, apoi 3 ore la frigider. Servește cu fructe de pădure.", "Остудите в духовке, затем 3 часа в холодильнике. Подавайте с ягодами."),
+    ], { mealPrepFriendly: true, source: { name: "Lifehacker — творожная запеканка как чизкейк", url: "https://lifehacker.ru/recipe/tvorozhnaya-zapekanka-kak-chizkejk/" } }),
+
+  r("syrniki-cuptor-pp", ["Syrniki PP la cuptor", "ПП-сырники в духовке"],
+    ["Mai puțină grăsime: coapte, nu prăjite.", "Меньше жира: запечённые, а не жареные."],
+    "🥞", G.warm, "ukrainian", ["breakfast", "snack"], 3, 10, 20, 1, ["oven"],
+    [["cottage_cheese", 450], ["eggs", 1], ["flour", 40], ["honey", 20], ["greek_yogurt", 150], ["berries", 100]],
+    [
+      s("Amestecă brânza de vaci cu oul, făina și mierea.", "Смешайте творог с яйцом, мукой и мёдом."),
+      s("Formează 9 syrniki pe hârtie de copt.", "Сформируйте 9 сырников на пергаменте."),
+      s("Coace la 190°C, întorcându-i la jumătate.", "Запекайте при 190°C, перевернув на середине.", 20),
+      s("Servește cu iaurt grecesc și fructe de pădure.", "Подавайте с греческим йогуртом и ягодами."),
+    ], { source: { name: "Т—Ж — сырники в духовке", url: "https://t-j.ru/baked-syrniki/" } }),
+
+  r("clatite-proteice-banana-branza", ["Clătite proteice cu banană, ou și brânză de vaci", "Белковые блинчики с бананом, яйцом и творогом"],
+    ["Fără ovăz și fără făină: doar banană, ouă și brânză de vaci.", "Без овсянки и муки: банан, яйца и творог."],
+    "🥞", G.blue, "international", ["breakfast"], 2, 5, 12, 1, ["stove", "blender"],
+    [["banana", 150], ["eggs", 3], ["cottage_cheese", 150], ["greek_yogurt", 100], ["honey", 10], ["sunflower_oil", 5]],
+    [
+      s("Mixează banana, ouăle și brânza de vaci.", "Смешайте в блендере банан, яйца и творог."),
+      s("Coace clătite mici într-o tigaie unsă ușor, 2 minute pe fiecare parte.", "Жарьте небольшие блинчики на слегка смазанной сковороде по 2 минуты с каждой стороны.", 10),
+      s("Servește cu iaurt și o linguriță de miere.", "Подавайте с йогуртом и ложкой мёда."),
+    ], { source: { name: "BZI.ro — clătite proteice", url: "https://www.bzi.ro/clatite-proteice-cu-ovaz-un-mic-dejun-gustos-si-sanatos-4910176" } }),
 ];
 
 /** Exemplu de video cu capitole sincronizate (URL configurat de admin). */

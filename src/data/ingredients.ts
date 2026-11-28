@@ -131,6 +131,8 @@ const rows: Row[] = [
   ["coconut_milk", "Lapte de cocos", "Кокосовое молоко", "🥥", "canned", "other", "ml", 197, 2, 2.8, 21, 0, 2, 0, 120, [], { subs: ["greek_yogurt"] }],
   ["ginger", "Ghimbir", "Имбирь", "🫚", "vegetables", "spice", "g", 80, 1.8, 18, 0.8, 2, 1.7, 0, 120],
   ["olives", "Măsline", "Оливки", "🫒", "canned", "fruit", "g", 115, 0.8, 6, 11, 3.2, 0, 2.1, 140, ["sulfites"]],
+  ["cream_cheese", "Cremă de brânză light", "Творожный сыр лайт", "🧀", "dairy", "dairy", "g", 170, 8, 4, 14, 0, 3.5, 0.8, 160, ["lactose"], { subs: ["cottage_cheese"] }],
+  ["pickles", "Castraveți murați", "Солёные огурцы", "🥒", "canned", "vegetable", "g", 12, 0.5, 2, 0.1, 1.2, 1.1, 2.5, 45],
   // Digestie ușoară (low-FODMAP, carminative, fibre blânde)
   ["kiwi", "Kiwi", "Киви", "🥝", "fruits", "fruit", "pcs", 61, 1.1, 15, 0.5, 3, 9, 0, 45, [], { gpu: 75 }],
   ["fennel", "Fenicul (bulb)", "Фенхель (луковица)", "🌿", "vegetables", "vegetable", "g", 31, 1.2, 7.3, 0.2, 3.1, 3.9, 0.1, 90, [], { subs: ["celery"] }],

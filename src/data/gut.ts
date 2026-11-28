@@ -43,6 +43,8 @@ export const GUT: Record<string, GutInfo> = {
   wholegrain_bread: g("bloating", "Pâinea de grâu are fructani; pâinea cu maia (sourdough) e mai blândă.", "В пшеничном хлебе фруктаны; хлеб на закваске мягче.", "gf_bread"),
   lavash: g("bloating", "Grâu — fructani.", "Пшеница — фруктаны.", "gf_bread"),
 
+  cream_cheese: g("moderate", "Puțină lactoză; ok 1–2 linguri.", "Мало лактозы; 1–2 ложки."),
+
   // ——— Greu de digerat (gras)
   minced_meat: g("heavy", "Grasă — încetinește digestia. Curcanul tocat e mult mai ușor.", "Жирный фарш замедляет пищеварение. Индейка намного легче.", "turkey"),
   sheep_cheese: g("heavy", "Grasă și sărată; în cantitate mare îngreunează stomacul. Feta, în porție mică, e mai ușoară.", "Жирная и солёная; в большом количестве тяжела для желудка. Фета в малой порции легче.", "feta"),

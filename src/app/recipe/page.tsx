@@ -118,6 +118,11 @@ function RecipeDetail() {
         {count > 0 && <> · <button onClick={() => setShowReviews(true)} className="text-amber-600">★ {avg.toFixed(1)}</button></>}
       </p>
       {info.allergens.length > 0 && <p className="mt-1 text-[15px] text-red-600 dark:text-red-400">{t("rec.allergens")}: {info.allergens.map((a) => t(`al.${a}` as TKey).toLowerCase()).join(", ")}</p>}
+      {recipe.source && (
+        <a href={recipe.source.url} target="_blank" rel="noreferrer" className="mt-1 block text-[15px] text-sky-700 underline-offset-2 hover:underline dark:text-sky-400">
+          🔗 {t("rec.source")}: {recipe.source.name} ↗
+        </a>
+      )}
       {info.tags.includes("gutfriendly")
         ? <p className="mt-1 text-[15px] text-brand-700 dark:text-brand-400">🌿 {t("gut.friendly")}</p>
         : <p className="mt-1 text-[15px] text-amber-700 dark:text-amber-400">⚠︎ {t("gut.warn")}: {recipe.ingredients.filter((ri) => isGutTrigger(ri.id) && !catalog.ingMap[ri.id]?.pantry).map((ri) => l(catalog.ingMap[ri.id].name).toLowerCase()).join(", ")}</p>}
