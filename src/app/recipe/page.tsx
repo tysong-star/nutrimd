@@ -17,6 +17,7 @@ import { StepTimer } from "@/components/Timer";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { Button, EmptyState, IconButton, ListGroup, ListRow, Segmented, cx } from "@/components/ui";
 import { IconBack, IconCheck, IconHeart } from "@/components/icons";
+import { GUT, isGutTrigger } from "@/data/gut";
 
 function Stars({ value, onChange }: { value: number; onChange?: (v: number) => void }) {
   return (
@@ -117,6 +118,9 @@ function RecipeDetail() {
         {count > 0 && <> · <button onClick={() => setShowReviews(true)} className="text-amber-600">★ {avg.toFixed(1)}</button></>}
       </p>
       {info.allergens.length > 0 && <p className="mt-1 text-[15px] text-red-600 dark:text-red-400">{t("rec.allergens")}: {info.allergens.map((a) => t(`al.${a}` as TKey).toLowerCase()).join(", ")}</p>}
+      {info.tags.includes("gutfriendly")
+        ? <p className="mt-1 text-[15px] text-brand-700 dark:text-brand-400">🌿 {t("gut.friendly")}</p>
+        : <p className="mt-1 text-[15px] text-amber-700 dark:text-amber-400">⚠︎ {t("gut.warn")}: {recipe.ingredients.filter((ri) => isGutTrigger(ri.id) && !catalog.ingMap[ri.id]?.pantry).map((ri) => l(catalog.ingMap[ri.id].name).toLowerCase()).join(", ")}</p>}
       {subs.length > 0 && <p className="mt-1 text-[15px] text-sky-700 dark:text-sky-400">{t("rec.substituted")}: {subs.map(([a, b]) => `${l(catalog.ingMap[a].name)} → ${l(catalog.ingMap[b].name)}`).join("; ")}</p>}
 
       <div className="mt-5 flex gap-2">
@@ -142,7 +146,9 @@ function RecipeDetail() {
           <ListGroup>
             {recipe.ingredients.map((ri) => {
               const ing = catalog.ingMap[ri.id];
-              return ing && <ListRow key={ri.id} left={<ProductPhoto id={ing.id} size={40} />} title={l(ing.name)} right={<span className="tabular-nums text-ink dark:text-white">{formatAmount(ri.amount * k, ing.unit, lang)}</span>} />;
+              const gut = GUT[ing.id];
+              const gutLine = gut && (gut.level === "soothing" ? `🌿 ${l(gut.note)}` : gut.level === "moderate" ? `◐ ${l(gut.note)}` : `⚠︎ ${l(gut.note)}${gut.swap && catalog.ingMap[gut.swap] ? ` ${t("gut.swap")}: ${l(catalog.ingMap[gut.swap].name).toLowerCase()}.` : ""}`);
+              return ing && <ListRow key={ri.id} left={<ProductPhoto id={ing.id} size={40} />} title={l(ing.name)} subtitle={gutLine ? <span className={cx("block whitespace-normal", gut.level === "bloating" || gut.level === "heavy" ? "text-amber-700 dark:text-amber-400" : gut.level === "soothing" ? "text-brand-700 dark:text-brand-400" : "")}>{gutLine}</span> : undefined} right={<span className="tabular-nums text-ink dark:text-white">{formatAmount(ri.amount * k, ing.unit, lang)}</span>} />;
             })}
           </ListGroup>
 

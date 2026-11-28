@@ -1,7 +1,7 @@
 import type { Cuisine, Equipment, MealType, Recipe, RecipeStep } from "@/lib/types";
 
 /**
- * 36 de rețete demo (ro/ru). Valorile nutriționale, alergenii, dietele compatibile și costul
+ * Rețete (ro/ru), inclusiv secțiunea „Digestie ușoară”. Valorile nutriționale, alergenii, dietele compatibile și costul
  * NU sunt scrise manual: se calculează automat din ingrediente (vezi lib/recipeInfo.ts),
  * astfel încât rămân consecvente când adminul editează o rețetă.
  * Cantitățile sunt pentru întreaga rețetă (câmpul `servings`).
@@ -454,6 +454,201 @@ export const RECIPES: Recipe[] = [
       s("Adaugă nucile tocate și împarte în 6 forme.", "Добавьте рубленые орехи и разложите по 6 формочкам."),
       s("Coace la 180°C.", "Выпекайте при 180°C.", 22),
     ], { mealPrepFriendly: true }),
+  // ---------------- Digestie ușoară: puține calorii, multe proteine și fibre, fără balonare ----------------
+  // Fără ceapă, usturoi, grâu, fasole uscată, varză sau lactoză; porții în limitele low-FODMAP (Monash/NHS).
+  r("ovaz-overnight-kiwi", ["Ovăz peste noapte cu kiwi, chia și iaurt", "Овсянка на ночь с киви, чиа и йогуртом"],
+    ["Se pregătește seara în 5 minute. Kiwi și chia ajută tranzitul, fără balonare.", "Готовится вечером за 5 минут. Киви и чиа помогают пищеварению без вздутия."],
+    "🥝", G.green, "international", ["breakfast"], 1, 5, 0, 1, [],
+    [["oats", 40], ["chia", 10], ["greek_yogurt", 150], ["lactose_free_milk", 100], ["kiwi", 2], ["pumpkin_seeds", 10]],
+    [
+      s("Amestecă într-un borcan ovăzul, chia, iaurtul și laptele fără lactoză.", "Смешайте в банке овсянку, чиа, йогурт и безлактозное молоко."),
+      s("Închide borcanul și lasă-l peste noapte în frigider.", "Закройте банку и оставьте на ночь в холодильнике."),
+      s("Dimineața adaugă kiwi tăiat cubulețe și semințele de dovleac.", "Утром добавьте нарезанный киви и тыквенные семечки."),
+    ]),
+
+  r("omleta-spanac-feta", ["Omletă cu spanac, roșii și feta", "Омлет со шпинатом, помидорами и фетой"],
+    ["Mic dejun bogat în proteine, gata în 10 minute.", "Белковый завтрак за 10 минут."],
+    "🍳", G.green, "mediterranean", ["breakfast", "dinner"], 1, 4, 6, 1, ["stove"],
+    [["eggs", 3], ["spinach", 60], ["tomato", 100], ["feta", 25], ["green_onion", 10], ["olive_oil", 5], ["black_pepper", 1]],
+    [
+      s("Bate ouăle cu puțin piper.", "Взбейте яйца с перцем."),
+      s("Călește 1 minut spanacul și partea verde a cepei în ulei.", "Обжарьте 1 минуту шпинат и зелёную часть лука на масле.", 1),
+      s("Toarnă ouăle, presară feta și roșiile tăiate; gătește la foc mic, cu capac.", "Влейте яйца, посыпьте фетой и помидорами; готовьте на слабом огне под крышкой.", 5),
+    ]),
+
+  r("clatite-ovaz-afine", ["Clătite din ovăz cu afine și iaurt", "Овсяные блинчики с черникой и йогуртом"],
+    ["Fără făină de grâu, îndulcite doar cu banană.", "Без пшеничной муки, сладость только от банана."],
+    "🥞", G.blue, "international", ["breakfast"], 2, 10, 10, 1, ["stove", "blender"],
+    [["oats", 80], ["eggs", 2], ["banana", 100], ["lactose_free_milk", 100], ["berries", 120], ["greek_yogurt", 150], ["sunflower_oil", 5]],
+    [
+      s("Mixează ovăzul, ouăle, banana și laptele până obții un aluat fluid.", "Смешайте в блендере овсянку, яйца, банан и молоко до жидкого теста."),
+      s("Coace clătite mici într-o tigaie unsă ușor, câte 2 minute pe fiecare parte.", "Жарьте небольшие блинчики на слегка смазанной сковороде по 2 минуты с каждой стороны.", 8),
+      s("Servește cu iaurt grecesc și afine.", "Подавайте с греческим йогуртом и черникой."),
+    ]),
+
+  r("smoothie-verde-digestiv", ["Smoothie verde cu kiwi și ghimbir", "Зелёный смузи с киви и имбирём"],
+    ["Kiwi, ghimbir și in pentru o digestie ușoară, plus proteine din iaurt.", "Киви, имбирь и лён для лёгкого пищеварения, плюс белок из йогурта."],
+    "🥤", G.green, "international", ["breakfast", "snack"], 1, 5, 0, 1, ["blender"],
+    [["kiwi", 2], ["spinach", 30], ["ginger", 5], ["greek_yogurt", 150], ["lactose_free_milk", 150], ["flax", 10]],
+    [
+      s("Curăță kiwi și ghimbirul.", "Очистите киви и имбирь."),
+      s("Pune totul în blender și mixează până devine cremos.", "Сложите всё в блендер и взбейте до кремообразного состояния.", 1),
+    ]),
+
+  r("supa-crema-dovlecel-ghimbir", ["Supă cremă de dovlecel și morcov cu ghimbir", "Крем-суп из кабачка и моркови с имбирём"],
+    ["Caldă, blândă cu stomacul, cu turmeric și semințe de dovleac.", "Тёплый, щадящий для желудка, с куркумой и тыквенными семечками."],
+    "🥣", G.warm, "international", ["lunch", "dinner"], 4, 10, 25, 1, ["stove", "blender"],
+    [["zucchini", 600], ["carrot", 300], ["potato", 200], ["ginger", 15], ["turmeric", 3], ["olive_oil", 15], ["green_onion", 20], ["greek_yogurt", 200], ["pumpkin_seeds", 40], ["salt", 6]],
+    [
+      s("Taie legumele cuburi și călește-le 3 minute în ulei cu ghimbirul ras.", "Нарежьте овощи кубиками и обжарьте 3 минуты на масле с тёртым имбирём.", 3),
+      s("Acoperă cu 1 l de apă, adaugă turmeric și sare, fierbe până se înmoaie.", "Залейте 1 л воды, добавьте куркуму и соль, варите до мягкости.", 20),
+      s("Pasează cu blenderul vertical.", "Измельчите погружным блендером."),
+      s("Servește cu o lingură de iaurt, ceapă verde și semințe de dovleac.", "Подавайте с ложкой йогурта, зелёным луком и тыквенными семечками."),
+    ], { mealPrepFriendly: true }),
+
+  r("supa-pui-orez-marar", ["Supă limpede de pui cu orez și mărar", "Куриный суп с рисом и укропом"],
+    ["Supa clasică pentru un stomac sensibil — fără ceapă și usturoi.", "Классический суп для чувствительного желудка — без лука и чеснока."],
+    "🍲", G.warm, "moldovan", ["lunch", "dinner"], 4, 10, 35, 1, ["stove"],
+    [["chicken_breast", 500], ["rice", 100], ["carrot", 200], ["zucchini", 200], ["dill", 20], ["parsley", 15], ["lemon", 1], ["bay_leaf", 1], ["salt", 7]],
+    [
+      s("Pune pieptul de pui în 2 l de apă rece cu foaia de dafin; fierbe și ia spuma.", "Залейте куриное филе 2 л холодной воды с лавровым листом; доведите до кипения, снимите пену.", 15),
+      s("Scoate puiul, adaugă morcovul tăiat rondele și orezul spălat.", "Выньте курицу, добавьте нарезанную морковь и промытый рис.", 10),
+      s("Adaugă dovlecelul cubulețe și puiul rupt fâșii.", "Добавьте кабачок кубиками и курицу, разобранную на волокна.", 8),
+      s("Acrește cu zeamă de lămâie, presară mărar și pătrunjel.", "Добавьте лимонный сок, посыпьте укропом и петрушкой."),
+    ], { mealPrepFriendly: true }),
+
+  r("pui-quinoa-legume-cuptor", ["Piept de pui la cuptor cu quinoa și legume", "Куриное филе в духовке с киноа и овощами"],
+    ["Totul într-o tavă: proteine, fibre și legume colorate.", "Всё на одном противне: белок, клетчатка и овощи."],
+    "🍗", G.coral, "mediterranean", ["lunch", "dinner"], 3, 15, 30, 1, ["oven", "stove"],
+    [["chicken_breast", 450], ["quinoa", 120], ["zucchini", 300], ["bell_pepper", 200], ["carrot", 150], ["olive_oil", 20], ["paprika", 4], ["cumin", 3], ["lemon", 1], ["salt", 5]],
+    [
+      s("Taie legumele bucăți, amestecă-le cu jumătate din ulei, sare și chimion.", "Нарежьте овощи, смешайте с половиной масла, солью и зирой."),
+      s("Freacă puiul cu boia, ulei și lămâie; pune-l în tavă peste legume.", "Натрите курицу паприкой, маслом и лимоном; выложите на овощи."),
+      s("Coace la 200°C.", "Запекайте при 200°C.", 25),
+      s("Între timp fierbe quinoa clătită în 300 ml de apă.", "Тем временем сварите промытую киноа в 300 мл воды.", 15),
+    ], { mealPrepFriendly: true }),
+
+  r("cod-cartofi-fenicul", ["Cod la cuptor cu cartofi și fenicul", "Треска в духовке с картофелем и фенхелем"],
+    ["Pește alb ușor de digerat; feniculul reduce gazele.", "Легкоусвояемая белая рыба; фенхель уменьшает газы."],
+    "🐟", G.blue, "mediterranean", ["lunch", "dinner"], 2, 10, 30, 1, ["oven"],
+    [["cod", 350], ["potato", 400], ["fennel", 200], ["lemon", 1], ["olive_oil", 15], ["dill", 10], ["salt", 4], ["black_pepper", 1]],
+    [
+      s("Taie cartofii și feniculul felii subțiri, amestecă-le cu uleiul și sarea.", "Нарежьте картофель и фенхель тонкими ломтиками, смешайте с маслом и солью."),
+      s("Coace-le la 200°C.", "Запекайте при 200°C.", 15),
+      s("Pune peștele deasupra, cu felii de lămâie și mărar, și mai coace.", "Положите сверху рыбу с ломтиками лимона и укропом, запекайте ещё.", 15),
+    ]),
+
+  r("somon-hrisca-spanac", ["Somon cu hrișcă și spanac", "Лосось с гречкой и шпинатом"],
+    ["Omega-3, fibre și magneziu — sățios, fără greutate.", "Омега-3, клетчатка и магний — сытно, без тяжести."],
+    "🐟", G.coral, "international", ["lunch", "dinner"], 2, 10, 20, 1, ["stove", "oven"],
+    [["salmon", 250], ["buckwheat", 100], ["spinach", 150], ["lemon", 1], ["olive_oil", 10], ["sesame", 5], ["salt", 3]],
+    [
+      s("Fierbe hrișca în 250 ml de apă cu puțină sare.", "Сварите гречку в 250 мл воды с солью.", 15),
+      s("Coace somonul la 200°C, stropit cu lămâie.", "Запеките лосося при 200°C, сбрызнув лимоном.", 12),
+      s("Călește spanacul 1 minut în ulei și servește totul cu susan.", "Обжарьте шпинат 1 минуту на масле и подавайте с кунжутом.", 1),
+    ]),
+
+  r("tocanita-curcan-dovlecel", ["Tocăniță de curcan cu dovlecel și orez brun", "Рагу из индейки с кабачком и бурым рисом"],
+    ["Tocana de casă, fără ceapă și usturoi, cu turmeric și boia.", "Домашнее рагу без лука и чеснока, с куркумой и паприкой."],
+    "🍲", G.earth, "moldovan", ["lunch", "dinner"], 4, 15, 35, 1, ["stove"],
+    [["turkey", 500], ["brown_rice", 160], ["zucchini", 400], ["carrot", 200], ["canned_tomato", 400], ["green_onion", 20], ["paprika", 4], ["turmeric", 3], ["olive_oil", 15], ["parsley", 15], ["salt", 6]],
+    [
+      s("Fierbe orezul brun în 400 ml de apă.", "Сварите бурый рис в 400 мл воды.", 30),
+      s("Rumenește ușor curcanul cubulețe în ulei.", "Слегка обжарьте индейку кубиками на масле.", 5),
+      s("Adaugă morcovul, dovlecelul, roșiile, boiaua și turmericul; fierbe acoperit.", "Добавьте морковь, кабачок, томаты, паприку и куркуму; тушите под крышкой.", 20),
+      s("Presară ceapă verde și pătrunjel; servește cu orezul.", "Посыпьте зелёным луком и петрушкой; подавайте с рисом."),
+    ], { mealPrepFriendly: true }),
+
+  r("chiftele-curcan-menta", ["Chiftele de curcan la cuptor cu salată de castraveți și mentă", "Тефтели из индейки с огуречным салатом и мятой"],
+    ["Coapte, nu prăjite; sos de iaurt cu mentă, care calmează digestia.", "Запечённые, не жареные; соус из йогурта с мятой, успокаивающей пищеварение."],
+    "🧆", G.green, "middle_eastern", ["lunch", "dinner"], 4, 15, 22, 2, ["oven"],
+    [["turkey", 500], ["oats", 40], ["eggs", 1], ["parsley", 15], ["cumin", 3], ["cucumber", 400], ["greek_yogurt", 250], ["mint", 10], ["lemon", 1], ["olive_oil", 10], ["salt", 5]],
+    [
+      s("Toacă mărunt curcanul și amestecă-l cu ovăzul, oul, pătrunjelul, chimionul și sarea.", "Измельчите индейку и смешайте с овсянкой, яйцом, петрушкой, зирой и солью."),
+      s("Formează 16 chiftele și coace-le la 200°C pe hârtie de copt.", "Сформируйте 16 тефтелей и запеките при 200°C на пергаменте.", 20),
+      s("Amestecă iaurtul cu castravetele ras, menta, lămâia și uleiul.", "Смешайте йогурт с тёртым огурцом, мятой, лимоном и маслом."),
+    ], { mealPrepFriendly: true }),
+
+  r("tofu-orez-legume-wok", ["Tofu cu orez și legume la tigaie", "Тофу с рисом и овощами на сковороде"],
+    ["Proteină vegetală blândă, cu ghimbir și susan.", "Мягкий растительный белок с имбирём и кунжутом."],
+    "🥢", G.green, "asian", ["lunch", "dinner"], 2, 15, 20, 1, ["stove"],
+    [["tofu", 280], ["rice", 100], ["bell_pepper", 200], ["carrot", 150], ["zucchini", 200], ["ginger", 10], ["soy_sauce", 20], ["sesame", 8], ["green_onion", 15], ["sunflower_oil", 6]],
+    [
+      s("Fierbe orezul.", "Сварите рис.", 15),
+      s("Rumenește tofu cubulețe în ulei, apoi scoate-l.", "Обжарьте тофу кубиками на масле и выньте.", 6),
+      s("Călește legumele fâșii cu ghimbirul 5 minute, să rămână crocante.", "Обжарьте овощи соломкой с имбирём 5 минут, чтобы остались хрустящими.", 5),
+      s("Pune tofu înapoi, adaugă sosul de soia, susanul și ceapa verde.", "Верните тофу, добавьте соевый соус, кунжут и зелёный лук."),
+    ]),
+
+  r("salata-quinoa-ton", ["Salată de quinoa cu ton și legume", "Салат с киноа, тунцом и овощами"],
+    ["Bună la pachet: proteine și fibre, fără să îngreuneze.", "Удобно взять с собой: белок и клетчатка без тяжести."],
+    "🥗", G.blue, "mediterranean", ["lunch", "dinner"], 2, 10, 15, 1, ["stove"],
+    [["quinoa", 100], ["tuna_can", 160], ["cucumber", 200], ["tomato", 200], ["spinach", 50], ["pumpkin_seeds", 20], ["olive_oil", 10], ["lemon", 1], ["parsley", 15], ["salt", 2]],
+    [
+      s("Fierbe quinoa clătită în 250 ml de apă și las-o să se răcească.", "Сварите промытую киноа в 250 мл воды и остудите.", 15),
+      s("Taie castravetele și roșiile, toacă pătrunjelul.", "Нарежьте огурец и помидоры, измельчите петрушку."),
+      s("Amestecă totul cu tonul scurs, uleiul și lămâia; presară semințele.", "Смешайте всё с тунцом, маслом и лимоном; посыпьте семечками."),
+    ], { mealPrepFriendly: true }),
+
+  r("salata-calda-linte-morcov", ["Salată caldă de linte cu morcov copt și feta", "Тёплый салат с чечевицей, печёной морковью и фетой"],
+    ["Linte la conservă clătită, în porția tolerată, plus quinoa pentru proteine.", "Промытая консервированная чечевица в переносимой порции плюс киноа для белка."],
+    "🥕", G.warm, "middle_eastern", ["lunch", "dinner"], 2, 10, 25, 1, ["oven", "stove"],
+    [["canned_lentils", 90], ["quinoa", 80], ["carrot", 300], ["spinach", 80], ["feta", 50], ["olive_oil", 15], ["cumin", 3], ["lemon", 1], ["salt", 2]],
+    [
+      s("Coace morcovii tăiați bastonașe cu jumătate din ulei și chimion, la 200°C.", "Запеките морковь брусочками с половиной масла и зирой при 200°C.", 25),
+      s("Fierbe quinoa în 170 ml de apă.", "Сварите киноа в 170 мл воды.", 15),
+      s("Clătește bine lintea sub apă rece.", "Тщательно промойте чечевицу холодной водой."),
+      s("Amestecă totul cu spanacul, feta, lămâia și restul de ulei.", "Смешайте всё со шпинатом, фетой, лимоном и оставшимся маслом."),
+    ]),
+
+  r("iaurt-fructe-in", ["Iaurt grecesc cu fructe de pădure, kiwi și in", "Греческий йогурт с ягодами, киви и льном"],
+    ["Gustare de 2 minute: proteine și fibre blânde.", "Перекус за 2 минуты: белок и мягкая клетчатка."],
+    "🫐", G.beet, "international", ["snack", "breakfast"], 1, 2, 0, 1, [],
+    [["greek_yogurt", 170], ["berries", 80], ["kiwi", 1], ["flax", 10], ["pumpkin_seeds", 10]],
+    [
+      s("Pune iaurtul în bol, adaugă fructele, kiwi tăiat, inul și semințele.", "Выложите йогурт, добавьте ягоды, нарезанный киви, лён и семечки."),
+    ]),
+
+  r("budinca-chia-kiwi", ["Budincă de chia cu kiwi", "Пудинг из чиа с киви"],
+    ["Se face seara; fibrele solubile din chia și kiwi ajută tranzitul.", "Готовится вечером; растворимая клетчатка чиа и киви помогает пищеварению."],
+    "🥝", G.green, "international", ["snack", "breakfast"], 1, 5, 0, 1, [],
+    [["chia", 25], ["lactose_free_milk", 200], ["greek_yogurt", 100], ["kiwi", 1], ["berries", 50], ["maple_syrup", 5]],
+    [
+      s("Amestecă chia cu laptele și siropul; după 10 minute amestecă din nou.", "Смешайте чиа с молоком и сиропом; через 10 минут перемешайте снова.", 10),
+      s("Lasă-o în frigider minimum 3 ore sau peste noapte.", "Оставьте в холодильнике минимум на 3 часа или на ночь."),
+      s("Servește cu iaurt, kiwi și fructe de pădure.", "Подавайте с йогуртом, киви и ягодами."),
+    ]),
+
+  r("cartofi-oua-spanac", ["Cartofi la cuptor cu ouă și spanac", "Печёный картофель с яйцами и шпинатом"],
+    ["Comfort food ușor: cartofi copți, ouă moi și spanac.", "Лёгкая домашняя еда: печёный картофель, яйца и шпинат."],
+    "🥔", G.earth, "international", ["breakfast", "lunch", "dinner"], 2, 10, 30, 1, ["oven"],
+    [["potato", 400], ["eggs", 4], ["spinach", 150], ["olive_oil", 10], ["paprika", 2], ["green_onion", 10], ["salt", 3]],
+    [
+      s("Taie cartofii cuburi, amestecă-i cu ulei, boia și sare; coace-i la 210°C.", "Нарежьте картофель кубиками, смешайте с маслом, паприкой и солью; запекайте при 210°C.", 20),
+      s("Adaugă spanacul, fă 4 găuri și sparge ouăle în ele.", "Добавьте шпинат, сделайте 4 углубления и разбейте в них яйца."),
+      s("Coace până se întăresc albușurile.", "Запекайте, пока белки не схватятся.", 8),
+    ]),
+
+  r("mamaliguta-oua-feta", ["Mămăliguță cu ouă, feta și salată de roșii", "Мамалыга с яйцами, фетой и салатом из помидоров"],
+    ["Varianta ușoară a clasicului: mălaiul e fără gluten și bine tolerat.", "Лёгкий вариант классики: кукурузная крупа без глютена и хорошо переносится."],
+    "🌽", G.warm, "moldovan", ["breakfast", "lunch", "dinner"], 2, 5, 25, 1, ["stove"],
+    [["cornmeal", 100], ["eggs", 3], ["feta", 40], ["tomato", 250], ["cucumber", 150], ["olive_oil", 10], ["dill", 10], ["salt", 4]],
+    [
+      s("Fierbe mămăliguța din mălai și 500 ml de apă cu sare, amestecând.", "Сварите мамалыгу из крупы и 600 мл подсоленной воды, помешивая.", 20),
+      s("Fierbe ouăle 7 minute.", "Сварите яйца 7 минут.", 7),
+      s("Taie roșiile și castraveții, adaugă mărar și ulei.", "Нарежьте помидоры и огурцы, добавьте укроп и масло."),
+      s("Servește mămăliguța cu ouăle, feta sfărâmată și salata.", "Подавайте мамалыгу с яйцами, раскрошенной фетой и салатом."),
+    ]),
+
+  r("ceai-ghimbir-menta", ["Ceai digestiv cu ghimbir, mentă și lămâie", "Пищеварительный чай с имбирём, мятой и лимоном"],
+    ["O cană după masă reduce balonarea. Practic fără calorii.", "Чашка после еды уменьшает вздутие. Почти без калорий."],
+    "🍵", G.green, "international", ["snack"], 2, 3, 7, 1, ["stove"],
+    [["ginger", 15], ["mint", 10], ["lemon", 1]],
+    [
+      s("Taie ghimbirul felii subțiri și fierbe-l în 500 ml de apă.", "Нарежьте имбирь тонкими ломтиками и прокипятите в 500 мл воды.", 5),
+      s("Ia de pe foc, adaugă menta și lasă 5 minute la infuzat.", "Снимите с огня, добавьте мяту и настаивайте 5 минут.", 5),
+      s("Strecoară și adaugă zeamă de lămâie.", "Процедите и добавьте лимонный сок."),
+    ]),
 ];
 
 /** Exemplu de video cu capitole sincronizate (URL configurat de admin). */

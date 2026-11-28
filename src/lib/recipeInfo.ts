@@ -1,5 +1,6 @@
 import type { Allergen, Diet, Ingredient, Nutrients, Profile, Recipe, RecipeInfo } from "./types";
 import { fastInfo } from "./fasting";
+import { GUT, isGutTrigger } from "@/data/gut";
 
 export const ZERO: Nutrients = { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, sugar: 0, salt: 0 };
 
@@ -73,15 +74,21 @@ export function computeRecipeInfo(recipe: Recipe, ingMap: Record<string, Ingredi
   if (diets.includes("vegan")) tags.push("vegan");
   if (diets.includes("keto")) tags.push("keto");
   if (recipe.mealPrepFriendly) tags.push("mealprep");
+  // Digestie ușoară: fără ingrediente care balonează sau îngreunează (condimentele de cămară nu contează).
+  const gutBad = recipe.ingredients.some((ri) => isGutTrigger(ri.id) && !ingMap[ri.id]?.pantry);
+  if (!gutBad) tags.push("gutfriendly");
+  // Sățios și ușor: puține calorii, multe proteine și fibre.
+  if (per.kcal <= 480 && per.protein >= 20 && per.fiber >= 5) tags.push("light");
   (recipe.extraTags ?? []).forEach((t) => tags.push(t));
 
   return { nutrition: per, costPerServing, allergens: [...allergens], diets, tags, totalMin };
 }
 
 /** Verifică dacă un ingredient încalcă restricțiile utilizatorului. */
-export function ingredientConflict(ing: Ingredient, p: Profile): "allergen" | "excluded" | "custom" | null {
+export function ingredientConflict(ing: Ingredient, p: Profile): "allergen" | "excluded" | "custom" | "gut" | null {
   if (ing.allergens.some((a) => p.allergens.includes(a))) return "allergen";
   if (p.excludedIngredients.includes(ing.id)) return "excluded";
+  if (p.gutFriendly && isGutTrigger(ing.id) && !ing.pantry) return "gut";
   const names = `${ing.name.ro} ${ing.name.ru}`.toLowerCase();
   if (p.customAllergens.some((c) => c.trim() && names.includes(c.trim().toLowerCase()))) return "custom";
   return null;
@@ -114,7 +121,12 @@ export function recipeAllowed(recipe: Recipe, info: RecipeInfo, ingMap: Record<s
 
 /** Substituție inteligentă: prima alternativă compatibilă cu profilul. */
 export function findSubstitute(ing: Ingredient, ingMap: Record<string, Ingredient>, p: Profile, unavailable: Set<string> = new Set()): Ingredient | null {
-  for (const id of ing.substitutes ?? []) {
+  // În modul „Fără balonare”, un ingredient care balonează se înlocuiește DOAR cu alternativa blândă
+  // potrivită (altfel rețeta nu e propusă) — nu cu orice înlocuitor generic.
+  const gutOnly = p.gutFriendly && isGutTrigger(ing.id) && !ing.pantry;
+  const swap = p.gutFriendly ? GUT[ing.id]?.swap : undefined;
+  const list = gutOnly ? (swap ? [swap] : []) : [...(swap ? [swap] : []), ...(ing.substitutes ?? [])];
+  for (const id of list) {
     const s = ingMap[id];
     if (s && !ingredientConflict(s, p) && !unavailable.has(id)) return s;
   }
@@ -123,7 +135,9 @@ export function findSubstitute(ing: Ingredient, ingMap: Record<string, Ingredien
 
 /** Cantitatea echivalentă a înlocuitorului (în unitatea acestuia). */
 export function subAmount(from: Ingredient, to: Ingredient, amount: number): number {
-  if (to.unit === from.unit) return amount;
+  const g = GUT[from.id];
+  if (g?.swap === to.id && g.ratio) amount = amount * g.ratio;
+  if (to.unit === from.unit) return +amount.toFixed(1);
   const grams = toGrams(from, amount);
   return to.unit === "pcs" ? Math.max(1, Math.round(grams / (to.gramsPerUnit ?? 100))) : grams;
 }

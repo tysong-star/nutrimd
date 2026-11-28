@@ -14,9 +14,10 @@ import { Nr1Cards } from "@/components/Nr1Cards";
 import { useNr1 } from "@/lib/nr1";
 import { Button, Chip, EmptyState, Field, IconButton, Input, Modal, PageHeader, Segmented, Select, Toggle, cx } from "@/components/ui";
 import { ALLERGENS, CUISINES, DIETS } from "@/components/ProfileSections";
+import { GUT_TIPS } from "@/data/gut";
 
 const MEAL_TYPES: MealType[] = ["breakfast", "lunch", "dinner", "snack"];
-const TAGS = ["fast", "quick", "cheap", "highprotein", "glutenfree", "lactosefree", "vegan", "keto", "mealprep", "traditional"];
+const TAGS = ["gutfriendly", "light", "fast", "quick", "cheap", "highprotein", "glutenfree", "lactosefree", "vegan", "keto", "mealprep", "traditional"];
 type Sort = "relevance" | "time" | "cost" | "protein" | "kcal";
 
 function RecipesInner() {
@@ -33,7 +34,7 @@ function RecipesInner() {
   const [mealType, setMealType] = useState<MealType | null>(null);
   const [cuisine, setCuisine] = useState<Cuisine | null>(null);
   const [diet, setDiet] = useState<Diet | null>(null);
-  const [tags, setTags] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>(params.get("tag") ? [params.get("tag") as string] : []);
   const [avoid, setAvoid] = useState<Allergen[]>([]);
   const [maxTime, setMaxTime] = useState<number>(999);
   const [maxCost, setMaxCost] = useState<number>(999);
@@ -88,6 +89,24 @@ function RecipesInner() {
         { value: "fav", label: t("rec.favorites") },
         { value: "fridge", label: t("rec.fridge") },
       ]} />
+
+      {/* Acces rapid: rețete fără balonare + rețete ușoare și sățioase */}
+      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+        {(["gutfriendly", "light"] as const).map((tg) => (
+          <Chip key={tg} active={tags.includes(tg)} onClick={() => setTags(tags.includes(tg) ? tags.filter((x) => x !== tg) : [...tags, tg])}>
+            {tg === "gutfriendly" ? "🌿 " : "🥗 "}{t(`tag.${tg}` as TKey)}
+          </Chip>
+        ))}
+      </div>
+      {tags.includes("gutfriendly") && (
+        <details className="mt-3 rounded-2xl bg-white p-4 shadow-card dark:bg-[#1c1c1e] dark:shadow-none">
+          <summary className="cursor-pointer text-[15px] font-semibold">💡 {t("gut.tips")}</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-ink-2 dark:text-[#98989d]">
+            {GUT_TIPS.map((tip, i) => <li key={i}>{l(tip)}</li>)}
+          </ul>
+          <p className="mt-2 text-[12px] text-ink-3">{t("gut.disclaimer")}</p>
+        </details>
+      )}
 
       {mode === "fridge" && (
         <div className="mt-4">

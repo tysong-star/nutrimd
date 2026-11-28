@@ -49,6 +49,8 @@ export interface Profile {
   diet: Diet;
   cuisines: Cuisine[];
   excludedIngredients: string[]; // id-uri de ingrediente
+  /** „Fără balonare”: evită ingredientele bogate în FODMAP și cele grele (vezi data/gut.ts). */
+  gutFriendly?: boolean;
   maxCookMin: 15 | 30 | 60 | 999;
   maxDifficulty: 1 | 2 | 3;
   equipment: Equipment[];

@@ -335,7 +335,7 @@ var CROCO_RULES = [
   ['lemon', /\blama/, /suc|sos|ceai|bautur|masline|frunze/], ['orange', /portocal/, /suc|nectar|ceai|bautur/],
   ['berries', /fructe de padure|\bafine|zmeur/, /ceai|suc|iaurt|ciocolat/], ['plums_dried', /prune uscat/], ['raisins', /stafid/],
   ['eggs', /\boua\b/, /ciocolat|kinder|surpriz/],
-  ['oat_milk', /(bautura|lapte).*ovaz/], ['coconut_milk', /lapte (de )?cocos/],
+  ['lactose_free_milk', /lapte\b.*fara lactoza/, /praf|condens|ciocolat|cafea/], ['oat_milk', /(bautura|lapte).*ovaz/], ['coconut_milk', /lapte (de )?cocos/],
   ['milk', /\blapte\b/, /praf|condens|ciocolat|soia|migdal|batut|copii|bebe|vegetal|cocos|ovaz|baton|crem|cafea|covasit|branza|gouda|frisc/],
   ['kefir', /chefir|kefir/], ['greek_yogurt', /iaurt grecesc/], ['soy_yogurt', /iaurt.*soia/],
   ['cottage_cheese', /branza (proaspata )?de vaci|\bcas\b/, /cascaval/],
@@ -357,14 +357,15 @@ var CROCO_RULES = [
   ['pasta_wholegrain', /\bpaste\b|spaghet|penne|fusilli|macaroan|farfalle/, /de tomate|de dinti|pasta de|branza/],
   ['gf_flour', /faina fara gluten/], ['flour', /\bfaina\b/, /porumb|orez|ovaz|fara gluten/],
   ['wholegrain_bread', /paine integral/], ['lavash', /lavas|lipie/],
-  ['white_beans', /fasole alba/], ['red_lentils', /\blinte/], ['chickpeas', /\bnaut/], ['tofu', /tofu/], ['soy_sauce', /sos de soia/],
+  ['white_beans', /fasole alba/], ['canned_lentils', /\blinte\b.*(conserv|fiart)/], ['red_lentils', /\blinte/], ['chickpeas', /\bnaut/], ['tofu', /tofu/], ['soy_sauce', /sos de soia/],
   ['walnuts', /\bnuci\b|miez de nuc/, /cocos|caju|ciocolat|ulei/], ['almonds', /migdal/, /lapte|bautura|ciocolat/], ['tahini', /tahini/],
   ['sunflower_seeds', /seminte de floarea/], ['pumpkin_seeds', /seminte de dovleac/], ['chia', /\bchia\b/], ['sesame', /\bsusan\b/],
   ['sunflower_oil', /ulei de floarea/], ['olive_oil', /ulei (extra virgin )?de masline|ulei de masline/], ['salt', /\bsare\b/, /alune|biscuit|snack|chips|telina/],
   ['black_pepper', /piper negru/], ['paprika', /\bboia\b/], ['cumin', /chimion|\bcumin/], ['curry', /\bcurry\b/],
   ['bay_leaf', /dafin/, /ficat|ton|peste/], ['mustard', /mustar/], ['vinegar', /\botet\b/, /in otet/], ['honey', /\bmiere\b/, /turta|biscuit/],
   ['maple_syrup', /sirop de artar/], ['sugar', /\bzahar\b/, /fara zahar|vanil/], ['cocoa', /cacao/, /ciocolat|baton|biscuit|unt/],
-  ['baking_powder', /praf de copt/], ['vegetable_broth', /supa.*legum|bulion de legume/], ['ginger', /ghimbir/], ['olives', /masline|\bolive\b/, /ulei/],
+  ['baking_powder', /praf de copt/], ['vegetable_broth', /supa.*legum|bulion de legume/], ['ginger', /ghimbir/], ['kiwi', /\bkiwi\b/, /suc|uscat|gem/], ['fennel', /fenicul/, /ceai|seminte/], ['mint', /menta proaspata|\bmenta\b.*(buchet|ghiveci)/],
+  ['flax', /seminte de in\b|\bin macinat/, /ulei/], ['turmeric', /curcuma|turmeric/], ['olives', /masline|\bolive\b/, /ulei/],
 ];
 
 function matchIngredient_(name) {

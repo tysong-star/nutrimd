@@ -131,6 +131,15 @@ const rows: Row[] = [
   ["coconut_milk", "Lapte de cocos", "Кокосовое молоко", "🥥", "canned", "other", "ml", 197, 2, 2.8, 21, 0, 2, 0, 120, [], { subs: ["greek_yogurt"] }],
   ["ginger", "Ghimbir", "Имбирь", "🫚", "vegetables", "spice", "g", 80, 1.8, 18, 0.8, 2, 1.7, 0, 120],
   ["olives", "Măsline", "Оливки", "🫒", "canned", "fruit", "g", 115, 0.8, 6, 11, 3.2, 0, 2.1, 140, ["sulfites"]],
+  // Digestie ușoară (low-FODMAP, carminative, fibre blânde)
+  ["kiwi", "Kiwi", "Киви", "🥝", "fruits", "fruit", "pcs", 61, 1.1, 15, 0.5, 3, 9, 0, 45, [], { gpu: 75 }],
+  ["fennel", "Fenicul (bulb)", "Фенхель (луковица)", "🌿", "vegetables", "vegetable", "g", 31, 1.2, 7.3, 0.2, 3.1, 3.9, 0.1, 90, [], { subs: ["celery"] }],
+  ["mint", "Mentă proaspătă", "Мята свежая", "🌿", "vegetables", "spice", "g", 70, 3.8, 15, 0.9, 8, 0, 0, 200],
+  ["mint_tea", "Ceai de mentă (pliculețe)", "Мятный чай (пакетики)", "🍵", "drinks", "other", "pcs", 0, 0, 0, 0, 0, 0, 0, 600, [], { gpu: 1.5, pantry: true }],
+  ["flax", "Semințe de in măcinate", "Молотые семена льна", "🟤", "nuts", "seed", "g", 534, 18, 29, 42, 27, 1.6, 0, 80, [], { subs: ["chia"] }],
+  ["turmeric", "Turmeric (curcuma)", "Куркума", "🟠", "spices", "spice", "g", 312, 9.7, 67, 3.3, 22, 3.2, 0, 300, [], { pantry: true }],
+  ["lactose_free_milk", "Lapte fără lactoză 1,5%", "Безлактозное молоко 1,5%", "🥛", "dairy", "dairy", "ml", 46, 3.2, 4.8, 1.5, 0, 4.8, 0.1, 30, [], { subs: ["milk"] }],
+  ["canned_lentils", "Linte la conservă", "Чечевица консервированная", "🫘", "canned", "legume", "g", 90, 7, 13, 0.4, 4.5, 0.8, 0.4, 60, [], { subs: ["chickpeas"] }],
 ];
 
 export const INGREDIENTS: Ingredient[] = rows.map((r) => ({

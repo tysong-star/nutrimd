@@ -68,6 +68,7 @@ export const DEFAULT_PROFILE: Profile = {
   diet: "omnivore",
   cuisines: ["moldovan", "mediterranean"],
   excludedIngredients: [],
+  gutFriendly: false,
   maxCookMin: 60,
   maxDifficulty: 3,
   equipment: ["stove", "oven", "blender"],

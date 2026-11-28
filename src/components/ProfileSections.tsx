@@ -154,6 +154,10 @@ export function DietSection() {
   const matches = q.length >= 2 ? INGREDIENTS.filter((i) => `${i.name.ro} ${i.name.ru}`.toLowerCase().includes(q.toLowerCase()) && !p.excludedIngredients.includes(i.id)).slice(0, 8) : [];
   return (
     <div className="space-y-6">
+      <div>
+        <Toggle checked={!!p.gutFriendly} onChange={(v) => setProfile({ gutFriendly: v })} label={`🌿 ${t("gut.mode")}`} />
+        <p className="mt-1 text-[13px] text-ink-2 dark:text-[#98989d]">{t("gut.modeHint")}</p>
+      </div>
       <Field label={t("p.diet")}>
         <div className="flex flex-wrap gap-2">{DIETS.map((d) => <Chip key={d} active={p.diet === d} onClick={() => setProfile({ diet: d })}>{d === "orthodox_fast" ? "☦️ " : ""}{t(`diet.${d}` as TKey)}</Chip>)}</div>
       </Field>

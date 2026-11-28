@@ -3,6 +3,12 @@
  * Uz personal/necomercial, conform condițiilor TheMealDB. Ingredientele fără poză folosesc emoji.
  */
 export const INGREDIENT_PHOTO: Record<string, string> = {
+  kiwi: "Kiwi",
+  fennel: "Fennel Bulb",
+  mint: "Mint",
+  turmeric: "Turmeric",
+  lactose_free_milk: "Milk",
+  canned_lentils: "Lentils",
   almonds: "Almonds",
   apple: "Apples",
   avocado: "Avocado",
