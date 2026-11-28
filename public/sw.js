@@ -3,7 +3,7 @@
  * - Resurse statice (/_next/static, icon): cache-first.
  * - Aplicația trimite mesajul CACHE_URLS cu paginile rețetelor salvate la favorite.
  */
-const VERSION = "nutrimd-v3";
+const VERSION = "nutrimd-v4";
 // Subfolderul site-ului (ex. "/nutrimd/" pe GitHub Pages), dedus din scope-ul service worker-ului.
 const BASE = new URL(self.registration.scope).pathname;
 const PAGES = `${VERSION}-pages`;
@@ -30,6 +30,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
+  if (url.pathname.endsWith("/version.json")) return; // mereu de pe rețea
 
   if (req.mode === "navigate") {
     e.respondWith(

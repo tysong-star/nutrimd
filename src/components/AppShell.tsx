@@ -60,6 +60,38 @@ function useServiceWorker() {
   }, []);
 }
 
+/**
+ * Actualizare automată: la deschidere și de fiecare dată când revii în aplicație, verificăm
+ * version.json (fără cache). Dacă pe site e o versiune nouă, reîncărcăm pagina o singură dată.
+ */
+function useAutoUpdate() {
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production") return;
+    const current = process.env.NEXT_PUBLIC_BUILD_ID;
+    let busy = false;
+    const check = async () => {
+      if (busy || document.visibilityState !== "visible" || !navigator.onLine) return;
+      busy = true;
+      try {
+        const res = await fetch(`${asset("/version.json")}?t=${Date.now()}`, { cache: "no-store" });
+        const { build } = await res.json();
+        const key = "nutrimd-reloaded-for";
+        if (build && current && build !== current && sessionStorage.getItem(key) !== build) {
+          sessionStorage.setItem(key, build);
+          const reg = await navigator.serviceWorker?.getRegistration();
+          await reg?.update().catch(() => {});
+          window.location.reload();
+        }
+      } catch { /* offline — încercăm data viitoare */ } finally { busy = false; }
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    const id = setInterval(check, 10 * 60 * 1000);
+    return () => { document.removeEventListener("visibilitychange", check); window.removeEventListener("focus", check); clearInterval(id); };
+  }, []);
+}
+
 /** Cere service worker-ului să păstreze offline paginile rețetelor favorite. */
 function useOfflineFavorites() {
   const favorites = useApp((s) => s.favorites);
@@ -146,6 +178,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   useReminders();
   useConnectLink();
   useSheetsAutoSync();
+  useAutoUpdate();
   const immersive = pathname.includes("/cook") || pathname.startsWith("/onboarding");
   const active = (href: string) => (href === "/" ? pathname === "/" || pathname.startsWith("/progress") : pathname.startsWith(href) || (href === "/recipes" && pathname.startsWith("/recipe")));
 
