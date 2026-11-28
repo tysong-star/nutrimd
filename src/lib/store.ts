@@ -39,6 +39,8 @@ export interface AppState {
   /** Produse adăugate din rețete („Adaugă în listă”), în plus față de plan. Cantități pentru toată gospodăria. */
   shoppingExtras: { uid: string; recipeId: string; servings: number; items: { id: string; amount: number }[] }[];
   excludePantry: boolean;
+  /** Săptămâna aleasă pentru cumpărături (luni) + pentru câte persoane se cumpără. */
+  shopWeek: { start: string; persons: number } | null;
   userReviews: Review[];
   reminders: { enabled: boolean; times: Partial<Record<MealSlot, string>>; water: boolean; shoppingDay: number | null };
   isAdmin: boolean;
@@ -98,6 +100,7 @@ const initial = {
   shoppingChecked: {},
   shoppingExtras: [],
   excludePantry: true,
+  shopWeek: null as { start: string; persons: number } | null,
   userReviews: [],
   reminders: { enabled: false, times: { breakfast: "08:00", lunch: "13:00", dinner: "19:00" }, water: true, shoppingDay: 6 },
   isAdmin: false,

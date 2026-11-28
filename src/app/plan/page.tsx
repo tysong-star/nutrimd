@@ -49,6 +49,7 @@ export default function PlanPage() {
             <Segmented value={days} onChange={setDays} options={[{ value: "1", label: t("plan.day") }, { value: "7", label: t("plan.week") }]} />
             <div className="rounded-2xl bg-white px-4 dark:bg-[#1c1c1e]"><Toggle checked={mealPrep} onChange={setMealPrep} label={t("plan.mealPrep")} /></div>
             <Button size="lg" onClick={() => gen()}>{t("plan.generate")}</Button>
+            <Link href="/week"><Button size="lg" variant="secondary" className="w-full">🛒 {t("wk.cta")}</Button></Link>
           </div>
         } />
       </div>
@@ -110,6 +111,15 @@ export default function PlanPage() {
   return (
     <div>
       <PageHeader title={t("plan.title")} actions={<IconButton label={t("plan.options")} onClick={() => setPlanMenu(true)}><IconMore width={22} height={22} /></IconButton>} />
+
+      <Link href="/week" className="mb-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-card active:bg-black/[0.04] dark:bg-[#1c1c1e] dark:shadow-none">
+        <span className="text-[26px]" aria-hidden>🛒</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[17px] font-semibold">{t("wk.cta")}</span>
+          <span className="block text-[13px] text-ink-2 dark:text-[#98989d]">{t("wk.ctaHint")}</span>
+        </span>
+        <span className="text-ink-3">›</span>
+      </Link>
 
       {/* Zilele */}
       <div className="scrollbar-none -mx-4 mb-5 flex gap-1 overflow-x-auto px-4">

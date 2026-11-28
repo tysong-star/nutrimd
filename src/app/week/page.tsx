@@ -1,0 +1,275 @@
+"use client";
+/**
+ * Meniul săptămânii: alegi o săptămână (luni–duminică), pui din meniu ce vrei să mănânci în fiecare zi,
+ * alegi pentru câte persoane cumperi, iar aplicația generează lista de cumpărături pentru toată săptămâna.
+ * Mesele se salvează în planul obișnuit (aceleași zile), deci apar și în „Plan” și în jurnal.
+ */
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { useCatalog } from "@/lib/catalog";
+import { useApp } from "@/lib/store";
+import { useT, type TKey } from "@/lib/i18n";
+import { calcTargets, slotsFor, slotToMealType } from "@/lib/nutrition";
+import { addDays, isoDate, pickMeal, PORTION_STEPS } from "@/lib/planner";
+import { aggregatePlan, compareStores } from "@/lib/shopping";
+import { recipeAllowed } from "@/lib/recipeInfo";
+import { mdl } from "@/lib/format";
+import { uid } from "@/lib/random";
+import { recipeHref } from "@/lib/paths";
+import type { MealPlan, MealSlot, PlannedMeal } from "@/lib/types";
+import { RecipeImage } from "@/components/RecipeCard";
+import { ActionList, Button, Chip, IconButton, Input, ListGroup, Modal, PageHeader, cx } from "@/components/ui";
+import { IconBack, IconChevron, IconPlus } from "@/components/icons";
+
+/** Lunea săptămânii care conține data. */
+function mondayOf(iso: string) {
+  const d = new Date(iso + "T12:00:00");
+  const dow = (d.getDay() + 6) % 7; // 0 = luni
+  return addDays(iso, -dow);
+}
+
+/** Implicit: în weekend (vineri–duminică) propunem săptămâna viitoare. */
+function defaultWeek(today: string) {
+  const dow = (new Date(today + "T12:00:00").getDay() + 6) % 7;
+  const mon = mondayOf(today);
+  return dow >= 4 ? addDays(mon, 7) : mon;
+}
+
+export default function WeekPage() {
+  const { t, l, lang } = useT();
+  const router = useRouter();
+  const catalog = useCatalog();
+  const profile = useApp((s) => s.profile);
+  const plan = useApp((s) => s.plan);
+  const favorites = useApp((s) => s.favorites);
+  const shopWeek = useApp((s) => s.shopWeek);
+  const excludePantry = useApp((s) => s.excludePantry);
+  const set = useApp((s) => s.set);
+  const today = isoDate(new Date());
+
+  const [start, setStart] = useState(() => shopWeek && shopWeek.start >= mondayOf(today) ? shopWeek.start : defaultWeek(today));
+  const [persons, setPersons] = useState(shopWeek?.persons ?? profile.householdSize ?? 1);
+  const [picker, setPicker] = useState<{ date: string; slot: MealSlot; replace?: string } | null>(null);
+  const [menu, setMenu] = useState<{ date: string; meal: PlannedMeal } | null>(null);
+  const [q, setQ] = useState("");
+  const [chips, setChips] = useState<string[]>([]);
+
+  const dates = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(start, i)), [start]);
+  const end = dates[6];
+  const slots = slotsFor(profile.mealsPerDay);
+  const targets = calcTargets(profile);
+  const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang === "ro" ? "ro-MD" : "ru-MD", o).format(new Date(iso + "T12:00:00"));
+  const range = `${fmt(start, { day: "numeric", month: "short" })} – ${fmt(end, { day: "numeric", month: "short" })}`;
+  const weekLabel = start === mondayOf(today) ? t("wk.this") : start === addDays(mondayOf(today), 7) ? t("wk.next") : t("wk.other");
+
+  // ---------- planul (aceleași zile ca în pagina „Plan”) ----------
+  const base: MealPlan = plan ?? { createdAt: new Date().toISOString(), days: [], mealPrep: false };
+  const dayMeals = (date: string) => base.days.find((d) => d.date === date)?.meals ?? [];
+  const save = (fn: (days: MealPlan["days"]) => MealPlan["days"]) => {
+    const withWeek = [...base.days];
+    for (const d of dates) if (!withWeek.some((x) => x.date === d)) withWeek.push({ date: d, meals: [] });
+    set({ plan: { ...base, days: fn(withWeek).sort((a, b) => a.date.localeCompare(b.date)) } });
+  };
+  const putMeal = (date: string, meal: PlannedMeal) => save((days) => days.map((d) => d.date === date ? { ...d, meals: [...d.meals.filter((m) => m.uid !== meal.uid), meal] } : d));
+  const removeMeal = (date: string, mUid: string) => save((days) => days.map((d) => d.date === date ? { ...d, meals: d.meals.filter((m) => m.uid !== mUid) } : d));
+
+  const choose = (recipeId: string) => {
+    if (!picker) return;
+    const existing = picker.replace ? dayMeals(picker.date).find((m) => m.uid === picker.replace) : undefined;
+    putMeal(picker.date, { uid: existing?.uid ?? uid(), slot: picker.slot, recipeId, portions: existing?.portions ?? 1 });
+    setPicker(null); setQ("");
+  };
+
+  const autofill = () => {
+    const ctx = { catalog, profile, targets, seed: uid() };
+    const recent = dates.flatMap((d) => dayMeals(d).map((m) => m.recipeId));
+    save((days) => days.map((d) => {
+      if (!dates.includes(d.date)) return d;
+      const meals = [...d.meals];
+      for (const s of slots) {
+        if (meals.some((m) => m.slot === s.slot)) continue;
+        const m = pickMeal(ctx, s.slot, s.share, d.date, recent);
+        if (m) { meals.push(m); recent.push(m.recipeId); }
+      }
+      return { ...d, meals };
+    }));
+  };
+
+  const repeat = (date: string, meal: PlannedMeal, targetsDates: string[]) => save((days) => days.map((d) => {
+    if (!targetsDates.includes(d.date) || d.date === date) return d;
+    return { ...d, meals: [...d.meals.filter((m) => m.slot !== meal.slot), { ...meal, uid: uid(), eaten: false }] };
+  }));
+
+  // ---------- lista rezultată ----------
+  const weekPlan: MealPlan = { ...base, days: base.days.filter((d) => dates.includes(d.date)) };
+  const mealCount = weekPlan.days.reduce((n, d) => n + d.meals.length, 0);
+  const items = useMemo(() => aggregatePlan(weekPlan, catalog, persons).filter((i) => !(excludePantry && i.pantry)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [plan, catalog, persons, start, excludePantry]);
+  const estimate = useMemo(() => (items.length ? compareStores(items, catalog, profile.city).cheapest?.total ?? 0 : 0), [items, catalog, profile.city]);
+
+  const generate = () => {
+    set({ shopWeek: { start, persons }, shoppingChecked: {} });
+    router.push("/shopping/?menu=1");
+  };
+
+  // ---------- selectorul de rețete ----------
+  const pickList = useMemo(() => {
+    if (!picker) return [];
+    const type = slotToMealType(picker.slot);
+    const needle = q.trim().toLowerCase();
+    return catalog.recipes
+      .filter((r) => r.mealTypes.includes(type))
+      .filter((r) => !needle || `${r.title.ro} ${r.title.ru}`.toLowerCase().includes(needle))
+      .filter((r) => chips.every((c) => c === "fav" ? favorites.includes(r.id) : catalog.info[r.id].tags.includes(c)))
+      .map((r) => ({ r, info: catalog.info[r.id], ok: recipeAllowed(r, catalog.info[r.id], catalog.ingMap, profile, { date: picker.date, ignoreTime: true }) }))
+      .sort((a, b) => Number(b.ok) - Number(a.ok) || Number(favorites.includes(b.r.id)) - Number(favorites.includes(a.r.id)) || a.info.nutrition.kcal - b.info.nutrition.kcal);
+  }, [picker, q, chips, catalog, favorites, profile]);
+
+  const toggleChip = (c: string) => setChips(chips.includes(c) ? chips.filter((x) => x !== c) : [...chips, c]);
+  const setPortions = (delta: number) => {
+    if (!menu) return;
+    const i = PORTION_STEPS.indexOf(menu.meal.portions);
+    const p = PORTION_STEPS[Math.min(PORTION_STEPS.length - 1, Math.max(0, (i < 0 ? 2 : i) + delta))];
+    const meal = { ...menu.meal, portions: p };
+    putMeal(menu.date, meal);
+    setMenu({ ...menu, meal });
+  };
+
+  return (
+    <div className="pb-40">
+      <PageHeader title={t("wk.title")} actions={<IconButton label={t("common.back")} onClick={() => router.push("/plan")}><IconBack width={20} height={20} /></IconButton>} />
+
+      {/* Săptămâna */}
+      <div className="mb-3 flex items-center justify-between rounded-2xl bg-white px-2 py-2 shadow-card dark:bg-[#1c1c1e] dark:shadow-none">
+        <IconButton label="‹" onClick={() => setStart(addDays(start, -7))}><IconBack width={18} height={18} /></IconButton>
+        <div className="text-center">
+          <p className="text-[13px] font-semibold uppercase tracking-wide text-brand-600">{weekLabel}</p>
+          <p className="text-[17px] font-semibold tabular-nums">{range}</p>
+        </div>
+        <IconButton label="›" onClick={() => setStart(addDays(start, 7))}><IconChevron width={18} height={18} /></IconButton>
+      </div>
+
+      {/* Persoane */}
+      <div className="mb-5 flex items-center justify-between rounded-2xl bg-white px-4 py-2 shadow-card dark:bg-[#1c1c1e] dark:shadow-none">
+        <span className="text-[17px]">👥 {t("wk.persons")}</span>
+        <div className="flex items-center gap-3">
+          <IconButton label="-" onClick={() => setPersons(Math.max(1, persons - 1))}>−</IconButton>
+          <span className="w-16 text-center text-[17px] font-semibold tabular-nums">{t("wk.personsN", { n: persons })}</span>
+          <IconButton label="+" onClick={() => setPersons(Math.min(12, persons + 1))}>+</IconButton>
+        </div>
+      </div>
+
+      <div className="mb-5 flex flex-col gap-2">
+        <Button variant="secondary" onClick={autofill}>{t("wk.autofill")}</Button>
+        {mealCount === 0 && <p className="px-1 text-center text-[13px] text-ink-2 dark:text-[#98989d]">{t("wk.empty")}</p>}
+      </div>
+
+      {/* Zilele */}
+      {dates.map((date) => {
+        const meals = dayMeals(date);
+        const kcal = meals.reduce((n, m) => n + (catalog.info[m.recipeId]?.nutrition.kcal ?? 0) * m.portions, 0);
+        return (
+          <ListGroup key={date} title={`${fmt(date, { weekday: "long" })} · ${fmt(date, { day: "numeric", month: "short" })}${kcal ? ` · ${Math.round(kcal)} kcal` : ""}`}>
+            {slots.map(({ slot }) => {
+              const slotMeals = meals.filter((m) => m.slot === slot);
+              const label = t(`slot.${slot}` as TKey);
+              if (!slotMeals.length) {
+                return (
+                  <button key={slot} type="button" onClick={() => { setPicker({ date, slot }); setChips(profile.gutFriendly ? ["gutfriendly"] : []); }}
+                    className="flex min-h-[52px] w-full items-center gap-3 px-4 py-2 text-left active:bg-black/[0.04]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600"><IconPlus width={20} height={20} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[12px] font-semibold uppercase tracking-wide text-ink-2 dark:text-[#98989d]">{label}</span>
+                      <span className="block text-[17px] text-brand-600">{t("wk.choose")}</span>
+                    </span>
+                  </button>
+                );
+              }
+              return slotMeals.map((m) => {
+                const r = catalog.recipeMap[m.recipeId];
+                if (!r) return null;
+                return (
+                  <button key={m.uid} type="button" onClick={() => setMenu({ date, meal: m })} className="flex min-h-[52px] w-full items-center gap-3 px-4 py-2 text-left active:bg-black/[0.04]">
+                    <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl"><RecipeImage recipe={r} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[12px] font-semibold uppercase tracking-wide text-ink-2 dark:text-[#98989d]">{label}{m.portions !== 1 ? ` · ${m.portions}×` : ""}</span>
+                      <span className="block truncate text-[17px]">{l(r.title)}</span>
+                    </span>
+                    <span className="shrink-0 text-[13px] tabular-nums text-ink-2">{Math.round(catalog.info[r.id].nutrition.kcal * m.portions)} kcal</span>
+                  </button>
+                );
+              });
+            })}
+          </ListGroup>
+        );
+      })}
+
+      {mealCount > 0 && (
+        <div className="mb-6 flex justify-center">
+          <Button variant="ghost" className="text-red-600" onClick={() => save((days) => days.map((d) => dates.includes(d.date) ? { ...d, meals: [] } : d))}>{t("wk.clear")}</Button>
+        </div>
+      )}
+
+      {/* Bara de jos: rezumat + generare listă */}
+      <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 border-t border-black/[0.06] bg-white/90 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-black/80">
+        <div className="mx-auto max-w-2xl">
+          <p className="mb-2 text-center text-[13px] tabular-nums text-ink-2 dark:text-[#98989d]">
+            {t("wk.meals", { n: mealCount })} · {t("wk.products", { n: items.length })}{estimate > 0 ? ` · ~${mdl(estimate, lang, 0)}` : ""}
+          </p>
+          <Button size="lg" className="w-full" disabled={items.length === 0} onClick={generate}>{t("wk.generate")}</Button>
+        </div>
+      </div>
+
+      {/* Alegerea rețetei */}
+      <Modal open={!!picker} onClose={() => { setPicker(null); setQ(""); }} title={picker ? `${t(`slot.${picker.slot}` as TKey)} · ${fmt(picker.date, { weekday: "long" })}` : ""}>
+        <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("wk.search")} aria-label={t("wk.search")} />
+        <div className="-mx-4 my-3 flex gap-2 overflow-x-auto px-4">
+          <Chip active={chips.includes("gutfriendly")} onClick={() => toggleChip("gutfriendly")}>🌿 {t("tag.gutfriendly")}</Chip>
+          <Chip active={chips.includes("light")} onClick={() => toggleChip("light")}>🥗 {t("tag.light")}</Chip>
+          <Chip active={chips.includes("highprotein")} onClick={() => toggleChip("highprotein")}>{t("tag.highprotein")}</Chip>
+          <Chip active={chips.includes("quick")} onClick={() => toggleChip("quick")}>{t("tag.quick")}</Chip>
+          <Chip active={chips.includes("fav")} onClick={() => toggleChip("fav")}>{t("wk.onlyFav")}</Chip>
+        </div>
+        <ListGroup>
+          {pickList.map(({ r, info, ok }) => (
+            <button key={r.id} type="button" onClick={() => choose(r.id)} className={cx("flex min-h-[60px] w-full items-center gap-3 px-4 py-2 text-left active:bg-black/[0.04]", !ok && "opacity-50")}>
+              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl"><RecipeImage recipe={r} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 block text-[16px] leading-snug">{favorites.includes(r.id) ? "⭐ " : ""}{l(r.title)}</span>
+                <span className="block text-[13px] text-ink-2 dark:text-[#98989d]">
+                  {info.nutrition.kcal} kcal · {Math.round(info.nutrition.protein)} g {t("macro.protein").toLowerCase()} · {info.totalMin} {t("common.min")}{info.tags.includes("gutfriendly") ? " · 🌿" : ""}
+                </span>
+              </span>
+            </button>
+          ))}
+          {pickList.length === 0 && <p className="px-4 py-6 text-center text-ink-2">—</p>}
+        </ListGroup>
+      </Modal>
+
+      {/* Opțiunile unei mese */}
+      <Modal open={!!menu} onClose={() => setMenu(null)} title={menu ? l(catalog.recipeMap[menu.meal.recipeId]?.title) : ""}>
+        {menu && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-2 dark:bg-[#2c2c2e]">
+              <span className="text-[17px]">{t("wk.portion")}</span>
+              <div className="flex items-center gap-3">
+                <IconButton label="-" onClick={() => setPortions(-1)}>−</IconButton>
+                <span className="w-10 text-center text-[17px] font-semibold tabular-nums">{menu.meal.portions}×</span>
+                <IconButton label="+" onClick={() => setPortions(1)}>+</IconButton>
+              </div>
+            </div>
+            <ActionList actions={[
+              { label: t("wk.change"), onClick: () => { setPicker({ date: menu.date, slot: menu.meal.slot, replace: menu.meal.uid }); setChips([]); setMenu(null); } },
+              ...(menu.date !== end ? [{ label: t("wk.repeatNext"), onClick: () => { repeat(menu.date, menu.meal, [addDays(menu.date, 1)]); setMenu(null); } }] : []),
+              { label: t("wk.repeatAll"), onClick: () => { repeat(menu.date, menu.meal, dates); setMenu(null); } },
+              { label: <Link href={recipeHref(menu.meal.recipeId)} className="block">{t("rec.ingredients")} →</Link>, onClick: () => setMenu(null) },
+            ]} />
+            <ActionList actions={[{ label: t("wk.remove"), danger: true, onClick: () => { removeMeal(menu.date, menu.meal.uid); setMenu(null); } }]} />
+          </div>
+        )}
+      </Modal>
+    </div>
+  );
+}

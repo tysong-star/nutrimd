@@ -17,7 +17,7 @@ import { StoreMap } from "@/components/StoreMap";
 import { ActionList, Button, EmptyState, IconButton, ListGroup, ListRow, Modal, PageHeader, Segmented, Toggle, cx } from "@/components/ui";
 import { IconMore, IconShare } from "@/components/icons";
 
-type Period = "today" | "week" | "all";
+type Period = "today" | "week" | "all" | "menu";
 type Choice = "cheapest" | "mixed" | string;
 
 export default function ShoppingPage() {
@@ -31,7 +31,9 @@ export default function ShoppingPage() {
   const mapping = useApp((s) => s.admin.mapping);
   const sheets = useApp((s) => s.sheets);
   const set = useApp((s) => s.set);
-  const [period, setPeriod] = useState<Period>("week");
+  const shopWeek = useApp((s) => s.shopWeek);
+  const menuActive = !!shopWeek && addDays(shopWeek.start, 6) >= isoDate(new Date());
+  const [period, setPeriod] = useState<Period>(menuActive ? "menu" : "week");
   const [choice, setChoice] = useState<Choice>("cheapest");
   const [tab, setTab] = useState<"mine" | "shared">("mine");
   const [menu, setMenu] = useState(false);
@@ -40,10 +42,15 @@ export default function ShoppingPage() {
   const today = isoDate(new Date());
 
   const items = useMemo(() => {
+    if (period === "menu" && shopWeek) {
+      // Meniul săptămânii: exact zilele alese, pentru numărul de persoane ales.
+      const base = plan ? aggregatePlan(plan, catalog, shopWeek.persons, shopWeek.start, addDays(shopWeek.start, 6)) : [];
+      return mergeExtras(base, extras, catalog).filter((i) => !(excludePantry && i.pantry));
+    }
     const to = period === "today" ? today : period === "week" ? addDays(today, 6) : undefined;
     const base = plan ? aggregatePlan(plan, catalog, profile.householdSize, period === "all" ? undefined : today, to) : [];
     return mergeExtras(base, extras, catalog).filter((i) => !(excludePantry && i.pantry));
-  }, [plan, catalog, profile.householdSize, period, excludePantry, today, extras]);
+  }, [plan, catalog, profile.householdSize, period, excludePantry, today, extras, shopWeek]);
   const extraIds = useMemo(() => [...new Set(extras.flatMap((e) => e.items.map((i) => i.id)))], [extras]);
 
   const cmp = useMemo(() => compareStores(items, catalog, profile.city, mapping), [items, catalog, profile.city, mapping]);
@@ -73,13 +80,21 @@ export default function ShoppingPage() {
       <div>
         <PageHeader title={t("nav.shopping")} />
         {tabs}
-        <EmptyState emoji="🛒" title={t("shop.empty")} action={<Link href="/plan"><Button>{t("plan.generate")}</Button></Link>} />
+        <EmptyState emoji="🛒" title={t("shop.empty")} action={<div className="flex flex-col gap-2"><Link href="/week"><Button>{t("wk.cta")}</Button></Link><Link href="/plan"><Button variant="secondary">{t("plan.generate")}</Button></Link></div>} />
       </div>
     );
   }
 
-  const daysInPeriod = period === "today" ? 1 : period === "week" ? 7 : plan?.days.length ?? 7;
-  const periodBudget = dailyBudget(profile) * daysInPeriod;
+  const daysInPeriod = period === "today" ? 1 : period === "week" || period === "menu" ? 7 : plan?.days.length ?? 7;
+  const fmtD = (iso: string) => new Intl.DateTimeFormat(lang === "ro" ? "ro-MD" : "ru-MD", { day: "numeric", month: "short" }).format(new Date(iso + "T12:00:00"));
+  const menuBanner = period === "menu" && shopWeek ? (
+    <Link href="/week" className="no-print mb-4 flex items-center justify-between gap-3 rounded-2xl bg-brand-500/10 px-4 py-3 text-[15px] text-brand-800 dark:text-brand-300">
+      <span>🗓 {t("wk.forMenu", { d: `${fmtD(shopWeek.start)} – ${fmtD(addDays(shopWeek.start, 6))}`, p: t("wk.personsN", { n: shopWeek.persons }) })}</span>
+      <span className="shrink-0 font-semibold">{t("wk.edit")} ›</span>
+    </Link>
+  ) : null;
+  // Bugetul e pentru gospodăria din profil; pentru meniul săptămânii îl scalăm la numărul de persoane ales.
+  const periodBudget = dailyBudget(profile) * daysInPeriod * (period === "menu" && shopWeek ? shopWeek.persons / Math.max(1, profile.householdSize) : 1);
   const doneCount = items.filter((i) => checked[i.ingredientId]).length;
   const localStores = catalog.stores.filter((s) => s.cities.includes(profile.city));
   const storeNames = (ids: string[]) => ids.map((id) => catalog.storeMap[id]?.name).join(" + ");
@@ -106,12 +121,13 @@ export default function ShoppingPage() {
         <IconButton label={t("shop.options")} onClick={() => setMenu(true)}><IconMore width={22} height={22} /></IconButton>
       </>} />
       {tabs}
+      {menuBanner}
 
       <ListGroup>
         <ListRow onClick={() => setStoresOpen(true)} chevron
           title={basket ? storeNames(basket.storeIds) : "—"}
           subtitle={`${t("shop.where")}${basket && basket.savingsVsRegular > 0 ? ` · ${t("shop.promo")} −${mdl(basket.savingsVsRegular, lang, 0)}` : ""}`}
-          right={<span className="text-[20px] font-semibold tabular-nums text-ink dark:text-white">{mdl(basket?.total ?? 0, lang, 0)}</span>} />
+          right={<span className="text-[20px] font-semibold tabular-nums text-ink dark:text-white">{basket?.total ? mdl(basket.total, lang, 0) : "—"}</span>} />
       </ListGroup>
       {basket && basket.total > periodBudget && (
         <p className="-mt-4 mb-5 px-4 text-[13px] text-amber-700 dark:text-amber-400">{t("shop.overBudget", { x: mdl(basket.total - periodBudget, lang, 0) })}</p>
@@ -138,6 +154,7 @@ export default function ShoppingPage() {
       <Modal open={menu} onClose={() => setMenu(false)} title={t("shop.options")}>
         <div className="space-y-4">
           <Segmented value={period} onChange={setPeriod} options={[
+            ...(shopWeek ? [{ value: "menu" as Period, label: t("shop.menuWeek") }] : []),
             { value: "today", label: t("shop.todayOnly") }, { value: "week", label: t("shop.thisWeek") }, { value: "all", label: t("shop.allPlan") },
           ]} />
           <div className="rounded-2xl bg-white px-4 dark:bg-[#2c2c2e]"><Toggle checked={excludePantry} onChange={(v) => set({ excludePantry: v })} label={t("shop.excludePantry")} /></div>

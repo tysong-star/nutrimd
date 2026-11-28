@@ -113,7 +113,9 @@ export function compareStores(items: ShoppingItem[], catalog: Catalog, city: str
   const allIds = catalog.stores.map((s) => s.id);
   const fallback = basketForStores(items, catalog, allIds, preferredMap);
   const fair = (b: StoreBasket) => b.total + (b.missing.length ? 25 : 0) + b.missing.reduce((s, id) => s + (fallback.picks[id]?.cost ?? 0) * 1.1, 0);
-  single.sort((a, b) => fair(a) - fair(b));
+  // Un magazin care nu are nici jumătate din listă nu poate fi „cel mai ieftin” (ar trimite la 2–3 magazine).
+  const poor = (b: StoreBasket) => (items.length > 0 && b.missing.length > items.length / 2 ? 1 : 0);
+  single.sort((a, b) => poor(a) - poor(b) || fair(a) - fair(b));
   let bestMixed: StoreBasket | null = null;
   for (let i = 0; i < stores.length; i++)
     for (let j = i + 1; j < stores.length; j++) {
