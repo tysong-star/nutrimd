@@ -17,7 +17,7 @@ import { ALLERGENS, CUISINES, DIETS } from "@/components/ProfileSections";
 import { GUT_TIPS } from "@/data/gut";
 
 const MEAL_TYPES: MealType[] = ["breakfast", "lunch", "dinner", "snack"];
-const TAGS = ["gutfriendly", "light", "fast", "quick", "cheap", "highprotein", "glutenfree", "lactosefree", "vegan", "keto", "mealprep", "traditional"];
+const TAGS = ["lunchlab", "gutfriendly", "light", "fast", "quick", "cheap", "highprotein", "glutenfree", "lactosefree", "vegan", "keto", "mealprep", "traditional"];
 type Sort = "relevance" | "time" | "cost" | "protein" | "kcal";
 
 function RecipesInner() {
@@ -92,9 +92,9 @@ function RecipesInner() {
 
       {/* Acces rapid: rețete fără balonare + rețete ușoare și sățioase */}
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
-        {(["gutfriendly", "light"] as const).map((tg) => (
+        {(["gutfriendly", "light", "lunchlab"] as const).map((tg) => (
           <Chip key={tg} active={tags.includes(tg)} onClick={() => setTags(tags.includes(tg) ? tags.filter((x) => x !== tg) : [...tags, tg])}>
-            {tg === "gutfriendly" ? "🌿 " : "🥗 "}{t(`tag.${tg}` as TKey)}
+            {tg === "gutfriendly" ? "🌿 " : tg === "light" ? "🥗 " : "🍱 "}{t(`tag.${tg}` as TKey)}
           </Chip>
         ))}
       </div>

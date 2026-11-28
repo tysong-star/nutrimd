@@ -1079,6 +1079,289 @@ export const RECIPES: Recipe[] = [
       s("Coace la 210°C pe hârtie de copt.", "Запекайте при 210°C на пергаменте.", 18),
       s("Rade varza și morcovul și amestecă-le cu iaurtul și lămâia.", "Нашинкуйте капусту и морковь, смешайте с йогуртом и лимоном."),
     ], { source: { name: "Lifehacker — куриные стрипсы в духовке", url: "https://lifehacker.ru/recipe/kurinye-stripsy-v-duxovke/" } }),
+  // ---------------- LunchLab (lunchlab.md): preparatele din meniurile-exemplu ale planurilor ----------------
+  // Folosite cu permisiunea proprietarului. Site-ul publică doar denumirile; ingredientele și pașii sunt adaptați de noi.
+  // — Plan „Pentru slăbire” (Slim)
+  r("ll-papanasi-gem", ["Papanași dulci cu gem (la cuptor)", "Сладкие сырники с джемом"],
+    ["Din meniul LunchLab Slim: brânză de vaci, ou, puțină făină, copți — cu gem din fructe de pădure.", "Из меню LunchLab Slim: творог, яйцо, немного муки, запечённые — с ягодным джемом."],
+    "🥞", G.beet, "moldovan", ["breakfast"], 2, 10, 20, 1, ["oven", "stove"],
+    [["cottage_cheese", 350], ["eggs", 1], ["flour", 45], ["honey", 10], ["berries", 150], ["maple_syrup", 10], ["greek_yogurt", 100]],
+    [
+      s("Amestecă brânza de vaci cu oul, făina și mierea.", "Смешайте творог с яйцом, мукой и мёдом."),
+      s("Formează 6 papanași și coace-i pe hârtie la 190°C.", "Сформируйте 6 сырников и запекайте на пергаменте при 190°C.", 20),
+      s("Fierbe fructele de pădure cu siropul 5 minute — gemul e gata.", "Проварите ягоды с сиропом 5 минут — джем готов.", 5),
+      s("Servește cu gem și o lingură de iaurt.", "Подавайте с джемом и ложкой йогурта."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Slim", url: "https://lunchlab.md/ro/plans/slim" } }),
+
+  r("ll-muffin-ciocolata", ["Muffin de ciocolată fit", "Шоколадный маффин (ПП)"],
+    ["Gustare din planul Slim: cacao, banană și iaurt, fără zahăr adăugat.", "Перекус из плана Slim: какао, банан и йогурт, без добавленного сахара."],
+    "🧁", G.earth, "international", ["snack"], 6, 10, 22, 1, ["oven"],
+    [["banana", 200], ["eggs", 2], ["greek_yogurt", 150], ["flour", 100], ["cocoa", 25], ["baking_powder", 6], ["honey", 20]],
+    [
+      s("Pasează banana și amestec-o cu ouăle, iaurtul și mierea.", "Разомните банан, смешайте с яйцами, йогуртом и мёдом."),
+      s("Adaugă făina, cacao și praful de copt; împarte în 6 forme.", "Добавьте муку, какао и разрыхлитель; разложите по 6 формочкам."),
+      s("Coace la 180°C.", "Выпекайте при 180°C.", 22),
+    ], { mealPrepFriendly: true, extraTags: ["lunchlab"], source: { name: "LunchLab — plan Slim", url: "https://lunchlab.md/ro/plans/slim" } }),
+
+  r("ll-couscous-dovleac-peste", ["Cușcuș cu dovleac și file de pește alb", "Кускус с тыквой и филе белой рыбы"],
+    ["Prânzul din planul Slim: pește alb la cuptor, dovleac copt și cușcuș cu ierburi.", "Обед плана Slim: белая рыба, печёная тыква и кускус с зеленью."],
+    "🐟", G.warm, "mediterranean", ["lunch", "dinner"], 2, 10, 25, 1, ["oven", "stove"],
+    [["cod", 300], ["pumpkin", 300], ["couscous", 100], ["olive_oil", 10], ["lemon", 1], ["parsley", 15], ["paprika", 2], ["salt", 3]],
+    [
+      s("Taie dovleacul cuburi, stropește cu ulei și boia și coace la 200°C.", "Нарежьте тыкву кубиками, сбрызните маслом с паприкой и запекайте при 200°C.", 25),
+      s("Pune peștele în tavă lângă dovleac pentru ultimele 15 minute, cu lămâie.", "Добавьте рыбу с лимоном в форму на последние 15 минут.", 15),
+      s("Toarnă 150 ml apă fierbinte peste cușcuș, acoperă 5 minute, apoi amestecă cu pătrunjel.", "Залейте кускус 150 мл кипятка на 5 минут, затем смешайте с петрушкой.", 5),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Slim", url: "https://lunchlab.md/ro/plans/slim" } }),
+
+  r("ll-salata-creveti-nuci", ["Salată cu creveți și sos de nuci", "Салат с креветками и ореховым соусом"],
+    ["Din planul Slim: creveți, frunze verzi și un sos cremos de nuci și iaurt.", "Из плана Slim: креветки, зелень и кремовый соус из орехов и йогурта."],
+    "🦐", G.blue, "mediterranean", ["lunch", "dinner", "snack"], 2, 15, 5, 1, ["stove"],
+    [["shrimp", 250], ["lettuce", 120], ["cucumber", 150], ["tomato", 150], ["walnuts", 25], ["greek_yogurt", 80], ["lemon", 1], ["garlic", 3], ["olive_oil", 5], ["salt", 2]],
+    [
+      s("Călește creveții 3 minute în ulei cu usturoi.", "Обжарьте креветки 3 минуты на масле с чесноком.", 3),
+      s("Pisează nucile și amestecă-le cu iaurtul, lămâia și puțină apă.", "Измельчите орехи и смешайте с йогуртом, лимоном и водой."),
+      s("Pune salata, castravetele, roșiile și creveții; toarnă sosul.", "Выложите салат, огурец, помидоры и креветки; полейте соусом."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Slim", url: "https://lunchlab.md/ro/plans/slim" } }),
+
+  r("ll-pulpa-pui-bulgur-pesto", ["Pulpă de pui cu bulgur și sos pesto", "Куриное бедро с булгуром и соусом песто"],
+    ["Cina din planul Slim: pui la cuptor, bulgur și pesto de casă cu busuioc.", "Ужин плана Slim: курица в духовке, булгур и домашний песто с базиликом."],
+    "🍗", G.green, "italian", ["lunch", "dinner"], 2, 10, 30, 1, ["oven", "stove", "blender"],
+    [["chicken_thigh", 300], ["bulgur", 100], ["basil", 25], ["parmesan", 15], ["walnuts", 10], ["olive_oil", 10], ["garlic", 3], ["lemon", 1], ["zucchini", 200], ["salt", 3]],
+    [
+      s("Coace pulpele de pui cu dovlecel la 200°C.", "Запекайте бёдра с кабачком при 200°C.", 30),
+      s("Fierbe bulgurul în 200 ml apă.", "Сварите булгур в 200 мл воды.", 12),
+      s("Mixează busuiocul, parmezanul, nucile, usturoiul, lămâia și uleiul — pesto.", "Смешайте в блендере базилик, пармезан, орехи, чеснок, лимон и масло — песто."),
+      s("Servește puiul pe bulgur, cu pesto deasupra.", "Подавайте курицу на булгуре с песто."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Slim", url: "https://lunchlab.md/ro/plans/slim" } }),
+
+  // — Plan „Pentru echilibru” (Balance)
+  r("ll-granola-iaurt", ["Granola de casă cu iaurt", "Домашняя гранола с йогуртом"],
+    ["Mic dejunul din planul Balance (și Vegan, cu iaurt vegetal). Granola se coace o dată pentru toată săptămâna.", "Завтрак планов Balance и Vegan (с растительным йогуртом). Гранола печётся сразу на неделю."],
+    "🥣", G.warm, "international", ["breakfast"], 6, 10, 20, 1, ["oven"],
+    [["oats", 240], ["almonds", 50], ["pumpkin_seeds", 40], ["honey", 50], ["sunflower_oil", 20], ["raisins", 40], ["greek_yogurt", 900], ["berries", 300]],
+    [
+      s("Amestecă ovăzul, migdalele tocate și semințele cu mierea și uleiul.", "Смешайте овсянку, рубленый миндаль и семечки с мёдом и маслом."),
+      s("Întinde pe tavă și coace la 160°C, amestecând o dată.", "Распределите на противне и запекайте при 160°C, перемешав один раз.", 20),
+      s("Adaugă stafidele după răcire; păstrează într-un borcan.", "После остывания добавьте изюм; храните в банке."),
+      s("Servește 50 g granola cu 150 g iaurt și fructe.", "Подавайте 50 г гранолы со 150 г йогурта и ягодами."),
+    ], { mealPrepFriendly: true, extraTags: ["lunchlab"], source: { name: "LunchLab — plan Balance", url: "https://lunchlab.md/ro/plans/balance" } }),
+
+  r("ll-budinca-mere", ["Budincă de mere la cuptor", "Яблочная запеканка"],
+    ["Gustarea din planul Balance: mere, brânză de vaci și ou, cu scorțișoară.", "Перекус плана Balance: яблоки, творог и яйцо."],
+    "🍎", G.coral, "moldovan", ["snack", "breakfast"], 4, 10, 30, 1, ["oven"],
+    [["apple", 400], ["cottage_cheese", 300], ["eggs", 2], ["oats", 40], ["honey", 20], ["greek_yogurt", 100]],
+    [
+      s("Taie merele felii subțiri.", "Нарежьте яблоки тонкими дольками."),
+      s("Amestecă brânza de vaci, ouăle, ovăzul și mierea.", "Смешайте творог, яйца, овсянку и мёд."),
+      s("Straturi de mere și cremă în tavă; coace la 180°C.", "Выложите слоями яблоки и творожную массу; запекайте при 180°C.", 30),
+    ], { mealPrepFriendly: true, extraTags: ["lunchlab"], source: { name: "LunchLab — plan Balance", url: "https://lunchlab.md/ro/plans/balance" } }),
+
+  r("ll-spaghetti-pui-spanac", ["Spaghetti cu pui și spanac", "Спагетти с курицей и шпинатом"],
+    ["Prânzul din planul Balance: paste integrale, pui și spanac într-un sos cremos ușor.", "Обед плана Balance: цельнозерновые спагетти, курица и шпинат в лёгком сливочном соусе."],
+    "🍝", G.green, "italian", ["lunch", "dinner"], 2, 10, 15, 1, ["stove"],
+    [["pasta_wholegrain", 140], ["chicken_breast", 250], ["spinach", 150], ["milk", 150], ["parmesan", 20], ["garlic", 5], ["olive_oil", 8], ["salt", 3]],
+    [
+      s("Fierbe spaghetele.", "Отварите спагетти.", 10),
+      s("Rumenește puiul fâșii cu usturoi în ulei.", "Обжарьте курицу полосками с чесноком.", 7),
+      s("Adaugă spanacul și laptele, fierbe 2 minute, apoi parmezanul.", "Добавьте шпинат и молоко, прогрейте 2 минуты, затем пармезан.", 2),
+      s("Amestecă cu pastele.", "Смешайте с пастой."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Balance", url: "https://lunchlab.md/ro/plans/balance" } }),
+
+  r("ll-salata-pui-iaurt", ["Salată cu piept de pui și dressing de iaurt", "Салат с куриной грудкой и йогуртовой заправкой"],
+    ["Din planul Balance: pui la grătar, legume crocante și dressing de iaurt cu muștar.", "Из плана Balance: курица-гриль, хрустящие овощи и йогуртовая заправка с горчицей."],
+    "🥗", G.green, "international", ["lunch", "dinner", "snack"], 2, 10, 12, 1, ["stove"],
+    [["chicken_breast", 250], ["lettuce", 120], ["cucumber", 150], ["tomato", 150], ["bell_pepper", 100], ["greek_yogurt", 100], ["mustard", 5], ["lemon", 1], ["olive_oil", 5], ["salt", 3]],
+    [
+      s("Gătește pieptul de pui în tigaie-grill și taie-l felii.", "Обжарьте грудку на гриль-сковороде и нарежьте.", 12),
+      s("Amestecă iaurtul cu muștar și lămâie.", "Смешайте йогурт с горчицей и лимоном."),
+      s("Pune legumele, puiul și dressingul.", "Выложите овощи, курицу и заправку."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Balance", url: "https://lunchlab.md/ro/plans/balance" } }),
+
+  r("ll-vafe-julienne", ["Vafe cu julienne de pui și ciuperci", "Вафли с жульеном из курицы и грибов"],
+    ["Cina din planul Balance: vafe sărate (sau clătite groase la tigaie) cu julienne cremos.", "Ужин плана Balance: несладкие вафли (или толстые блинчики) с нежным жульеном."],
+    "🧇", G.earth, "international", ["dinner", "lunch"], 2, 15, 25, 2, ["stove"],
+    [["eggs", 2], ["flour", 80], ["kefir", 150], ["baking_powder", 4], ["chicken_breast", 200], ["mushrooms", 200], ["onion", 50], ["sour_cream", 60], ["hard_cheese", 30], ["sunflower_oil", 6], ["salt", 3]],
+    [
+      s("Amestecă ouăle, chefirul, făina și praful de copt; coace vafe în aparat sau clătite groase în tigaie.", "Смешайте яйца, кефир, муку и разрыхлитель; испеките вафли или толстые блинчики.", 10),
+      s("Călește ceapa, ciupercile și puiul cubulețe.", "Обжарьте лук, грибы и курицу кубиками.", 10),
+      s("Adaugă smântâna și cașcavalul ras; fierbe 3 minute.", "Добавьте сметану и тёртый сыр; прогрейте 3 минуты.", 3),
+      s("Servește julienne-ul peste vafe.", "Подавайте жульен на вафлях."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Balance", url: "https://lunchlab.md/ro/plans/balance" } }),
+
+  // — Plan „Pentru masă musculară” (Fit)
+  r("ll-oua-scrambled-legume", ["Ouă scrambled cu legume și brânză", "Яичный скрамбл с овощами и сыром"],
+    ["Micul dejun din planul Fit: multe proteine, gata în 7 minute.", "Завтрак плана Fit: много белка за 7 минут."],
+    "🍳", G.warm, "international", ["breakfast"], 1, 3, 5, 1, ["stove"],
+    [["eggs", 3], ["bell_pepper", 80], ["tomato", 80], ["spinach", 30], ["hard_cheese", 25], ["wholegrain_bread", 50], ["olive_oil", 5], ["salt", 1]],
+    [
+      s("Călește ardeiul și spanacul 2 minute.", "Обжарьте перец и шпинат 2 минуты.", 2),
+      s("Toarnă ouăle bătute și amestecă ușor până se încheagă cremos.", "Влейте взбитые яйца и мешайте до кремовой текстуры.", 3),
+      s("Presară cașcaval, adaugă roșii și servește cu pâine integrală.", "Посыпьте сыром, добавьте помидоры, подавайте с хлебом."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Fit", url: "https://lunchlab.md/ro/plans/fit" } }),
+
+  r("ll-salata-avocado-mozzarella", ["Salată cu avocado și mozzarella", "Салат с авокадо и моцареллой"],
+    ["Din planurile Fit și Mama&Baby: avocado, mozzarella, roșii și frunze verzi.", "Из планов Fit и Mama&Baby: авокадо, моцарелла, помидоры и зелень."],
+    "🥑", G.green, "italian", ["snack", "lunch"], 2, 10, 0, 1, [],
+    [["avocado", 1], ["mozzarella", 125], ["tomato", 200], ["lettuce", 60], ["basil", 10], ["olive_oil", 8], ["lemon", 1], ["salt", 2]],
+    [
+      s("Taie avocado, mozzarella și roșiile.", "Нарежьте авокадо, моцареллу и помидоры."),
+      s("Așază-le pe frunze, adaugă busuioc, ulei și lămâie.", "Выложите на листья, добавьте базилик, масло и лимон."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Fit", url: "https://lunchlab.md/ro/plans/fit" } }),
+
+  r("ll-vita-inabusita-legume", ["Vită înăbușită cu legume", "Тушёная говядина с овощами"],
+    ["Prânzul din planul Fit: carne de vită fragedă, morcov, ardei și cartofi.", "Обед плана Fit: нежная говядина, морковь, перец и картофель."],
+    "🥩", G.earth, "moldovan", ["lunch", "dinner"], 4, 15, 90, 2, ["stove"],
+    [["beef", 600], ["potato", 500], ["carrot", 200], ["bell_pepper", 150], ["onion", 100], ["tomato_paste", 30], ["bay_leaf", 1], ["sunflower_oil", 10], ["parsley", 15], ["salt", 6]],
+    [
+      s("Rumenește vita cuburi în ulei, apoi ceapa.", "Обжарьте говядину кубиками, затем лук.", 10),
+      s("Adaugă pasta de tomate, dafinul și 600 ml apă; înăbușă acoperit.", "Добавьте томатную пасту, лавровый лист и 600 мл воды; тушите под крышкой.", 60),
+      s("Adaugă cartofii, morcovul și ardeiul; mai fierbe până se înmoaie.", "Добавьте картофель, морковь и перец; тушите до мягкости.", 25),
+      s("Presară pătrunjel.", "Посыпьте петрушкой."),
+    ], { mealPrepFriendly: true, extraTags: ["lunchlab"], source: { name: "LunchLab — plan Fit", url: "https://lunchlab.md/ro/plans/fit" } }),
+
+  r("ll-draniki-julienne", ["Chifteluțe de cartofi cu julienne de ciuperci", "Картофельные драники с грибным жульеном"],
+    ["Din planul Fit: draniki copți la cuptor, cu sos cremos de ciuperci.", "Из плана Fit: драники в духовке со сливочным грибным соусом."],
+    "🥔", G.earth, "ukrainian", ["lunch", "dinner"], 3, 20, 30, 2, ["oven", "stove"],
+    [["potato", 600], ["eggs", 1], ["flour", 30], ["onion", 60], ["mushrooms", 250], ["sour_cream", 80], ["dill", 10], ["sunflower_oil", 10], ["salt", 5]],
+    [
+      s("Rade cartofii și ceapa, stoarce-i și amestecă cu oul, făina și sarea.", "Натрите картофель и лук, отожмите, смешайте с яйцом, мукой и солью."),
+      s("Pune grămăjoare pe hârtie unsă și coace la 210°C, întorcând o dată.", "Выложите лепёшки на смазанный пергамент, запекайте при 210°C, перевернув.", 25),
+      s("Călește ciupercile, adaugă smântâna și mărarul.", "Обжарьте грибы, добавьте сметану и укроп.", 8),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Fit", url: "https://lunchlab.md/ro/plans/fit" } }),
+
+  r("ll-orez-mini-chiftele-somon", ["Orez cu sos de roșii și mini-chifteluțe din somon", "Рис с томатным соусом и мини-котлетами из лосося"],
+    ["Cina din planul Fit: chifteluțe de somon la cuptor, sos de roșii și orez.", "Ужин плана Fit: мини-котлеты из лосося, томатный соус и рис."],
+    "🍣", G.coral, "mediterranean", ["lunch", "dinner"], 3, 15, 25, 2, ["oven", "stove", "blender"],
+    [["salmon", 400], ["eggs", 1], ["oats", 30], ["dill", 10], ["rice", 150], ["canned_tomato", 400], ["garlic", 5], ["olive_oil", 8], ["salt", 4]],
+    [
+      s("Toacă somonul cu oul, ovăzul, mărarul și sarea; formează mini-chiftele.", "Измельчите лосося с яйцом, овсянкой, укропом и солью; сформируйте мини-котлеты."),
+      s("Coace-le la 200°C.", "Запекайте при 200°C.", 15),
+      s("Fierbe orezul; separat fierbe roșiile cu usturoi și ulei 10 minute.", "Сварите рис; отдельно потушите томаты с чесноком 10 минут.", 15),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Fit", url: "https://lunchlab.md/ro/plans/fit" } }),
+
+  // — Plan Vegan
+  r("ll-salata-tofu-spanac", ["Salată cu tofu și spanac", "Салат с тофу и шпинатом"],
+    ["Din planul Vegan: tofu rumenit, spanac proaspăt și dressing de susan.", "Из плана Vegan: обжаренный тофу, свежий шпинат и кунжутная заправка."],
+    "🥗", G.green, "asian", ["lunch", "snack"], 2, 10, 8, 1, ["stove"],
+    [["tofu", 250], ["spinach", 120], ["cucumber", 150], ["carrot", 100], ["tahini", 20], ["soy_sauce", 10], ["lemon", 1], ["sesame", 6], ["sunflower_oil", 5]],
+    [
+      s("Rumenește tofu cubulețe în ulei.", "Обжарьте тофу кубиками.", 8),
+      s("Amestecă tahini cu soia, lămâie și 2 linguri de apă.", "Смешайте тахини с соевым соусом, лимоном и 2 ложками воды."),
+      s("Pune spanacul, castravetele, morcovul ras și tofu; toarnă dressingul și presară susan.", "Выложите шпинат, огурец, тёртую морковь и тофу; полейте заправкой, посыпьте кунжутом."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Vegan", url: "https://lunchlab.md/ro/plans/vegan" } }),
+
+  r("ll-orez-sos-rosii-legume", ["Orez cu sos de roșii și legume", "Рис с томатным соусом и овощами"],
+    ["Prânzul din planul Vegan: orez brun cu legume înăbușite în sos de roșii.", "Обед плана Vegan: бурый рис с овощами в томатном соусе."],
+    "🍅", G.coral, "mediterranean", ["lunch", "dinner"], 3, 10, 30, 1, ["stove"],
+    [["brown_rice", 180], ["canned_tomato", 400], ["zucchini", 250], ["bell_pepper", 150], ["carrot", 150], ["onion", 60], ["garlic", 5], ["olive_oil", 10], ["basil", 10], ["salt", 4]],
+    [
+      s("Fierbe orezul brun.", "Сварите бурый рис.", 30),
+      s("Călește ceapa, morcovul, ardeiul și dovlecelul.", "Обжарьте лук, морковь, перец и кабачок.", 8),
+      s("Adaugă roșiile și usturoiul; fierbe 12 minute, apoi busuiocul.", "Добавьте томаты и чеснок; тушите 12 минут, затем базилик.", 12),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Vegan", url: "https://lunchlab.md/ro/plans/vegan" } }),
+
+  r("ll-salata-quinoa-broccoli", ["Salată cu quinoa și broccoli", "Салат с киноа и брокколи"],
+    ["Din planul Vegan: quinoa, broccoli la abur, semințe și lămâie.", "Из плана Vegan: киноа, брокколи на пару, семечки и лимон."],
+    "🥦", G.green, "international", ["lunch", "snack"], 2, 10, 15, 1, ["stove"],
+    [["quinoa", 100], ["broccoli", 200], ["cucumber", 100], ["pumpkin_seeds", 20], ["olive_oil", 10], ["lemon", 1], ["parsley", 10], ["salt", 2]],
+    [
+      s("Fierbe quinoa clătită în 200 ml apă.", "Сварите промытую киноа в 200 мл воды.", 15),
+      s("Fierbe broccoli la abur 4 minute.", "Приготовьте брокколи на пару 4 минуты.", 4),
+      s("Amestecă totul cu castravete, semințe, ulei, lămâie și pătrunjel.", "Смешайте всё с огурцом, семечками, маслом, лимоном и петрушкой."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Vegan", url: "https://lunchlab.md/ro/plans/vegan" } }),
+
+  r("ll-hrisca-chiftele-tofu", ["Hrișcă cu chifteluțe vegetale (tofu)", "Гречка с растительными котлетами"],
+    ["Cina din planul Vegan (în original: hrișcă verde cu chifteluțe din soia).", "Ужин плана Vegan (в оригинале: зелёная гречка и соевые котлеты)."],
+    "🌾", G.earth, "ukrainian", ["lunch", "dinner"], 3, 15, 25, 2, ["oven", "stove", "blender"],
+    [["buckwheat", 180], ["tofu", 300], ["carrot", 100], ["onion", 50], ["oats", 30], ["soy_sauce", 10], ["paprika", 3], ["sunflower_oil", 8], ["dill", 10]],
+    [
+      s("Fierbe hrișca.", "Сварите гречку.", 15),
+      s("Mixează tofu cu morcovul, ceapa, ovăzul, soia și boiaua; formează chiftele.", "Смешайте тофу с морковью, луком, овсянкой, соевым соусом и паприкой; сформируйте котлеты."),
+      s("Coace-le la 200°C, unse cu puțin ulei.", "Запекайте при 200°C, слегка смазав маслом.", 20),
+      s("Servește cu hrișca și mărar.", "Подавайте с гречкой и укропом."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Vegan", url: "https://lunchlab.md/ro/plans/vegan" } }),
+
+  // — Plan Diabet
+  r("ll-salata-fructe-iaurt", ["Salată de fructe cu iaurt", "Фруктовый салат с йогуртом"],
+    ["Micul dejun din planul Diabet: fructe cu indice glicemic mai mic, iaurt și semințe.", "Завтрак плана Diabetes: фрукты с низким ГИ, йогурт и семечки."],
+    "🍓", G.beet, "international", ["breakfast", "snack"], 1, 5, 0, 1, [],
+    [["greek_yogurt", 170], ["berries", 100], ["kiwi", 1], ["orange", 80], ["chia", 8], ["almonds", 10]],
+    [
+      s("Taie kiwi și portocala.", "Нарежьте киви и апельсин."),
+      s("Pune fructele peste iaurt și presară chia și migdale.", "Выложите фрукты на йогурт, посыпьте чиа и миндалём."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Diabet", url: "https://lunchlab.md/ro/plans/diabetes" } }),
+
+  r("ll-mere-coapte", ["Mere coapte cu fructe uscate", "Запечённые яблоки с сухофруктами"],
+    ["Gustarea din planul Diabet: mere coapte cu nuci, puțină stafidă și scorțișoară.", "Перекус плана Diabetes: печёные яблоки с орехами и изюмом."],
+    "🍏", G.coral, "moldovan", ["snack"], 2, 5, 25, 1, ["oven"],
+    [["apple", 300], ["walnuts", 20], ["raisins", 15], ["plums_dried", 20], ["greek_yogurt", 80]],
+    [
+      s("Scobește cotorul merelor.", "Удалите сердцевину яблок."),
+      s("Umple-le cu nuci tocate, stafide și prune.", "Наполните рублеными орехами, изюмом и черносливом."),
+      s("Coace la 180°C; servește cu iaurt.", "Запекайте при 180°C; подавайте с йогуртом.", 25),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Diabet", url: "https://lunchlab.md/ro/plans/diabetes" } }),
+
+  r("ll-hrisca-stroganoff-pui", ["Hrișcă cu legume și stroganoff de pui", "Гречка с овощами и бефстрогановом из курицы"],
+    ["Prânzul din planul Diabet: pui în sos de iaurt și roșii, hrișcă și legume.", "Обед плана Diabetes: курица в соусе из йогурта и томатов, гречка и овощи."],
+    "🍲", G.earth, "ukrainian", ["lunch", "dinner"], 3, 10, 25, 1, ["stove"],
+    [["chicken_breast", 450], ["buckwheat", 150], ["onion", 60], ["tomato_paste", 25], ["greek_yogurt", 150], ["carrot", 100], ["zucchini", 200], ["sunflower_oil", 8], ["dill", 10], ["salt", 4]],
+    [
+      s("Fierbe hrișca.", "Сварите гречку.", 15),
+      s("Rumenește puiul fâșii cu ceapa.", "Обжарьте курицу полосками с луком.", 8),
+      s("Adaugă pasta de tomate și 100 ml apă; ia de pe foc și amestecă iaurtul.", "Добавьте томатную пасту и 100 мл воды; снимите с огня и вмешайте йогурт.", 4),
+      s("Călește morcovul și dovlecelul și servește totul cu mărar.", "Обжарьте морковь и кабачок, подавайте всё с укропом.", 6),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Diabet", url: "https://lunchlab.md/ro/plans/diabetes" } }),
+
+  r("ll-salata-mozzarella", ["Salată cu mozzarella și legume", "Салат с моцареллой"],
+    ["Din planul Diabet: mozzarella, roșii, castraveți și frunze, cu ulei de măsline.", "Из плана Diabetes: моцарелла, помидоры, огурцы и зелень с оливковым маслом."],
+    "🧀", G.green, "italian", ["snack", "lunch"], 2, 8, 0, 1, [],
+    [["mozzarella", 125], ["tomato", 200], ["cucumber", 150], ["lettuce", 60], ["basil", 8], ["olive_oil", 8], ["vinegar", 5], ["salt", 2]],
+    [
+      s("Taie mozzarella și legumele.", "Нарежьте моцареллу и овощи."),
+      s("Amestecă cu busuioc, ulei și oțet.", "Заправьте базиликом, маслом и уксусом."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — plan Diabet", url: "https://lunchlab.md/ro/plans/diabetes" } }),
+
+  r("ll-supa-linte-naut", ["Supă de linte cu năut", "Чечевичный суп с нутом"],
+    ["Cina din planul Diabet: fibre și proteine vegetale, cu chimion.", "Ужин плана Diabetes: клетчатка и растительный белок, с зирой."],
+    "🥣", G.warm, "middle_eastern", ["lunch", "dinner"], 4, 10, 30, 1, ["stove", "blender"],
+    [["red_lentils", 200], ["chickpeas", 240], ["carrot", 150], ["onion", 80], ["canned_tomato", 200], ["cumin", 4], ["olive_oil", 10], ["lemon", 1], ["salt", 6]],
+    [
+      s("Călește ceapa și morcovul în ulei cu chimion.", "Обжарьте лук и морковь с зирой.", 5),
+      s("Adaugă lintea, roșiile și 1,2 l apă; fierbe până se înmoaie.", "Добавьте чечевицу, томаты и 1,2 л воды; варите до мягкости.", 20),
+      s("Pasează parțial, adaugă năutul clătit și fierbe încă 5 minute; acrește cu lămâie.", "Частично измельчите, добавьте нут и варите ещё 5 минут; добавьте лимон.", 5),
+    ], { mealPrepFriendly: true, extraTags: ["lunchlab"], source: { name: "LunchLab — plan Diabet", url: "https://lunchlab.md/ro/plans/diabetes" } }),
+
+  // — Plan Mama&Baby
+  r("ll-somon-broccoli-conopida", ["File de somon cu broccoli și conopidă", "Филе лосося с брокколи и цветной капустой"],
+    ["Prânzul din planul Mama&Baby: omega-3, calciu și legume la abur.", "Обед плана Mama&Baby: омега-3, кальций и овощи на пару."],
+    "🐟", G.blue, "international", ["lunch", "dinner"], 2, 5, 20, 1, ["oven", "stove"],
+    [["salmon", 300], ["broccoli", 200], ["cauliflower", 200], ["lemon", 1], ["olive_oil", 8], ["dill", 8], ["salt", 3]],
+    [
+      s("Coace somonul la 200°C cu lămâie și mărar.", "Запеките лосося при 200°C с лимоном и укропом.", 15),
+      s("Fierbe broccoli și conopida la abur.", "Приготовьте брокколи и цветную капусту на пару.", 6),
+      s("Stropește legumele cu ulei de măsline și servește.", "Полейте овощи оливковым маслом и подавайте."),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — planuri", url: "https://lunchlab.md/ro/plans" } }),
+
+  r("ll-supa-pui-taitei-casa", ["Supă de pui cu tăiței de casă", "Куриный бульон с домашней лапшой"],
+    ["Din planul Mama&Baby: supă limpede, caldă, cu tăiței făcuți în casă.", "Из плана Mama&Baby: прозрачный бульон с домашней лапшой."],
+    "🍜", G.warm, "moldovan", ["lunch", "dinner"], 4, 20, 50, 2, ["stove"],
+    [["chicken_whole", 500], ["flour", 100], ["eggs", 1], ["carrot", 150], ["onion", 80], ["parsley", 15], ["dill", 15], ["bay_leaf", 1], ["salt", 7]],
+    [
+      s("Fierbe puiul cu ceapa și dafinul în 2,5 l apă; ia spuma.", "Варите курицу с луком и лавровым листом в 2,5 л воды; снимите пену.", 40),
+      s("Frământă făina cu oul și puțină apă, întinde subțire și taie tăiței.", "Замесите муку с яйцом и водой, раскатайте тонко и нарежьте лапшу."),
+      s("Strecoară supa, adaugă morcovul și tăițeii; fierbe 6 minute.", "Процедите бульон, добавьте морковь и лапшу; варите 6 минут.", 6),
+      s("Pune carnea mărunțită și verdeața.", "Добавьте мясо и зелень."),
+    ], { mealPrepFriendly: true, extraTags: ["lunchlab"], source: { name: "LunchLab — planuri", url: "https://lunchlab.md/ro/plans" } }),
+
+  r("ll-quiche-pui-conopida", ["Quiche cu file de pui și conopidă", "Киш с куриным филе и цветной капустой"],
+    ["Cina din planul Mama&Baby: fără aluat, cu ouă, lapte și cașcaval.", "Ужин плана Mama&Baby: без теста, с яйцами, молоком и сыром."],
+    "🥧", G.warm, "international", ["dinner", "lunch"], 3, 15, 35, 1, ["oven"],
+    [["chicken_breast", 300], ["cauliflower", 300], ["eggs", 4], ["milk", 150], ["hard_cheese", 60], ["dill", 10], ["salt", 4]],
+    [
+      s("Fierbe conopida 5 minute și fă-o buchețele; taie puiul cubulețe.", "Отварите цветную капусту 5 минут; нарежьте курицу кубиками.", 5),
+      s("Pune-le în formă; toarnă ouăle bătute cu laptele, mărarul și sarea.", "Выложите в форму; залейте яйцами, взбитыми с молоком, укропом и солью."),
+      s("Presară cașcaval și coace la 180°C.", "Посыпьте сыром и запекайте при 180°C.", 30),
+    ], { extraTags: ["lunchlab"], source: { name: "LunchLab — planuri", url: "https://lunchlab.md/ro/plans" } }),
 ];
 
 /** Exemplu de video cu capitole sincronizate (URL configurat de admin). */
