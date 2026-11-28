@@ -33,8 +33,28 @@ function candidates(ctx: Ctx, slot: MealSlot, date: string) {
   return list;
 }
 
-/** Alege cea mai bună rețetă pentru o masă, excluzând eventual anumite rețete. */
-export function pickMeal(ctx: Ctx, slot: MealSlot, share: number, date: string, recent: string[], exclude: string[] = [], budgetFactor = 1): PlannedMeal | null {
+/** „Baza” unei rețete (pentru varietate): paste/tăiței, orez, cartofi, leguminoase. */
+const BASE_OF: Record<string, string> = {
+  pasta_wholegrain: "pasta", rice_noodles: "pasta", soba: "pasta",
+  rice: "rice", brown_rice: "rice",
+  potato: "potato", sweet_potato: "potato",
+  chickpeas: "legumes", white_beans: "legumes", red_lentils: "legumes", canned_lentils: "legumes",
+};
+const baseCache = new Map<string, Set<string>>();
+export function recipeBases(catalog: Catalog, recipeId: string): Set<string> {
+  const hit = baseCache.get(recipeId);
+  if (hit) return hit;
+  const r = catalog.recipeMap[recipeId];
+  const set = new Set<string>((r?.ingredients ?? []).map((i) => BASE_OF[i.id]).filter(Boolean) as string[]);
+  baseCache.set(recipeId, set);
+  return set;
+}
+
+/**
+ * Alege cea mai bună rețetă pentru o masă, excluzând eventual anumite rețete.
+ * `dayIds` = rețetele deja puse în aceeași zi: evităm paste de două ori pe zi și aceeași bază la rând.
+ */
+export function pickMeal(ctx: Ctx, slot: MealSlot, share: number, date: string, recent: string[], exclude: string[] = [], budgetFactor = 1, dayIds: string[] = []): PlannedMeal | null {
   const { catalog, targets, profile } = ctx;
   const list = candidates(ctx, slot, date).filter((r) => !exclude.includes(r.id));
   if (!list.length) return null;
@@ -58,6 +78,18 @@ export function pickMeal(ctx: Ctx, slot: MealSlot, share: number, date: string, 
       if (budgetSlot > 0 && cost > budgetSlot) score += 1.5 * (cost - budgetSlot) / budgetSlot;
       const usedTimes = recent.filter((x) => x === r.id).length;
       score += usedTimes * 0.6;
+      // Varietate: fără paste de două ori pe zi, cel mult ~3 feluri cu paste pe săptămână, baze diferite în aceeași zi.
+      const bases = recipeBases(catalog, r.id);
+      if (bases.size) {
+        for (const other of dayIds) {
+          const ob = recipeBases(catalog, other);
+          for (const b of bases) if (ob.has(b)) score += b === "pasta" ? 3 : 0.7;
+        }
+        if (bases.has("pasta")) {
+          const weekPasta = [...recent, ...dayIds].filter((id) => recipeBases(catalog, id).has("pasta")).length;
+          if (weekPasta >= 3) score += 1 + 0.5 * (weekPasta - 3);
+        }
+      }
       if (profile.cuisines.length && !profile.cuisines.includes(r.cuisine)) score += 0.15;
       if (portions !== 1) score += 0.03 * Math.abs(portions - 1);
       score += rand() * 0.12; // ușoară varietate
@@ -88,7 +120,8 @@ export function generatePlan(catalog: Catalog, profile: Profile, targets: MacroT
       const pool = mealPrep && (slot === "lunch" || slot === "dinner")
         ? catalog.recipes.filter((r) => !r.mealPrepFriendly).map((r) => r.id)
         : [];
-      const m = pickMeal(ctx, slot, share, date, recent.slice(-12), pool) ?? pickMeal(ctx, slot, share, date, recent.slice(-12));
+      const dayIds = meals.map((x) => x.recipeId);
+      const m = pickMeal(ctx, slot, share, date, recent.slice(-21), pool, 1, dayIds) ?? pickMeal(ctx, slot, share, date, recent.slice(-21), [], 1, dayIds);
       if (m) {
         if (mealPrep && (slot === "lunch" || slot === "dinner")) m.mealPrepGroup = `${slot}-${Math.floor(i / 3)}`;
         meals.push(m);
@@ -140,7 +173,7 @@ export function fitToBudget(plan: MealPlan, catalog: Catalog, profile: Profile, 
     const day = next.days[w.d];
     const meal = day.meals[w.m];
     const share = slots.find((s) => s.slot === meal.slot)?.share ?? 0.25;
-    const replacement = pickMeal(ctx, meal.slot, share, day.date, [], [meal.recipeId], 0.5);
+    const replacement = pickMeal(ctx, meal.slot, share, day.date, [], [meal.recipeId], 0.5, day.meals.filter((x) => x.uid !== meal.uid).map((x) => x.recipeId));
     if (!replacement || catalog.info[replacement.recipeId].costPerServing * replacement.portions >= w.cost) {
       locked.add(meal.uid);
       continue;

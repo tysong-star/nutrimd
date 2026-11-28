@@ -69,7 +69,8 @@ export default function PlanPage() {
   const swap = (date: string, meal: PlannedMeal) => {
     const share = slotsFor(profile.mealsPerDay).find((s) => s.slot === meal.slot)?.share ?? 0.25;
     const recent = plan.days.flatMap((d) => d.meals.map((m) => m.recipeId));
-    const next = pickMeal({ catalog, profile, targets, seed: uid() }, meal.slot, share, date, recent, [meal.recipeId]);
+    const dayIds = (plan.days.find((d) => d.date === date)?.meals ?? []).filter((m) => m.uid !== meal.uid).map((m) => m.recipeId);
+    const next = pickMeal({ catalog, profile, targets, seed: uid() }, meal.slot, share, date, recent, [meal.recipeId], 1, dayIds);
     if (next) updateMeal(date, meal.uid, () => ({ ...next, uid: meal.uid, slot: meal.slot }));
   };
   const move = (from: string, mUid: string, to: string) => {

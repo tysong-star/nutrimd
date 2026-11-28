@@ -9,7 +9,7 @@ import { INGREDIENTS, INGREDIENT_MAP } from "@/data/ingredients";
 import { RECIPES } from "@/data/recipes";
 import { DEMO_PRODUCTS, STORES } from "@/data/stores";
 import type { Ingredient, Product, Profile, Recipe, RecipeInfo, Store } from "./types";
-import { computeRecipeInfo, findSubstitute, ingredientConflict, subAmount, type PriceIndex } from "./recipeInfo";
+import { computeRecipeInfo, findSubstitute, ingredientConflict, subAmount, toGrams, type PriceIndex } from "./recipeInfo";
 import { useApp, type AdminState } from "./store";
 
 /** Prețul de azi: promoția contează dacă nu are dată de final sau dacă nu a expirat (sfârșitul zilei). */
@@ -63,22 +63,31 @@ export function buildCatalog(admin: AdminState, profile?: Profile, onlyIds?: str
     if (!profile) return r;
     // Ingrediente lipsă din stoc în toate magazinele => încercăm substituție.
     const subs: [string, string][] = [];
-    const ingredients = r.ingredients.map((ri) => {
+    const totalG = r.ingredients.reduce((n, ri) => n + (ingMap[ri.id] ? toGrams(ingMap[ri.id], ri.amount) : 0), 0) || 1;
+    let changed = false;
+    const ingredients = r.ingredients.flatMap((ri) => {
       const ing = ingMap[ri.id];
-      if (!ing) return ri;
+      if (!ing) return [ri];
       const allOut = (productsByIngredient[ing.id] ?? []).every((p) => !p.inStock);
-      if (ingredientConflict(ing, profile) || allOut) {
+      const conflict = ingredientConflict(ing, profile);
+      if (conflict || allOut) {
         const sub = findSubstitute(ing, ingMap, profile);
         if (sub) {
-          subs.push([ing.id, sub.id]);
+          subs.push([ing.id, sub.id]); changed = true;
           const amount = subAmount(ing, sub, ri.amount);
-          return { ...ri, id: sub.id, amount };
+          return [{ ...ri, id: sub.id, amount }];
+        }
+        // Ingredient care nu-ți place, fără înlocuitor: dacă e secundar (< 25% din rețetă), îl scoatem.
+        // Dacă e baza felului (ex. năutul din humus), rămâne, iar rețeta nu mai e propusă.
+        if (conflict === "excluded" && toGrams(ing, ri.amount) / totalG < 0.25) {
+          subs.push([ing.id, ""]); changed = true;
+          return [];
         }
       }
-      return ri;
+      return [ri];
     });
     if (subs.length) substitutions[r.id] = subs;
-    return subs.length ? { ...r, ingredients } : r;
+    return changed ? { ...r, ingredients } : r;
   });
 
   const info: Record<string, RecipeInfo> = {};

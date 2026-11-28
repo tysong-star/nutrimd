@@ -98,7 +98,7 @@ export default function WeekPage() {
       const meals = [...d.meals];
       for (const s of slots) {
         if (meals.some((m) => m.slot === s.slot)) continue;
-        const m = pickMeal(ctx, s.slot, s.share, d.date, recent);
+        const m = pickMeal(ctx, s.slot, s.share, d.date, recent, [], 1, meals.map((x) => x.recipeId));
         if (m) { meals.push(m); recent.push(m.recipeId); }
       }
       return { ...d, meals };

@@ -36,6 +36,7 @@ function RecipeDetail() {
   const { t, l, lang } = useT();
   const catalog = useCatalog();
   const profile = useApp((s) => s.profile);
+  const setProfile = useApp((s) => s.setProfile);
   const fav = useApp((s) => s.favorites.includes(id));
   const toggleFav = useApp((s) => s.toggleFavorite);
   const plan = useApp((s) => s.plan);
@@ -128,7 +129,7 @@ function RecipeDetail() {
       {info.tags.includes("gutfriendly")
         ? <p className="mt-1 text-[15px] text-brand-700 dark:text-brand-400">🌿 {t("gut.friendly")}</p>
         : <p className="mt-1 text-[15px] text-amber-700 dark:text-amber-400">⚠︎ {t("gut.warn")}: {recipe.ingredients.filter((ri) => isGutTrigger(ri.id) && !catalog.ingMap[ri.id]?.pantry).map((ri) => l(catalog.ingMap[ri.id].name).toLowerCase()).join(", ")}</p>}
-      {subs.length > 0 && <p className="mt-1 text-[15px] text-sky-700 dark:text-sky-400">{t("rec.substituted")}: {subs.map(([a, b]) => `${l(catalog.ingMap[a].name)} → ${l(catalog.ingMap[b].name)}`).join("; ")}</p>}
+      {subs.length > 0 && <p className="mt-1 text-[15px] text-sky-700 dark:text-sky-400">{t("rec.substituted")}: {subs.map(([a, b]) => b ? `${l(catalog.ingMap[a].name)} → ${l(catalog.ingMap[b].name)}` : `${t("rec.without")} ${l(catalog.ingMap[a].name).toLowerCase()}`).join("; ")}</p>}
 
       <div className="mt-5 flex gap-2">
         <Link href={cookHref(id)} className="flex-1"><Button size="lg" className="w-full">{t("rec.cookNow")}</Button></Link>
@@ -150,12 +151,12 @@ function RecipeDetail() {
               <IconButton label="+" onClick={() => setServings(Math.min(20, n + 1))}>+</IconButton>
             </div>
           </div>
-          <ListGroup>
+          <ListGroup footer={t("rec.tapToExclude")}>
             {recipe.ingredients.map((ri) => {
               const ing = catalog.ingMap[ri.id];
               const gut = GUT[ing.id];
               const gutLine = gut && (gut.level === "soothing" ? `🌿 ${l(gut.note)}` : gut.level === "moderate" ? `◐ ${l(gut.note)}` : `⚠︎ ${l(gut.note)}${gut.swap && catalog.ingMap[gut.swap] ? ` ${t("gut.swap")}: ${l(catalog.ingMap[gut.swap].name).toLowerCase()}.` : ""}`);
-              return ing && <ListRow key={ri.id} left={<ProductPhoto id={ing.id} size={40} />} title={l(ing.name)} subtitle={gutLine ? <span className={cx("block whitespace-normal", gut.level === "bloating" || gut.level === "heavy" ? "text-amber-700 dark:text-amber-400" : gut.level === "soothing" ? "text-brand-700 dark:text-brand-400" : "")}>{gutLine}</span> : undefined} right={<span className="tabular-nums text-ink dark:text-white">{formatAmount(ri.amount * k, ing.unit, lang)}</span>} />;
+              return ing && <ListRow key={ri.id} onClick={() => { if (window.confirm(t("rec.excludeConfirm", { x: l(ing.name).toLowerCase() }))) setProfile({ excludedIngredients: [...new Set([...profile.excludedIngredients, ing.id])] }); }} left={<ProductPhoto id={ing.id} size={40} />} title={l(ing.name)} subtitle={gutLine ? <span className={cx("block whitespace-normal", gut.level === "bloating" || gut.level === "heavy" ? "text-amber-700 dark:text-amber-400" : gut.level === "soothing" ? "text-brand-700 dark:text-brand-400" : "")}>{gutLine}</span> : undefined} right={<span className="tabular-nums text-ink dark:text-white">{formatAmount(ri.amount * k, ing.unit, lang)}</span>} />;
             })}
           </ListGroup>
 
