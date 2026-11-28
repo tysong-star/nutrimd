@@ -118,6 +118,25 @@ export default function WeekPage() {
   const connected = sheetsReady(sheetsCfg);
   const me = connected && sheetsCfg.who && sheetsCfg.who !== "?" ? sheetsCfg.who : "";
   const [rows, setRows] = useState<MenuRow[] | null>(null);
+  // Conectare direct de aici: linkul de invitație (…#connect=…) sau URL-ul scriptului + codul secret.
+  const [cInvite, setCInvite] = useState("");
+  const [cToken, setCToken] = useState("");
+  const [cName, setCName] = useState(profile.name || "");
+  const [cBusy, setCBusy] = useState(false);
+  const [cErr, setCErr] = useState<string | null>(null);
+  const connectHere = async () => {
+    setCBusy(true); setCErr(null);
+    try {
+      let url = cInvite.trim(), token = cToken.trim();
+      const inv = url.match(/connect=([A-Za-z0-9_-]+)/);
+      if (inv) { const d = JSON.parse(atob(inv[1].replace(/-/g, "+").replace(/_/g, "/"))); url = String(d.u || ""); token = String(d.t || ""); }
+      const cfg = { ...(sheetsCfg ?? {}), url, token, who: cName.trim() };
+      if (!sheetsReady(cfg)) throw new Error(t("sh.invalid"));
+      await sheetsApi.ping(cfg);
+      set({ sheets: cfg });
+    } catch (e) { setCErr((e as Error).message); } finally { setCBusy(false); }
+  };
+
   const [syncState, setSyncState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [view, setView] = useState<"me" | "partner" | "both">("me");
   const [withPartner, setWithPartner] = useState(true);
@@ -224,14 +243,24 @@ export default function WeekPage() {
 
       {/* Partener: meniul comun */}
       {!connected ? (
-        <Link href="/profile/" className="mb-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-card active:bg-black/[0.04] dark:bg-[#1c1c1e] dark:shadow-none">
-          <span className="text-[24px]" aria-hidden>💞</span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[17px] font-semibold">{t("pt.addTitle")}</span>
-            <span className="block text-[13px] text-ink-2 dark:text-[#98989d]">{t("pt.addHint")}</span>
-          </span>
-          <span className="text-ink-3">›</span>
-        </Link>
+        <div className="mb-4 rounded-2xl bg-white p-4 shadow-card dark:bg-[#1c1c1e] dark:shadow-none">
+          <div className="flex items-center gap-3">
+            <span className="text-[24px]" aria-hidden>💞</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[17px] font-semibold">{t("pt.addTitle")}</span>
+              <span className="block text-[13px] text-ink-2 dark:text-[#98989d]">{t("pt.connectHint")}</span>
+            </span>
+          </div>
+          <div className="mt-3 space-y-2">
+            <Input value={cInvite} onChange={(e) => setCInvite(e.target.value)} placeholder={t("pt.pasteLink")} aria-label={t("pt.pasteLink")} autoCapitalize="off" autoCorrect="off" />
+            {!/connect=/.test(cInvite) && (
+              <Input value={cToken} onChange={(e) => setCToken(e.target.value)} placeholder={t("sh.token")} aria-label={t("sh.token")} autoCapitalize="off" autoCorrect="off" />
+            )}
+            <Input value={cName} onChange={(e) => setCName(e.target.value)} placeholder={t("fr.yourName")} aria-label={t("fr.yourName")} />
+            <Button className="w-full" disabled={cBusy || !cInvite.trim() || !cName.trim()} onClick={connectHere}>🔗 {t("pt.connectBtn")}</Button>
+            {cErr && <p className="text-[13px] text-red-600" role="alert">⚠️ {cErr}</p>}
+          </div>
+        </div>
       ) : (
         <div className="mb-4">
           <Segmented value={view} onChange={setView} options={[
